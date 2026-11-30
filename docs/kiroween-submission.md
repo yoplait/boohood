@@ -4,7 +4,7 @@
 
 **Deadline** 4 December 2026 at 14:00 PST / 23:00 CET
 
-- [ ] Publish the GitHub repository and verify the MIT license appears in its About section.
+- [x] Publish the GitHub repository and verify GitHub detects the MIT license.
 - [x] Add root-level `.kiro` specifications and steering and keep them eligible for Git tracking.
 - [ ] Include the source code, assets, and instructions needed to run the app.
 - [ ] Use Kiro during development and write an evidence-based account of its contributions.
