@@ -18,8 +18,9 @@ process.stdin.on("end", () => {
     [/\bgit\s+push\b.*(--force|-f)(\s|$)/, "Force push rewrites shared history. Ask the user first."],
     [/\bgit\s+(reset\s+--hard|filter-branch|rebase\s+-i)/, "This rewrites or discards history. PROVENANCE.md requires history to be preserved. Ask the user first."],
     [/\bgit\s+commit\b.*--date/, "Do not change commit dates. Provenance must stay truthful."],
-    [/\bgit\s+push\b/, "Publishing the repository needs explicit user approval."],
   ];
+  // A normal push is not blocked: Kiro asks the user to confirm it in the IDE.
+  const ask = [[/\bgit\s+push\b/, "Publishing to GitHub needs your confirmation."]];
   // Conventional Commits check for the first -m message (same rule as fareso/taxi.io git_guard).
   const commit = /\bgit\b(?:\s+-c\s+\S+(?:\s+\S+)?)*\s+commit\b[^\n]*?\s-m\s+(["'])([\s\S]*?)\1/.exec(cmd);
   if (commit) {
@@ -36,6 +37,14 @@ process.stdin.on("end", () => {
     if (re.test(cmd)) {
       process.stderr.write(`Blocked by guard-shell hook: ${why}\nCommand: ${cmd.slice(0, 200)}\n`);
       process.exit(2);
+    }
+  }
+  for (const [re, why] of ask) {
+    if (re.test(cmd)) {
+      process.stdout.write(
+        JSON.stringify({ hookSpecificOutput: { permissionDecision: "ask", permissionDecisionReason: why } }),
+      );
+      process.exit(0);
     }
   }
   process.exit(0);
