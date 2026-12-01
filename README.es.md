@@ -79,7 +79,7 @@ docker build -t boohood src
 docker run -p 3000:3000 -e DATABASE_URL=... -e APP_URL=https://tu-dominio boohood
 ```
 
-El contenedor aplica las migraciones al arrancar y expone `GET /api/health`. Carga los datos de demo una vez contra la base de datos de destino con `cd src && DEMO_PASSWORD=... ALLOW_DEMO_SEED=1 npx prisma db seed`. Todavía no se ha desplegado en ningún servidor.
+El contenedor aplica las migraciones al arrancar y expone `GET /api/health`. Carga los datos de demo una vez contra la base de datos de destino con `cd src && DEMO_PASSWORD=... ALLOW_DEMO_SEED=1 npx prisma db seed`. Todavía no se ha desplegado en ningún servidor. Guía paso a paso para Vercel y Neon: [docs/deploy-vercel.es.md](docs/deploy-vercel.es.md).
 
 ## Guía del repositorio
 

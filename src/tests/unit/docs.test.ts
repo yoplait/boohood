@@ -29,6 +29,7 @@ export const BILINGUAL = [
   "05-hackathon/Requirements.md",
   "05-hackathon/Devpost-Submission.md",
   "05-hackathon/Demo-Script.md",
+  "docs/deploy-vercel.md",
 ];
 
 describe("documentation", () => {
