@@ -30,3 +30,21 @@
 5.1. When used on a supported phone, BooHood shall provide a complete invitation-to-recipe flow with readable text and touch-friendly controls.
 5.2. Where animation is used, BooHood shall respect reduced-motion preferences and communicate actionable information independently of motion or color.
 5.3. BooHood shall provide a runnable deployment, synthetic demo data, installation instructions, and automated coverage of critical flows.
+
+## 6. Seasonal Theme Engine (P1, after P0 works)
+
+"Halloween is our starting point, not our limitation. One platform. Endless celebrations."
+
+6.1. BooHood shall provide a theme registry with eight themes: Halloween (BooHood), Christmas (HollyHood), Easter (BunnyHood), Summer festivals (FiestaHood), Valentine's Day (LoveHood), Carnival (CarnivalHood), Autumn harvest (HarvestHood) and Birthdays (PartyHood). Each theme shall define a color palette, a village scene, an ambient animation, an invitation pass style, recipe category labels, and the names of its planned assistant character and gamification elements.
+6.2. BooHood shall label each theme by tier: Halloween is the primary experience, Christmas and Easter are complete themes, and the other five are previews. A preview shall not be presented as complete.
+6.3. When a neighborhood administrator selects a theme, BooHood shall apply its visuals and wording to every member's view of that neighborhood.
+6.4. When the theme changes, BooHood shall keep members, roles, recipes, dietary profiles, invitation tokens, and URLs unchanged.
+6.5. If a requester is not an administrator of the neighborhood, BooHood shall reject the theme change and leave the stored theme unchanged.
+6.6. If a stored theme id is unknown or missing, BooHood shall fall back to the Halloween theme.
+6.7. In every theme, BooHood shall show allergen warnings with the same text, icons, and warning colors, and body text shall keep a contrast ratio of at least 4.5:1.
+6.8. Where reduced motion is requested, BooHood shall stop every theme's ambient animation.
+6.9. BooHood shall store recipe categories as neutral codes (sweet, savory, drink, baked, main) and show them with the active theme's labels.
+
+## Acceptance scenario
+
+A new user joins through a QR invitation, publishes a recipe, sees a declared conflict and an unknown-information warning, and the administrator changes the theme without data loss. A user of another neighborhood cannot read any of these records. No screen labels food as safe.
