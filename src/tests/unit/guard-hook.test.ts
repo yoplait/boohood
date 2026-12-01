@@ -2,13 +2,13 @@
 import { describe, expect, it } from "vitest";
 import { spawnSync } from "node:child_process";
 
-function run(command: string) {
-  const r = spawnSync("node", ["scripts/hooks/guard-shell.mjs"], {
+function exec(command: string) {
+  return spawnSync("node", ["scripts/hooks/guard-shell.mjs"], {
     input: JSON.stringify({ tool_name: "execute_bash", tool_input: { command } }),
     encoding: "utf8",
   });
-  return r.status;
 }
+const run = (command: string) => exec(command).status;
 
 describe("guard-shell hook", () => {
   it.each([
@@ -16,11 +16,17 @@ describe("guard-shell hook", () => {
     "git add src .env.local",
     "git add -A",
     "git add .",
-    "git push origin main",
     "git push --force",
+    "git push -f origin main",
     "git reset --hard HEAD~1",
     'git commit --date="2026-10-01" -m x',
   ])("blocks %s", (cmd) => expect(run(cmd)).toBe(2));
+
+  it.each(["git push origin main", "git push origin v0.1.0"])("asks the user to confirm %s", (cmd) => {
+    const r = exec(cmd);
+    expect(r.status).toBe(0);
+    expect(JSON.parse(r.stdout).hookSpecificOutput.permissionDecision).toBe("ask");
+  });
 
   it.each([
     'git commit -m "update stuff"',
@@ -36,7 +42,11 @@ describe("guard-shell hook", () => {
     'git commit -m "feat(theme)!: breaking change"',
     "git status --short",
     "npm test",
-  ])("allows %s", (cmd) => expect(run(cmd)).toBe(0));
+  ])("allows %s", (cmd) => {
+    const r = exec(cmd);
+    expect(r.status).toBe(0);
+    expect(r.stdout).toBe("");
+  });
 
   it("ignores malformed input", () => {
     const r = spawnSync("node", ["scripts/hooks/guard-shell.mjs"], { input: "not json", encoding: "utf8" });
