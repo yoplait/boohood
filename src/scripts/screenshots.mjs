@@ -6,7 +6,7 @@ import { mkdirSync } from "node:fs";
 const base = process.env.BASE_URL ?? "http://localhost:3100";
 const password = process.env.DEMO_PASSWORD;
 if (!password) throw new Error("Set DEMO_PASSWORD");
-const out = "docs/screenshots";
+const out = "../docs/screenshots";
 mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch();

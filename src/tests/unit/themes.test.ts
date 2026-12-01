@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { DEFAULT_THEME, THEMES, THEME_IDS, resolveTheme } from "@/theme/themes";
 import { RECIPE_CATEGORIES } from "@/features/recipes/categories";
 
-const css = readFileSync(fileURLToPath(new URL("../../src/theme/tokens.css", import.meta.url)), "utf8");
+const css = readFileSync(fileURLToPath(new URL("../../theme/tokens.css", import.meta.url)), "utf8");
 
 /** Collect `--name: value` pairs from the block that targets [data-theme="id"]. */
 function tokensFor(id: string): Record<string, string> {

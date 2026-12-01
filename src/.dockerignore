@@ -8,9 +8,3 @@ coverage
 playwright-report
 test-results
 src/generated
-docs
-01-product
-02-architecture
-03-design
-04-development
-05-hackathon

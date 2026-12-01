@@ -6,7 +6,8 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
-const root = resolve(__dirname, "../..");
+// Repository root (the app lives in src/).
+const root = resolve(__dirname, "../../..");
 const SKIP = new Set(["node_modules", ".git", ".next", "src", "test-results", "playwright-report"]);
 
 function markdownFiles(dir: string): string[] {

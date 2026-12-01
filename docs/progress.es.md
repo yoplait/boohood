@@ -12,12 +12,12 @@ Codex redactó la documentación del repositorio, las specs del MVP y el steerin
 
 | Comprobación | Comando | Resultado |
 | --- | --- | --- |
-| Lint | `npm run lint` | 0 problemas |
+| Lint | `make lint` | 0 problemas |
 | Tipos | `npx tsc --noEmit` | 0 errores |
 | Unitarios, integración y propiedades | `npx vitest run` | 7 archivos, 65 tests superados, contra PostgreSQL 17 (`boohood_test`) |
 | Prueba de mutación | Se desactivó la comprobación de membresía en `requireMembership` y se ejecutó la batería de aislamiento | El test de propiedades falló, como se esperaba. La comprobación se restauró y se verificó con `cmp` |
 | End-to-end (perfil Pixel 7) | `npx playwright test` | 3 superados: recorrido completo, recuperación ante un pase no válido y movimiento reducido |
-| Build de producción | `npm run build` | 13 rutas generadas |
+| Build de producción | `make build` | 13 rutas generadas |
 | Imagen Docker | `docker build` y después `docker run` contra la base de datos de Compose | Se construyó tras dos arreglos (ver abajo). El contenedor aplicó las migraciones, `/api/health` devolvió `{"status":"ok","db":"ok"}`, `/` devolvió 200 y `/join/nope` mostró el mensaje de recuperación |
 
 Fallos encontrados y corregidos al verificar:
@@ -46,6 +46,7 @@ Todas las filas son sesiones del agente de Kiro IDE del 2026-12-01.
 | Agent hooks (herramienta `createHook`) | Seguridad | `guard-shell` (PreToolUse) bloquea añadir `.env` a git, hacer push y reescribir el historial. `safety-critical-edit` (PostFileSave) recuerda las reglas | El guard tiene 13 tests unitarios. El hook PostFileSave se activó con `src/server/db.ts`. El agente revisó las reglas y ejecutó la batería: 65/65 superados | `214eead` |
 | Chat del agente | CI y despliegue | GitHub Actions (lint, tipos, tests, build, e2e, npm audit, gitleaks) y un Dockerfile multietapa | El build local y la prueba del contenedor pasan. El CI no se ha ejecutado porque no se ha hecho push | `ed61e4c`, `97ea2ac` |
 | Chat del agente | Depuración | Permisos del sandbox y del socket de Docker, generación del cliente de Prisma 7, fallos de build y arranque de Docker | Ver la lista de fallos de arriba | varios |
-| Chat del agente | Documentación bilingüe | Versiones en castellano (`*.es.md`) de toda la documentación pública, con enlaces entre idiomas | Comprobación de enlaces | siguiente commit |
+| Chat del agente y agent hooks | Documentación bilingüe | Versiones en castellano (`*.es.md`) de toda la documentación pública, con enlaces entre idiomas, y el hook `bilingual-docs-sync` | `docs.test.ts`: 37 comprobaciones superadas | `e82f538` |
+| Chat del agente | Estructura del repositorio y Makefile | Movió toda la aplicación a `src/` (con `git mv`, que conserva el historial de cada archivo) y añadió un `Makefile` en la raíz con `setup`, `start`, `stop`, `status`, `test` y más. El test de documentación detectó dos enlaces obsoletos del README tras el movimiento | `make setup`, `make check`, `make start`/`make stop` (resultados en la fila siguiente) | siguiente commit |
 
 Funciones de Kiro sin usar todavía: agentes personalizados, servidores MCP, powers, Kiro CLI, Web o Crew, y el flujo guiado del panel de Specs (requisitos, diseño y tareas). Los archivos de spec se editaron desde el chat del agente.

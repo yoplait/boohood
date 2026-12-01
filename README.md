@@ -36,33 +36,37 @@ Not built yet: the AI Witch assistant (it needs authorized AI credentials and wi
 
 ## Run it locally
 
-Requirements: Node.js 24+, npm, and Docker (Docker Desktop, Rancher Desktop or similar).
+Requirements: Node.js 24+, npm, `make`, and Docker (Docker Desktop, Rancher Desktop or similar). The application lives in `src/`. The root `Makefile` runs every task, so you never need to `cd src`.
 
 ```bash
 git clone https://github.com/yoplait/boohood.git
 cd boohood
-cp .env.example .env          # local-only values; set DEMO_PASSWORD
-npm ci
-npm run db:up                 # PostgreSQL 17 in Docker
-npm run db:migrate
-npm run db:seed               # synthetic demo data; prints a demo invitation link
-npm run dev                   # http://localhost:3000
+make env                      # creates src/.env; then set DEMO_PASSWORD in it
+make setup                    # npm ci, PostgreSQL in Docker, migrations, test database, demo data
+make start                    # database + dev server in the background at http://localhost:3000
+make stop                     # stops the dev server and the database (data is kept)
 ```
 
-Sign in as `judge@demo.boohood.app` with your `DEMO_PASSWORD`. This account is an admin of Pumpkin Valley and has a gluten allergy and a tree-nut intolerance, so you can see all warning states and switch themes. Open the printed invitation link in a private window to try the join flow.
+Sign in as `judge@demo.boohood.app` with your `DEMO_PASSWORD`. This account is an admin of Pumpkin Valley and has a gluten allergy and a tree-nut intolerance, so you can see all warning states and switch themes. `make seed` prints a demo invitation link: open it in a private window to try the join flow.
 
-If port 3000 is busy, run `npx next dev -p 3100` and set `APP_URL=http://localhost:3100` in `.env`.
+If port 3000 is busy, use another port: `make start PORT=3100`, `make status PORT=3100`. Run `make` to list every target.
 
-## Tests
+## Make targets
 
-| Command | What it checks |
+| Target | What it does |
 | --- | --- |
-| `npm run lint` | ESLint (Next.js rules) |
-| `npm run typecheck` | TypeScript strict mode |
-| `npm run db:test:prepare` | Creates and migrates the separate `boohood_test` database |
-| `npm test` | Unit, integration and property-based tests (Vitest and fast-check) against PostgreSQL |
-| `npm run test:e2e` | Playwright mobile journey on a Pixel 7 profile, including reduced motion |
-| `npm run build` | Production build |
+| `make setup` | First-time setup: dependencies, `.env`, database, migrations, test database, demo data |
+| `make start` / `make stop` / `make restart` | Run the database and dev server in the background, or stop them |
+| `make status` / `make logs` | Show the server, health check and database state, or follow the server log |
+| `make dev` | Run the dev server in the foreground |
+| `make seed` | Reload the synthetic demo data |
+| `make lint` / `make typecheck` | ESLint and TypeScript strict mode |
+| `make test` | Unit, integration and property-based tests (Vitest and fast-check) against PostgreSQL |
+| `make test-e2e` | Playwright mobile journey on a Pixel 7 profile, including reduced motion |
+| `make test-docs` | Documentation links and English/Spanish pairs |
+| `make check` | Lint, type check and tests |
+| `make build` / `make docker-build` / `make docker-run` | Production build, Docker image, and the image run locally on port 3200 |
+| `make clean` | Remove build output and test reports |
 
 Property-based tests cover tenant isolation, allergen detection, invitation validation and idempotency, and seasonal theme consistency.
 
@@ -71,20 +75,19 @@ Property-based tests cover tenant isolation, allergen detection, invitation vali
 The app is a single Next.js server plus PostgreSQL.
 
 ```bash
-docker build -t boohood .
+docker build -t boohood src
 docker run -p 3000:3000 -e DATABASE_URL=... -e APP_URL=https://your-domain boohood
 ```
 
-The container applies migrations at start and exposes `GET /api/health`. Seed demo data once with `DEMO_PASSWORD=... ALLOW_DEMO_SEED=1 npm run db:seed` against the target database. Hosted deployment has not been done yet.
+The container applies migrations at start and exposes `GET /api/health`. Seed demo data once against the target database with `cd src && DEMO_PASSWORD=... ALLOW_DEMO_SEED=1 npx prisma db seed`. Hosted deployment has not been done yet.
 
 ## Repository guide
 
 | Folder | Content |
 | --- | --- |
 | [.kiro/](.kiro/) | Kiro steering, specs ([requirements](.kiro/specs/boohood-mvp/requirements.md), [design](.kiro/specs/boohood-mvp/design.md), [tasks](.kiro/specs/boohood-mvp/tasks.md)) and agent hooks |
-| [src/](src/) | `app/` routes, `features/` domain modules with server-only services, `theme/` Seasonal Theme Engine, `components/` shared UI |
-| [prisma/](prisma/) | Schema, migrations and demo seed |
-| [tests/](tests/) | Unit, integration, property-based and end-to-end tests |
+| [Makefile](Makefile) | Start, stop, test and build commands |
+| [src/](src/) | The whole application: `app/` routes, `features/` domain modules with server-only services, `theme/` Seasonal Theme Engine, `components/` shared UI, `prisma/` schema, migrations and seed, `tests/` unit, integration, property-based and end-to-end tests, plus `package.json`, the Dockerfile and Docker Compose |
 | [01-product/](01-product/) – [05-hackathon/](05-hackathon/) | Product scope, architecture proposal, design system, Kiro prompt, rules checklist and submission drafts |
 | [docs/](docs/) | [Progress log and Kiro contributions](docs/progress.md), screenshots |
 
