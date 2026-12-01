@@ -52,3 +52,4 @@ next-env.d.ts
 
 # make start/stop runtime files (PID and logs)
 /.run/
+!.env.production.example

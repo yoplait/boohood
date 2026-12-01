@@ -79,7 +79,7 @@ docker build -t boohood src
 docker run -p 3000:3000 -e DATABASE_URL=... -e APP_URL=https://your-domain boohood
 ```
 
-The container applies migrations at start and exposes `GET /api/health`. Seed demo data once against the target database with `cd src && DEMO_PASSWORD=... ALLOW_DEMO_SEED=1 npx prisma db seed`. Hosted deployment has not been done yet.
+The container applies migrations at start and exposes `GET /api/health`. Seed demo data once against the target database with `cd src && DEMO_PASSWORD=... ALLOW_DEMO_SEED=1 npx prisma db seed`. Hosted deployment has not been done yet. Step-by-step guide for Vercel and Neon: [docs/deploy-vercel.md](docs/deploy-vercel.md).
 
 ## Repository guide
 

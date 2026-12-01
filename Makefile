@@ -10,7 +10,10 @@ LOG     := $(RUN)/dev.log
 COMPOSE := docker compose -f $(APP)/docker-compose.yml
 
 .DEFAULT_GOAL := help
+PROD_ENV := $(APP)/.env.production
+
 .PHONY: help setup install env db-up db-down db-status migrate seed test-db \
+        prod-migrate prod-seed prod-check \
         start stop restart status logs dev \
         test test-unit test-docs test-e2e lint typecheck check build \
         docker-build docker-run screenshots clean
@@ -131,6 +134,25 @@ docker-run: db-up ## Run the production image on port 3200 against the local dat
 
 screenshots: ## Capture docs/screenshots from the running app (needs make start and seed)
 	cd $(APP) && set -a && . ./.env && set +a && BASE_URL=$(URL) node scripts/screenshots.mjs
+
+# ---------------------------------------------------------------- production (Neon + Vercel)
+# Values come from src/.env.production (git-ignored). See docs/deploy-vercel.md.
+
+prod-migrate: ## Apply migrations to the production database (uses DIRECT_DATABASE_URL)
+	@test -f $(PROD_ENV) || { echo "Missing $(PROD_ENV). See docs/deploy-vercel.md"; exit 1; }
+	cd $(APP) && set -a && . ./.env.production && set +a && \
+	  DATABASE_URL="$${DIRECT_DATABASE_URL:-$$DATABASE_URL}" npx prisma migrate deploy
+
+prod-seed: ## Load demo data into production (asks first; replaces demo accounts only)
+	@test -f $(PROD_ENV) || { echo "Missing $(PROD_ENV). See docs/deploy-vercel.md"; exit 1; }
+	@printf "Replace the demo accounts in the PRODUCTION database? [y/N] "; read a; [ "$$a" = "y" ] || { echo "Cancelled"; exit 1; }
+	cd $(APP) && set -a && . ./.env.production && set +a && \
+	  NODE_ENV=production ALLOW_DEMO_SEED=1 DATABASE_URL="$${DIRECT_DATABASE_URL:-$$DATABASE_URL}" npx prisma db seed
+
+prod-check: ## Check the deployed app: make prod-check DEPLOY_URL=https://boohood.faresoft.tech
+	@curl -fsS -m 15 $(DEPLOY_URL)/api/health && echo "" && \
+	  printf "Landing: " && curl -s -o /dev/null -w "%{http_code}\n" -m 15 $(DEPLOY_URL)/ && \
+	  printf "Unknown pass page: " && (curl -s -m 15 $(DEPLOY_URL)/join/not-a-pass | grep -q "not recognized" && echo ok || echo FAIL)
 
 clean: ## Remove build output and test reports (keeps data and dependencies)
 	rm -rf $(APP)/.next $(APP)/test-results $(APP)/playwright-report $(APP)/tsconfig.tsbuildinfo
