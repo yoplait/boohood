@@ -2,29 +2,99 @@
 
 ## Architecture
 
-Use a single Next.js application with React, TypeScript and Tailwind CSS, backed by PostgreSQL and Prisma. Start with Auth.js or a compatible session provider and use Zod for server-side input validation. Use Server Components for reads and Server Actions or route handlers for mutations. Introduce a separate REST surface when an external consumer needs one.
+A single Next.js 16 application (App Router, React 19, TypeScript, Tailwind CSS 4) backed by PostgreSQL through Prisma 7 with the `pg` driver adapter. Zod validates every server-side input. Server Components read data; Server Actions perform mutations. Route handlers exist only for the health check and QR images.
 
-Organize implementation around accounts, neighborhoods, invitations, recipes, allergens, and shared UI. Keep theme tokens outside the business model so future seasonal experiences can reuse the same domains. Add physical packages when a second consumer needs them.
+Decisions and rationale:
+
+| Decision | Choice | Rationale |
+| --- | --- | --- |
+| Deployable | One Next.js app, `output: "standalone"` | Single container, no microservices. |
+| Repo layout | Single package with feature folders under `src/features` | No second consumer yet. A monorepo would cost time before the deadline. |
+| Auth | Email and password (bcrypt), opaque session token in an httpOnly cookie, SHA-256 digest stored in `Session` | No external provider or paid service. Revocable server sessions. Auth.js can replace it later behind `features/auth`. |
+| Tenant isolation | Every tenant query goes through `requireMembership(neighborhoodId)` and filters by `neighborhoodId` in the same query | Authorization stays on the server and cannot be bypassed by the client. |
+| Invitations | 32-byte random token shown once in the link. Only its SHA-256 digest is stored. Expiry and revocation fields. Redemption uses an upsert on the `(userId, neighborhoodId)` unique key | Tokens never sit in the database in plain text. Repeated redemption is idempotent. |
+| QR codes | `qrcode` package renders SVG on the server | No external API. |
+| Allergen logic | Pure function in `src/features/allergens/warnings.ts` | Fully unit-testable without a database. |
+| Theme | Tokens in `src/theme/` (CSS variables plus a `themes.ts` registry). Village scene SVG reads tokens | Seasonal skins can be added without touching domain code. See "Seasonal Theme Engine". |
+| AI Witch, map, gamification | Deferred (P1/P2) | Steering requires the MVP to stay independent of AI providers and paid services. No authorized AI credentials exist, and a fake integration is not allowed. |
+| Photos and object storage | Deferred. Recipes use an emoji cover | No storage service without authorization. The proposed architecture had object storage. |
+
+Module layout:
+
+```text
+src/
+  app/                  routes (UI only, call feature server functions)
+  features/
+    auth/               session, password, server actions
+    neighborhoods/      create, list, membership checks
+    invitations/        token generation, redemption, QR
+    recipes/            schema, queries, actions
+    allergens/          EU-14 taxonomy, profile schema, warning engine
+  server/               prisma client, logger, env
+  theme/                tokens and seasonal themes
+  components/           shared themed UI (village scene, cards, shield, cauldron loader)
+```
+
+Seasonal words appear only in `src/theme` and UI copy. Domain models use neutral names: `Neighborhood`, `Recipe`, `Invitation`.
 
 ## Data and access
 
 | Entity | Key relationships |
 | --- | --- |
-| User and DietaryProfile | One private profile per user |
-| Neighborhood and Membership | Unique user and neighborhood pair with member or admin role |
-| Invitation | Scoped to a neighborhood with token digest, expiry and revocation |
-| Recipe | Scoped to a neighborhood and author, with ingredients and disclosure fields |
+| User | email (unique), passwordHash, displayName |
+| Session | tokenHash (unique), userId, expiresAt |
+| DietaryProfile | one per user, owner-only. Lists of allergies, intolerances and preferences |
+| Neighborhood | name, description, createdBy |
+| Membership | unique `(userId, neighborhoodId)`, role `ADMIN` or `MEMBER` |
+| Invitation | neighborhoodId, tokenHash (unique), expiresAt, revokedAt, createdBy |
+| Recipe | neighborhoodId, authorId, title, description, servings, ingredients (JSON list of name and quantity), steps (JSON list), allergens (EU-14 codes), allergenStatus, crossContact, dietaryTags |
 
-Resolve session and membership before reading or mutating tenant-owned records. Scope record lookups by tenant and resource ID in the same query. Redeem invitations transactionally and enforce membership uniqueness in the database.
+Rules:
 
-Represent allergen declarations, cross-contact, and uncertainty explicitly. The warning computation takes a recipe disclosure and the current viewer's profile and returns declared matches, possible cross-contact, and unknowns. Avoid copying profile information into recipes, responses for other users, or logs.
+- Resolve the session and membership before reading or mutating tenant-owned records.
+- Scope lookups by tenant and resource ID in the same query (`findFirst({ where: { id, neighborhoodId } })`).
+- Only the author or a neighborhood admin may edit a recipe.
+- Dietary profiles are read only by their owner. The warning is computed on the server for the current viewer, and only the result reaches the page. Profiles are never sent to other users or logged.
+
+## Allergen warning engine
+
+Input: a recipe disclosure (`allergens[]`, `allergenStatus: DECLARED | UNKNOWN`, `crossContact: NONE | MAY_CONTAIN | UNKNOWN`, `mayContain[]`) and the viewer's profile (`allergies[]`, `intolerances[]`, `preferences[]`).
+
+Output: `{ level, conflicts[], crossContact[], unknowns[], preferenceMismatches[], message }`, where `level` is one of:
+
+| Level | Condition | Visual |
+| --- | --- | --- |
+| `CONFLICT` | A declared allergen matches an allergy or intolerance | "Curse" shield, warning icon, the text "Conflict: contains X" |
+| `CAUTION` | Possible cross-contact with a profile item, unknown disclosure, or a preference mismatch | "Fog" shield, question icon, text that explains the cause |
+| `NO_DECLARED_CONFLICT` | None of the above | "Ward" shield, the text "No declared conflict. This only reflects what the cook declared." |
+| `NO_PROFILE` | The viewer has no profile | Invites the viewer to set a profile and still lists the declared allergens |
+
+The engine never returns a "safe" state. Every state shows the standard disclaimer.
+
+## Seasonal Theme Engine
+
+The original proposal (`docs/planning/02-architecture/`) suggested a registry that resolves a theme per community and event, with tokens, assets, wording, an assistant persona, QR templates, and scheduled transitions. For the hackathon, the scope shrinks to what the demo needs:
+
+| Proposed | Built | Reason |
+| --- | --- | --- |
+| Theme registry | `src/theme/themes.ts` (`ThemeDefinition`, 4 themes) | Needed. Typed and testable. |
+| Design tokens per theme | `src/theme/tokens.css` with `[data-theme]` blocks | CSS variables only, no runtime cost. |
+| Per-community selection | `Neighborhood.theme` column and an admin-only `setNeighborhoodTheme` | Requirement 6.1 and 6.3. |
+| Fallback | `resolveTheme()` returns `halloween` for unknown ids | Requirement 6.4. |
+| Per-event and scheduled transitions | Not built | No events model in the MVP. Roadmap. |
+| Assistant persona, rewards | Wording only | The AI Witch and gamification are not built. |
+| Remaining 4 seasons, white label | Not built | P2 roadmap. |
+
+Invariants: a theme never changes domain data, tokens, or URLs, so QR codes keep working. Themes do not override the warning colors (`--bh-danger`, `--bh-caution`, `--bh-magic`), and warning text comes from `features/allergens`, not from theme wording.
 
 ## Visual design
 
-Use midnight blue and deep purple surfaces, pumpkin-orange actions, and green highlights with accessible contrast. Pair Gothic-inspired headings with a readable body typeface. Treat invitations as scrolls and recipes as spellbook pages while retaining clear button and form labels. Use protective-spell visuals around warning panels with plain-language text, icons, and reduced-motion variants.
+The design follows `docs/product-brief.md` and `docs/design-system.md`: night-purple surfaces, pumpkin-orange actions, mint highlights, and a vector village hero. Invitations appear as scrolls, recipes as spellbook pages, and warnings as shields with plain-language text and icons. Animations stop under `prefers-reduced-motion`.
 
 ## Verification and deployment
 
-Use Vitest for domain rules, PostgreSQL-backed integration tests for scoped access and invitation redemption, and Playwright for the mobile journey. Add GitHub Actions for lint, type checking, tests, and builds. Use Docker Compose for local PostgreSQL and synthetic demo data, with migrations as part of the documented deployment path.
-
-The initial release focuses on the private neighborhood, invitation, recipe, and warning flow. The AI Witch, map, family profiles, recipe QR codes, PWA, and gamification follow the MVP.
+- **Unit tests (Vitest):** warning engine, invitation token, and Zod schemas.
+- **Integration tests (Vitest against PostgreSQL):** tenant isolation, both allowed and denied paths, invite redemption including idempotency, expiry and revocation, and author-only edits. These tests skip with a clear message when `DATABASE_URL` is not reachable.
+- **End-to-end tests (Playwright, mobile viewport):** invitation to recipe with its warning, plus a reduced-motion check.
+- **GitHub Actions:** lint, typecheck, unit, integration (with a Postgres service), e2e, build, `npm audit`, and gitleaks secret scanning.
+- **Docker:** Docker Compose runs PostgreSQL for local development. A multi-stage `Dockerfile` builds the standalone app. `GET /api/health` reports database status.

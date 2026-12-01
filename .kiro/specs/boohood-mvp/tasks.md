@@ -19,8 +19,14 @@
 
 ## P1
 
+- [ ] 8. Implement the Seasonal Theme Engine registry and tokens for eight themes with tiers, plus themed recipe category labels.
+  - _Requirements: 6.1, 6.2, 6.9_
+- [ ] 9. Implement admin-only theme switching. Add property-based tests for data and URL invariance across switches, rejection for non-admins, and fallback for unknown ids.
+  - _Requirements: 6.3, 6.4, 6.5, 6.6_
+- [ ] 10. Verify the themes: same warning tokens and contrast of at least 4.5:1 in all eight themes (unit test), and ambient motion stopped under reduced motion (Playwright).
+  - _Requirements: 6.7, 6.8_
 - [ ] Validate AI Witch, recipe QR codes, family profiles, neighborhood map, and PWA as separate specs once the MVP is stable.
 
 ## P2
 
-- [ ] Evaluate competitions, gamification, additional themes, and notifications after the hackathon MVP.
+- [ ] Evaluate competitions, voting, gamification, the remaining seasonal themes, notifications, and white-label customization after the hackathon MVP.
