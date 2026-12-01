@@ -141,13 +141,13 @@ screenshots: ## Capture docs/screenshots from the running app (needs make start 
 prod-migrate: ## Apply migrations to the production database (uses DIRECT_DATABASE_URL)
 	@test -f $(PROD_ENV) || { echo "Missing $(PROD_ENV). See docs/deploy-vercel.md"; exit 1; }
 	cd $(APP) && set -a && . ./.env.production && set +a && \
-	  DATABASE_URL="$${DIRECT_DATABASE_URL:-$$DATABASE_URL}" npx prisma migrate deploy
+	  DATABASE_URL="$${DIRECT_DATABASE_URL:-$${DATABASE_URL_UNPOOLED:-$$DATABASE_URL}}" npx prisma migrate deploy
 
 prod-seed: ## Load demo data into production (asks first; replaces demo accounts only)
 	@test -f $(PROD_ENV) || { echo "Missing $(PROD_ENV). See docs/deploy-vercel.md"; exit 1; }
 	@printf "Replace the demo accounts in the PRODUCTION database? [y/N] "; read a; [ "$$a" = "y" ] || { echo "Cancelled"; exit 1; }
 	cd $(APP) && set -a && . ./.env.production && set +a && \
-	  NODE_ENV=production ALLOW_DEMO_SEED=1 DATABASE_URL="$${DIRECT_DATABASE_URL:-$$DATABASE_URL}" npx prisma db seed
+	  NODE_ENV=production ALLOW_DEMO_SEED=1 DATABASE_URL="$${DIRECT_DATABASE_URL:-$${DATABASE_URL_UNPOOLED:-$$DATABASE_URL}}" npx prisma db seed
 
 prod-check: ## Check the deployed app: make prod-check DEPLOY_URL=https://boohood.faresoft.tech
 	@curl -fsS -m 15 $(DEPLOY_URL)/api/health && echo "" && \
