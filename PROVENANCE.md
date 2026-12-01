@@ -26,7 +26,7 @@ The product idea, the concept documents and the illustrations were prepared with
 | `02-architecture/*.png`, `*.svg`, `themes.example.json` | Concept diagrams and an illustrative configuration |
 | `03-design/**/*.png` | Original vector concept illustrations. No third-party web imagery was downloaded or reused. The app does not ship these files: it redraws the scenes as its own SVG (`src/components/VillageScene.tsx`) |
 | `04-development/KIRO-PROMPT.md` | Instructions written for Kiro |
-| `05-hackathon/Demo-Script.md`, `Devpost-Submission.md`, `Project-Story.md` | Early submission drafts |
+| `05-hackathon/Demo-Script.md`, `Devpost-Submission.md`, `Project-Story.md` | Early submission drafts. Kiro rewrote `Demo-Script.md` and `Devpost-Submission.md` on 2026-12-01 from verified results. The originals remain in commit `103abc5` |
 
 The planning pack also held short notes and a merged PDF. During this Kiro session, the notes were folded into the detailed documents (`01-product/MVP-Scope.md`, `03-design/Design-System.md`, `05-hackathon/Requirements.md` and the `.kiro` specs). The merged PDF was removed because it only joined the two PDFs above.
 
