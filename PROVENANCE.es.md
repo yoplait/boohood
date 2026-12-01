@@ -28,7 +28,7 @@ La idea del producto, los documentos de concepto y las ilustraciones se preparar
 | `02-architecture/*.png`, `*.svg`, `themes.example.json` | Diagramas de concepto y una configuración de ejemplo |
 | `03-design/**/*.png` | Ilustraciones vectoriales originales de concepto. No se descargaron ni reutilizaron imágenes de terceros. La app no incluye estos archivos: redibuja las escenas como SVG propio (`src/components/VillageScene.tsx`) |
 | `04-development/KIRO-PROMPT.md` | Instrucciones escritas para Kiro |
-| `05-hackathon/Demo-Script.md`, `Devpost-Submission.md`, `Project-Story.md` | Primeros borradores de la entrega. Kiro reescribió `Demo-Script.md` y `Devpost-Submission.md` el 2026-12-01 a partir de resultados verificados. Los originales siguen en el commit `103abc5` |
+| `05-hackathon/Demo-Script.md`, `Devpost-Submission.md`, `Project-Story.md` | Primeros borradores de la entrega. Kiro reescribió `Demo-Script.md` y `Devpost-Submission.md` el 2026-12-01 a partir de resultados verificados. Los originales siguen en el commit `8fb0338` |
 
 El paquete de planificación también tenía notas cortas y un PDF combinado. En esta sesión de Kiro, las notas se integraron en los documentos detallados (`01-product/MVP-Scope.md`, `03-design/Design-System.md`, `05-hackathon/Requirements.md` y las specs de `.kiro`). El PDF combinado se eliminó porque solo unía los dos PDF anteriores.
 
@@ -36,21 +36,25 @@ El paquete de planificación también tenía notas cortas y un PDF combinado. En
 
 | Commit | Fecha | Contenido |
 | --- | --- | --- |
-| `f988cc4` "Initialize BooHood for Kiroween 2026" | 2026-11-30 17:36 CET | 13 archivos: `.gitignore`, `LICENSE` (MIT), `README.md`, `AGENTS.md`, `docs/kiroween-submission.md`, `docs/progress.md`, y los primeros borradores de `.kiro/steering/*.md` y `.kiro/specs/boohood-mvp/{requirements,design,tasks}.md` |
-| `325d792` "Record public repository verification" | 2026-11-30 18:02 CET | Una edición de `docs/kiroween-submission.md` |
+| `47ea78d` "Initialize BooHood for Kiroween 2026" | 2026-11-30 17:36 CET | 13 archivos: `.gitignore`, `LICENSE` (MIT), `README.md`, `AGENTS.md`, `docs/kiroween-submission.md`, `docs/progress.md`, y los primeros borradores de `.kiro/steering/*.md` y `.kiro/specs/boohood-mvp/{requirements,design,tasks}.md` |
+| `83c3f60` "Record public repository verification" | 2026-11-30 18:02 CET | Una edición de `docs/kiroween-submission.md` |
 
-Ninguno de los dos commits contiene código de la aplicación. En todo el historial anterior a Kiro no aparece ningún archivo `.ts`, `.tsx`, `.js`, `.json`, `.prisma`, `.css`, `.yml` ni `.sql`. El `docs/progress.md` de `f988cc4` ya lo decía: "Codex drafted the repository documentation, MVP specifications, and steering."
+Ninguno de los dos commits contiene código de la aplicación. En todo el historial anterior a Kiro no aparece ningún archivo `.ts`, `.tsx`, `.js`, `.json`, `.prisma`, `.css`, `.yml` ni `.sql`. El `docs/progress.md` de `47ea78d` ya lo decía: "Codex drafted the repository documentation, MVP specifications, and steering."
 
 ## 3. Desarrollo con Kiro (desde el 2026-12-01)
 
-Las sesiones del agente de Kiro IDE produjeron todos los commits desde `103abc5` en adelante. Cada mensaje de commit termina en `Assisted-by: Kiro IDE agent`.
+Las sesiones del agente de Kiro IDE produjeron todos los commits desde `8fb0338` en adelante. Cada mensaje de commit termina en `Assisted-by: Kiro IDE agent`.
 
-- **Specs:** refinó `requirements.md`, `design.md` y `tasks.md` (commit `f1f424f`). Cada tarea apunta a sus tests y commits.
-- **Base del proyecto:** ejecutó `create-next-app` (un starter estándar de Next.js, que las reglas aceptan como recurso de desarrollo estándar), instaló las dependencias y preparó el esquema de Prisma, las migraciones y Docker Compose (`88f2662`).
-- **Código de la aplicación:** todo lo que hay en `src/` (`b299ba6`, `7c1ad02`, `97ea2ac`).
-- **Tests:** unitarios, de integración, basados en propiedades y end-to-end (`21f7040`, `957566f`).
-- **Hooks, CI y despliegue:** `.kiro/hooks`, GitHub Actions y el Dockerfile (`214eead`, `ed61e4c`).
+- **Specs:** refinó `requirements.md`, `design.md` y `tasks.md` (commit `befcfa1`). Cada tarea apunta a sus tests y commits.
+- **Base del proyecto:** ejecutó `create-next-app` (un starter estándar de Next.js, que las reglas aceptan como recurso de desarrollo estándar), instaló las dependencias y preparó el esquema de Prisma, las migraciones y Docker Compose (`d4013e1`).
+- **Código de la aplicación:** todo lo que hay en `src/` (`f19e9fe`, `a5e9b73`, `c2a1e0d`).
+- **Tests:** unitarios, de integración, basados en propiedades y end-to-end (`9d9b578`, `a953d75`).
+- **Hooks, CI y despliegue:** `.kiro/hooks`, GitHub Actions y el Dockerfile (`24c1007`, `021ab83`).
 - **Diagnóstico:** los permisos del sandbox y del socket de Docker, y cuatro fallos encontrados al verificar (listados en `docs/progress.es.md`).
+
+## Corrección del email de autor (2026-12-01)
+
+A petición del propietario, el email de autor, committer y tagger de todos los commits pasó de la dirección noreply de GitHub (`2921648+yoplait@users.noreply.github.com`) a la dirección del propietario (`perezpardojc@gmail.com`). El cambio se hizo con `git fast-export`/`fast-import` y solo tocó los metadatos de identidad. Las fechas, los mensajes, el contenido de los archivos y el orden de los commits no cambian, así que cambiaron los hashes. Las referencias a commits de estos documentos se actualizaron a los hashes nuevos. El historial completo anterior al cambio se conserva en un bundle de git local, `boohood-pre-email-rewrite.bundle`.
 
 ## Pregunta abierta para la organización
 

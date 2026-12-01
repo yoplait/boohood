@@ -2,7 +2,7 @@
 
 [English](Devpost-Submission.md) · **Español**
 
-Traducción de referencia. **En Devpost se envía la versión en inglés**, porque las reglas exigen los materiales en inglés. Reescrito el 2026-12-01 a partir de resultados verificados. El borrador original de ChatGPT está en el commit `103abc5`. Rellena los campos entre corchetes solo con URL reales.
+Traducción de referencia. **En Devpost se envía la versión en inglés**, porque las reglas exigen los materiales en inglés. Reescrito el 2026-12-01 a partir de resultados verificados. El borrador original de ChatGPT está en el commit `8fb0338`. Rellena los campos entre corchetes solo con URL reales.
 
 - **Nombre:** BooHood
 - **Categoría:** Costume Contest

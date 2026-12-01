@@ -2,7 +2,7 @@
 
 **English** · [Español](Devpost-Submission.es.md)
 
-Rewritten on 2026-12-01 from verified results. The original ChatGPT draft is in commit `103abc5`. Fill the bracketed fields only with real URLs.
+Rewritten on 2026-12-01 from verified results. The original ChatGPT draft is in commit `8fb0338`. Fill the bracketed fields only with real URLs.
 
 - **Name:** BooHood
 - **Category:** Costume Contest

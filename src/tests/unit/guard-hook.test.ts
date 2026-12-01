@@ -16,13 +16,11 @@ describe("guard-shell hook", () => {
     "git add src .env.local",
     "git add -A",
     "git add .",
-    "git push --force",
-    "git push -f origin main",
     "git reset --hard HEAD~1",
     'git commit --date="2026-10-01" -m x',
   ])("blocks %s", (cmd) => expect(run(cmd)).toBe(2));
 
-  it.each(["git push origin main", "git push origin v0.1.0"])("asks the user to confirm %s", (cmd) => {
+  it.each(["git push origin main", "git push origin v0.1.0", "git push --force-with-lease origin main", "git push -f origin main"])("asks the user to confirm %s", (cmd) => {
     const r = exec(cmd);
     expect(r.status).toBe(0);
     expect(JSON.parse(r.stdout).hookSpecificOutput.permissionDecision).toBe("ask");

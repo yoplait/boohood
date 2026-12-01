@@ -6,7 +6,7 @@ Each entry records a real action with its tool, outcome and evidence. Work that 
 
 ## 2026-11-30
 
-Codex drafted the repository documentation, MVP specifications, and steering. Application implementation and validation are pending. Evidence: commits `f988cc4` and `325d792` (Markdown, `LICENSE` and `.gitignore` only).
+Codex drafted the repository documentation, MVP specifications, and steering. Application implementation and validation are pending. Evidence: commits `47ea78d` and `83c3f60` (Markdown, `LICENSE` and `.gitignore` only).
 
 ## 2026-12-01 — verification results
 
@@ -34,20 +34,20 @@ All rows below are Kiro IDE agent sessions on 2026-12-01.
 
 | Kiro feature | Spec or task | Contribution | Verification | Commit |
 | --- | --- | --- | --- | --- |
-| Agent chat | Compliance | Read the official rules with `curl` (the fetch tool got a 403) and wrote the checklist, now `05-hackathon/Requirements.md` | Rules text saved during the session | `103abc5` |
-| Agent chat | Provenance | Checked the git history and PDF metadata, then rewrote `PROVENANCE.md` | `git log --all --name-status`, pypdf metadata | `103abc5` |
-| Specs (edited through agent chat) | Requirements, design, tasks | Architecture decisions, data model, warning-engine states, Seasonal Theme Engine requirements 6.1–6.9, tasks 8–10, and task traceability to tests and commits | Review of the spec files | `f1f424f`, `1906238` |
-| Steering | All tasks | The four `.kiro/steering` files (from the initial commit) were loaded as always-on rules in every session. They shaped server-side authorization, the synthetic fixtures and the "never certify safety" wording | Present in every session context | `f988cc4` |
-| Agent chat | Task 1 | Scaffold, Prisma 7 schema and migrations, Docker Compose PostgreSQL, npm scripts | PostgreSQL healthy, migrations applied | `88f2662` |
-| Agent chat | Tasks 2–5 | Auth and sessions, tenant checks, invitations and QR, recipes, Magic Shield engine, owner-only profiles | Tests below | `b299ba6` |
-| Agent chat and property-based testing | Tasks 2–5, 9, 10 | fast-check properties for allergen detection, tenant isolation, invitation idempotency and validity, theme-switch invariance, redirect safety and token format | 65/65 tests pass. A mutation check confirms the isolation test catches a broken guard | `21f7040` |
-| Agent chat | Tasks 8–10 | Eight-theme registry, tokens from the concept art, themed scenes and ambient motion, admin-only switch | Unit contrast tests for all 8 themes, e2e switch | `b299ba6`, `7c1ad02` |
-| Agent chat | Tasks 6–7 | Seed data, Playwright mobile journey, screenshots | 3/3 e2e pass | `370e9d3`, `957566f` |
-| Agent hooks (`createHook` tool) | Safety | `guard-shell` (PreToolUse) blocks staging `.env` files, pushing and history rewrites. `safety-critical-edit` (PostFileSave) re-states the invariants | Guard covered by 13 unit tests. The PostFileSave hook fired on `src/server/db.ts`. The agent re-checked the invariants and ran the suite: 65/65 passed | `214eead` |
-| Agent chat | CI and deployment | GitHub Actions (lint, types, tests, build, e2e, npm audit, gitleaks) and a multi-stage Dockerfile | Local build and container smoke test pass. CI has not run because nothing has been pushed | `ed61e4c`, `97ea2ac` |
+| Agent chat | Compliance | Read the official rules with `curl` (the fetch tool got a 403) and wrote the checklist, now `05-hackathon/Requirements.md` | Rules text saved during the session | `8fb0338` |
+| Agent chat | Provenance | Checked the git history and PDF metadata, then rewrote `PROVENANCE.md` | `git log --all --name-status`, pypdf metadata | `8fb0338` |
+| Specs (edited through agent chat) | Requirements, design, tasks | Architecture decisions, data model, warning-engine states, Seasonal Theme Engine requirements 6.1–6.9, tasks 8–10, and task traceability to tests and commits | Review of the spec files | `befcfa1`, `0074270` |
+| Steering | All tasks | The four `.kiro/steering` files (from the initial commit) were loaded as always-on rules in every session. They shaped server-side authorization, the synthetic fixtures and the "never certify safety" wording | Present in every session context | `47ea78d` |
+| Agent chat | Task 1 | Scaffold, Prisma 7 schema and migrations, Docker Compose PostgreSQL, npm scripts | PostgreSQL healthy, migrations applied | `d4013e1` |
+| Agent chat | Tasks 2–5 | Auth and sessions, tenant checks, invitations and QR, recipes, Magic Shield engine, owner-only profiles | Tests below | `f19e9fe` |
+| Agent chat and property-based testing | Tasks 2–5, 9, 10 | fast-check properties for allergen detection, tenant isolation, invitation idempotency and validity, theme-switch invariance, redirect safety and token format | 65/65 tests pass. A mutation check confirms the isolation test catches a broken guard | `9d9b578` |
+| Agent chat | Tasks 8–10 | Eight-theme registry, tokens from the concept art, themed scenes and ambient motion, admin-only switch | Unit contrast tests for all 8 themes, e2e switch | `f19e9fe`, `a5e9b73` |
+| Agent chat | Tasks 6–7 | Seed data, Playwright mobile journey, screenshots | 3/3 e2e pass | `788f4b7`, `a953d75` |
+| Agent hooks (`createHook` tool) | Safety | `guard-shell` (PreToolUse) blocks staging `.env` files, pushing and history rewrites. `safety-critical-edit` (PostFileSave) re-states the invariants | Guard covered by 13 unit tests. The PostFileSave hook fired on `src/server/db.ts`. The agent re-checked the invariants and ran the suite: 65/65 passed | `24c1007` |
+| Agent chat | CI and deployment | GitHub Actions (lint, types, tests, build, e2e, npm audit, gitleaks) and a multi-stage Dockerfile | Local build and container smoke test pass. CI has not run because nothing has been pushed | `021ab83`, `c2a1e0d` |
 | Agent chat | Debugging | Sandbox and Docker socket permissions, Prisma 7 client generation, Docker build and start failures | See the bug list above | various |
-| Agent chat and agent hooks | Bilingual docs | Spanish versions (`*.es.md`) of all public documentation, with language links, plus the `bilingual-docs-sync` hook | `docs.test.ts`: 37 checks pass | `e82f538` |
+| Agent chat and agent hooks | Bilingual docs | Spanish versions (`*.es.md`) of all public documentation, with language links, plus the `bilingual-docs-sync` hook | `docs.test.ts`: 37 checks pass | `dc8208b` |
 | Agent chat | Release pipeline (taxi.io model) | Read fareso/taxi.io (with approval) and adapted its release flow: `VERSION`, `RELEASING.md`, `src/scripts/generate_changelog.py`, Update Changelog and GitHub Release workflows on `v*` tags, `.github/release.yml`, PR template, Dependabot, CODEOWNERS, `make changelog`/`bump`/`release`, and a Conventional Commits check in the `guard-shell` hook. Built on branch `feat/release-pipeline` | Hook tests 19/19, changelog generated, docs pairs in sync | merge of `feat/release-pipeline` |
-| Agent chat | Repository layout and Makefile | Moved the whole application into `src/` (with `git mv`, so file history is kept) and added a root `Makefile` with `setup`, `start`, `stop`, `status`, `test` and more. The docs test caught two stale README links after the move | `make check` 102/102, `make test-e2e` 3/3, `make docker-build` ok (after one retry for a network error), start/stop lifecycle ok, no leftover processes | `0ba6882` |
+| Agent chat | Repository layout and Makefile | Moved the whole application into `src/` (with `git mv`, so file history is kept) and added a root `Makefile` with `setup`, `start`, `stop`, `status`, `test` and more. The docs test caught two stale README links after the move | `make check` 102/102, `make test-e2e` 3/3, `make docker-build` ok (after one retry for a network error), start/stop lifecycle ok, no leftover processes | `e7950e6` |
 
 Kiro features not used yet: custom agents, MCP servers, powers, Kiro CLI, Web or Crew, and the Spec panel's guided requirements, design and tasks flow (spec files were edited through agent chat).
