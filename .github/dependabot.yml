@@ -1,0 +1,21 @@
+# Dependabot version updates, grouped per ecosystem (one PR instead of one per package),
+# as in fareso/taxi.io.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /src
+    schedule:
+      interval: weekly
+    groups:
+      app:
+        patterns:
+          - "*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"
