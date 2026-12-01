@@ -89,7 +89,8 @@ El contenedor aplica las migraciones al arrancar y expone `GET /api/health`. Car
 | [Makefile](Makefile) | Comandos para arrancar, parar, probar y construir |
 | [src/](src/) | Toda la aplicación: `app/` rutas, `features/` módulos de dominio con servicios solo de servidor, `theme/` motor de temas, `components/` interfaz compartida, `prisma/` esquema, migraciones y datos de demo, `tests/` tests unitarios, de integración, basados en propiedades y end-to-end, además de `package.json`, el Dockerfile y Docker Compose |
 | [01-product/](01-product/) – [05-hackathon/](05-hackathon/) | Alcance del producto, propuesta de arquitectura, sistema de diseño, prompt de Kiro, cumplimiento de reglas y borradores de la entrega |
-| [docs/](docs/) | [Registro de progreso y contribuciones de Kiro](docs/progress.es.md), capturas |
+| [docs/](docs/) | [Registro de progreso y contribuciones de Kiro](docs/progress.es.md), [guía de despliegue](docs/deploy-vercel.es.md), capturas |
+| [RELEASING.es.md](RELEASING.es.md), [CHANGELOG.md](CHANGELOG.md), [VERSION](VERSION) | Ramas, Conventional Commits, tags `v*` y el changelog generado |
 
 Quien contribuya, persona o agente de IA, empieza por [AGENTS.md](AGENTS.md). El trabajo previo se declara en [PROVENANCE.es.md](PROVENANCE.es.md).
 

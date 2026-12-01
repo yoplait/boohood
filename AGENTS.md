@@ -6,4 +6,5 @@
 - The application lives in `src/`. Use the root `Makefile` (`make setup`, `make start`, `make stop`, `make check`, `make test-e2e`), which wraps the npm scripts in `src/package.json`. CI runs the npm scripts with `working-directory: src`.
 - Cover tenant isolation, invite redemption, and allergen warning states. Test the mobile invitation-to-recipe path and reduced-motion behavior.
 - Update [project progress](docs/progress.md) with verification results. Record actual Kiro contributions with the surface, task, outcome, and commit or pull request when available.
+- Work on `feat/`, `fix/`, `docs/` or `chore/` branches and merge to `main` through a pull request. Write Conventional Commits (`type(scope): description`); the `guard-shell` hook enforces the format. Releases follow [RELEASING.md](RELEASING.md): `VERSION`, `make release` (local tag), a human pushes `vX.Y.Z`, and GitHub Actions regenerate `CHANGELOG.md` and publish the Release. Never edit `CHANGELOG.md` by hand.
 - Keep public documentation bilingual. English `*.md` is canonical. Update the Spanish `*.es.md` sibling in the same change. Specs, steering, this file and code stay in English.
