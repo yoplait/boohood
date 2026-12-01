@@ -1,6 +1,8 @@
 # Kiroween 2026 rules compliance and submission checklist
 
-This is the single compliance and submission checklist for BooHood. The other drafts in this folder ([Demo-Script.md](Demo-Script.md), [Devpost-Submission.md](Devpost-Submission.md), [Project-Story.md](Project-Story.md)) must describe only implemented features.
+**English** · [Español](Requirements.es.md)
+
+This is the single compliance and submission checklist for BooHood. The other drafts in this folder ([Demo-Script.md](Demo-Script.md), [Devpost-Submission.md](Devpost-Submission.md) and [Project-Story.md](Project-Story.md)) must describe only implemented features.
 
 Source: [Official Rules](https://kiroween.devpost.com/rules), read on 2026-12-01 (page states "Updated November 16, 2026"). The Devpost site blocks some automated fetchers, so re-read the page in a browser before submitting. The Official Rules prevail over this summary. Eligibility cannot be guaranteed by this document.
 
@@ -20,17 +22,17 @@ Source: [Official Rules](https://kiroween.devpost.com/rules), read on 2026-12-01
 
 | # | Rule | Status |
 | --- | --- | --- |
-| 1 | Working app built with Kiro (IDE, CLI, Web or Crew). "Insufficient use of Kiro" disqualifies. | In progress. Record real usage in `docs/progress.md`. |
+| 1 | Working app built with Kiro (IDE, CLI, Web or Crew). "Insufficient use of Kiro" disqualifies. | In progress. Real usage is recorded in `docs/progress.md`. |
 | 2 | Project newly created during the submission period. Disclose pre-existing code or work beyond standard frameworks, libraries and templates. | First commit 2026-11-30. Planning material disclosed in `PROVENANCE.md`. |
 | 3 | Public GitHub repo (not GitLab or Bitbucket) with an open source license visible in the repo About section. | Repo `yoplait/boohood`, MIT file present. Verify in the browser that it is public and the license is detected. |
 | 4 | `/.kiro` at the repo root and committed. Never add `.kiro` to `.gitignore`. | OK. Checked with `git check-ignore`. |
-| 5 | Repo contains all source, assets and instructions needed to run the app. | Pending implementation. |
+| 5 | Repo contains all source, assets and instructions needed to run the app. | Done locally: README instructions, verified from scratch with tests, build and Docker. |
 | 6 | Public URL to the working app. Judge credentials go in the Devpost form field only. The app must stay free and unrestricted until 29 Jan 2027. | Pending. |
-| 7 | Demo video under 3 minutes, public on YouTube, shows the app on its target device (the mobile flow), no third-party trademarks or copyrighted music. | Pending. |
-| 8 | Text description of the implemented features. All materials in English. | Pending. |
-| 9 | Write-up on how Kiro was used (see below). | Pending. |
+| 7 | Demo video under 3 minutes, public on YouTube, shows the app on its target device (the mobile flow), no third-party trademarks or copyrighted music. | Pending. Script in `Demo-Script.md`. |
+| 8 | Text description of the implemented features. All materials in English. | Draft in `Devpost-Submission.md`. |
+| 9 | Write-up on how Kiro was used (see below). | Draft. Evidence in `docs/progress.md`. |
 | 10 | Select the category (Costume Contest) and any bonus categories. | Pending. |
-| 11 | Original work owned by the entrant. Third-party SDKs, APIs, data and open source used within their licenses. | Keep a dependency license check in CI. |
+| 11 | Original work owned by the entrant. Third-party SDKs, APIs, data and open source used within their licenses. | Dependencies under open licenses. `npm audit` in CI. |
 | 12 | No financial or preferential support from AWS or Devpost for the project. | Confirm with the entrant. |
 
 ## Prior work and AI tools
@@ -70,14 +72,14 @@ Stage 1 is pass/fail: the project fits the theme and applies Kiro.
 
 Record real evidence for each item in `docs/progress.md`, and write "not used" where that is true. Do not invent usage.
 
-- [ ] Kiro surfaces used (IDE, CLI, Web, Crew) and how they differed.
-- [ ] Custom agents.
-- [ ] Agent hooks and the workflows they automate.
-- [ ] Spec-driven development versus vibe coding.
-- [ ] Steering docs and which strategy helped most.
-- [ ] MCP servers and what they enabled.
-- [ ] Property-based testing and any bugs it found.
-- [ ] Kiro powers.
+- [x] Kiro surfaces used (IDE, CLI, Web, Crew) and how they differed. IDE only.
+- [ ] Custom agents. Not used yet.
+- [x] Agent hooks and the workflows they automate.
+- [x] Spec-driven development versus vibe coding.
+- [x] Steering docs and which strategy helped most.
+- [ ] MCP servers and what they enabled. Not used yet.
+- [x] Property-based testing and any bugs it found.
+- [ ] Kiro powers. Not used yet.
 
 ## Optional bonus prizes
 

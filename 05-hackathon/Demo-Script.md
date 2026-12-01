@@ -1,5 +1,7 @@
 # Demo video script (under 3 minutes)
 
+**English** · [Español](Demo-Script.es.md)
+
 Record on a phone, or in a browser with a phone viewport, using the seeded demo. Record only working features. Use no copyrighted music and no third-party logos.
 
 | Time | Screen | Voice-over |

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Keep English and Spanish docs in sync",
+      "trigger": "PostFileSave",
+      "description": "When a bilingual public document is saved, reminds the agent to update its English or Spanish counterpart with the same content.",
+      "matcher": "(README|PROVENANCE|MVP-Scope|Design-System|Requirements|Devpost-Submission|Demo-Script|progress)(\\.es)?\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "A bilingual BooHood document was saved. English (*.md) is canonical for the hackathon; Spanish lives in the sibling *.es.md. Update the counterpart so both say the same thing: same sections, facts, statuses, commit ids and links (Spanish links point to *.es.md where a Spanish version exists). Do not add content to only one language. Then run `npx vitest run tests/unit/docs.test.ts` to confirm links and language pairs."
+      }
+    }
+  ]
+}

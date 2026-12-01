@@ -1,5 +1,7 @@
 # BooHood product scope
 
+**English** · [Español](MVP-Scope.es.md)
+
 Costume Contest entry. Connecting neighbors through spooky recipes, allergy awareness, and the magic of Halloween. Long-term vision: one platform, endless celebrations.
 
 Original concept: [Product-Vision.pdf](Product-Vision.pdf). Testable requirements: [.kiro/specs/boohood-mvp/requirements.md](../.kiro/specs/boohood-mvp/requirements.md).
@@ -43,4 +45,4 @@ A new user joins with a QR code, publishes a recipe, sees a declared conflict an
 
 ## Language
 
-The rules require English submission materials, so the UI and public docs are in English. Spanish is a later locale.
+The rules require English submission materials, so the UI is in English. The documentation is in English and Spanish. Spanish as a UI language comes later.

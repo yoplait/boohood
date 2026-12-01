@@ -1,5 +1,7 @@
 # Provenance
 
+**English** · [Español](PROVENANCE.es.md)
+
 This file records where each part of BooHood came from. It serves the Kiroween 2026 rule that entrants "must disclose any other pre-existing code or work incorporated into the Project" ([Official Rules, section 4, New Projects Only](https://kiroween.devpost.com/rules)).
 
 Reviewed on 2026-12-01 against `git log --all` and file metadata. The submission period runs from 30 Oct 2026 09:00 PT to 4 Dec 2026 14:00 PT.
@@ -41,15 +43,14 @@ Neither commit contains application code. No `.ts`, `.tsx`, `.js`, `.json`, `.pr
 
 ## 3. Kiro development (from 2026-12-01)
 
-Kiro IDE agent sessions did the following. These changes were not yet committed when this file was written.
+Kiro IDE agent sessions produced every commit from `103abc5` onward. Each commit message ends with `Assisted-by: Kiro IDE agent`.
 
-- **Specs:** refined `.kiro/specs/boohood-mvp/design.md` (architecture decisions, data model, warning engine, Seasonal Theme Engine), and added requirement section 6 plus the acceptance scenario to `requirements.md` and task 8 to `tasks.md`.
-- **Scaffold:** ran `create-next-app` (a standard Next.js starter, allowed by the rules as a standard development resource) and installed the dependencies.
-- **Database:** wrote the Prisma schema and the first migration (`prisma/migrations/20261201031027_init`), and configured Docker Compose for local PostgreSQL.
-- **Application code:** everything under `src/`: auth and sessions, neighborhoods and tenant checks, invitations and QR codes, recipes, allergen taxonomy and warning engine, dietary profiles, theme registry and tokens, UI components and pages.
-- **Diagnosis:** worked through the sandbox and Docker socket permission issues during setup.
-
-The changes are being committed incrementally. Each verified task is logged with its commit in `docs/progress.md`. Until it is committed, the work above has no git evidence and must not be cited in the submission.
+- **Specs:** refined `requirements.md`, `design.md` and `tasks.md` (commit `f1f424f`). Tasks are traced to tests and commits.
+- **Scaffold:** ran `create-next-app` (a standard Next.js starter, allowed by the rules as a standard development resource), installed the dependencies, and set up the Prisma schema, the migrations and Docker Compose (`88f2662`).
+- **Application code:** everything under `src/` (`b299ba6`, `7c1ad02`, `97ea2ac`).
+- **Tests:** unit, integration, property-based and end-to-end tests (`21f7040`, `957566f`).
+- **Hooks, CI and deployment:** `.kiro/hooks`, GitHub Actions and the Dockerfile (`214eead`, `ed61e4c`).
+- **Diagnosis:** the sandbox and Docker socket permissions, plus four bugs found during verification (listed in `docs/progress.md`).
 
 ## Open question for organizers
 
