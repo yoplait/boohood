@@ -20,6 +20,18 @@ process.stdin.on("end", () => {
     [/\bgit\s+commit\b.*--date/, "Do not change commit dates. Provenance must stay truthful."],
     [/\bgit\s+push\b/, "Publishing the repository needs explicit user approval."],
   ];
+  // Conventional Commits check for the first -m message (same rule as fareso/taxi.io git_guard).
+  const commit = /\bgit\b(?:\s+-c\s+\S+(?:\s+\S+)?)*\s+commit\b[^\n]*?\s-m\s+(["'])([\s\S]*?)\1/.exec(cmd);
+  if (commit) {
+    const subject = commit[2].split("\n")[0];
+    const ok = /^(feat|fix|perf|refactor|docs|test|chore|ci|build|revert)(\([\w./-]+\))?!?: \S/.test(subject);
+    if (!ok) {
+      process.stderr.write(
+        `Blocked by guard-shell hook: commit subject must follow Conventional Commits, for example "feat(theme): add Easter scene".\nSubject: ${subject.slice(0, 120)}\n`,
+      );
+      process.exit(2);
+    }
+  }
   for (const [re, why] of rules) {
     if (re.test(cmd)) {
       process.stderr.write(`Blocked by guard-shell hook: ${why}\nCommand: ${cmd.slice(0, 200)}\n`);
