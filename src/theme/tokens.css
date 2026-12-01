@@ -1,0 +1,249 @@
+/*
+ * BooHood Seasonal Theme Engine tokens.
+ * A neighborhood's `theme` id selects one block via [data-theme]. Scene colors
+ * come from the concept illustrations in 03-design/.
+ *
+ * Invariants (checked by tests/unit/theme-tokens.test.ts):
+ * - Every theme keeps a dark --bh-night so text stays readable (contrast >= 7:1).
+ * - Warning tokens (--bh-danger, --bh-caution, --bh-magic) are defined once here
+ *   and never overridden by a theme, so allergen states look the same everywhere.
+ */
+:root {
+  --bh-danger: #ff8a7a;
+  --bh-caution: #ffd66b;
+  --bh-magic: #8ee6b0;
+  --bh-ink: #f5f0ff;
+  --bh-parchment-ink: #3b2412;
+}
+
+:root,
+[data-theme="halloween"] {
+  --bh-night: #0d0b1a;
+  --bh-sky: #34235a;
+  --bh-surface: #261c3d;
+  --bh-surface-2: #3a2b58;
+  --bh-muted: #c9b8f0;
+  --bh-accent: #ffab52;
+  --bh-accent-ink: #2a1505;
+  --bh-moon: #f8ddaa;
+  --bh-glow: #ffab52;
+  --bh-pass-bg: linear-gradient(180deg, #f8e6bf, #ecd09a);
+  --scene-sky: #34235a;
+  --scene-moon: #f8ddaa;
+  --scene-star: #f1e6ff;
+  --scene-hills: #1e1938;
+  --scene-ground: #1d1833;
+  --scene-roof: #17142b;
+  --scene-wall-1: #5e3f68;
+  --scene-wall-2: #4b3360;
+  --scene-wall-3: #7f5068;
+  --scene-window: #ffab52;
+  --scene-door: #241a33;
+  --scene-ornament: #f7913d;
+  --scene-ornament-2: #ffad5a;
+  --scene-trim: transparent;
+  --scene-particle: #f5f0ff;
+}
+
+/* HollyHood: snowy village, warm lights (03-design/Christmas/06_tema_navidad.png) */
+[data-theme="christmas"] {
+  --bh-night: #0a1424;
+  --bh-sky: #26476a;
+  --bh-surface: #172a42;
+  --bh-surface-2: #22405f;
+  --bh-muted: #bcd3ec;
+  --bh-accent: #ffd58a;
+  --bh-accent-ink: #2a1a05;
+  --bh-moon: #f8ddaa;
+  --bh-glow: #bfe3ff;
+  --bh-pass-bg: linear-gradient(180deg, #fbf7ef, #efe4cf);
+  --scene-sky: #26476a;
+  --scene-moon: #f8ddaa;
+  --scene-star: #eef7ff;
+  --scene-hills: #c5d7ea;
+  --scene-ground: #dbe8f5;
+  --scene-roof: #eef7ff;
+  --scene-wall-1: #5e3f68;
+  --scene-wall-2: #4b3360;
+  --scene-wall-3: #7f5068;
+  --scene-window: #ffab52;
+  --scene-door: #241a33;
+  --scene-ornament: #d9473f;
+  --scene-ornament-2: #ffd58a;
+  --scene-trim: transparent;
+  --scene-particle: #ffffff;
+}
+
+/* BunnyHood: pastel spring evening (03-design/Easter/07_tema_pascua.png) */
+[data-theme="easter"] {
+  --bh-night: #160f1a;
+  --bh-sky: #77455f;
+  --bh-surface: #2c1d2c;
+  --bh-surface-2: #43293f;
+  --bh-muted: #f0c9dc;
+  --bh-accent: #f4c4d7;
+  --bh-accent-ink: #3a1022;
+  --bh-moon: #f8ddaa;
+  --bh-glow: #f5b8d8;
+  --bh-pass-bg: linear-gradient(180deg, #fde8f1, #f6cfe0);
+  --scene-sky: #77455f;
+  --scene-moon: #f8ddaa;
+  --scene-star: #fde8f1;
+  --scene-hills: #1e1938;
+  --scene-ground: #1d1833;
+  --scene-roof: #17142b;
+  --scene-wall-1: #5e3f68;
+  --scene-wall-2: #4b3360;
+  --scene-wall-3: #7f5068;
+  --scene-window: #ffab52;
+  --scene-door: #241a33;
+  --scene-ornament: #f5b8d8;
+  --scene-ornament-2: #ffab52;
+  --scene-trim: #ffab52;
+  --scene-particle: #ffd9ec;
+}
+
+/* FiestaHood: summer street party with lanterns (03-design/Other-Seasons/08_tema_fiestas.png) */
+[data-theme="summer"] {
+  --bh-night: #0e141b;
+  --bh-sky: #566f86;
+  --bh-surface: #1f2b38;
+  --bh-surface-2: #2d3e50;
+  --bh-muted: #cfdae6;
+  --bh-accent: #ffe29a;
+  --bh-accent-ink: #2a2005;
+  --bh-moon: #f8ddaa;
+  --bh-glow: #ffe29a;
+  --bh-pass-bg: linear-gradient(180deg, #fff6dc, #ffe6a8);
+  --scene-sky: #566f86;
+  --scene-moon: #f8ddaa;
+  --scene-star: #fde8f1;
+  --scene-hills: #1e1938;
+  --scene-ground: #1d1833;
+  --scene-roof: #17142b;
+  --scene-wall-1: #5e3f68;
+  --scene-wall-2: #4b3360;
+  --scene-wall-3: #7f5068;
+  --scene-window: #ffab52;
+  --scene-door: #241a33;
+  --scene-ornament: #f5b8d8;
+  --scene-ornament-2: #ffe29a;
+  --scene-trim: transparent;
+  --scene-particle: #ffe29a;
+}
+
+/* LoveHood: hearts on pink roofs (03-design/Other-Seasons/09_tema_san_valentin.png) */
+[data-theme="valentine"] {
+  --bh-night: #170a12;
+  --bh-sky: #783854;
+  --bh-surface: #2e1424;
+  --bh-surface-2: #47203a;
+  --bh-muted: #ffd0df;
+  --bh-accent: #ffb9cf;
+  --bh-accent-ink: #3a0a1c;
+  --bh-moon: #ffb8cf;
+  --bh-glow: #ffb9cf;
+  --bh-pass-bg: linear-gradient(180deg, #ffeef4, #ffd3e2);
+  --scene-sky: #783854;
+  --scene-moon: #ffb8cf;
+  --scene-star: #ffc4d8;
+  --scene-hills: #c4b5d0;
+  --scene-ground: #c4b5d0;
+  --scene-roof: #ffb8cf;
+  --scene-wall-1: #533a5e;
+  --scene-wall-2: #744a67;
+  --scene-wall-3: #8b5565;
+  --scene-window: #ffcd72;
+  --scene-door: #2f263b;
+  --scene-ornament: #b02c55;
+  --scene-ornament-2: #ffcd72;
+  --scene-trim: transparent;
+  --scene-particle: #ff8fb3;
+}
+
+/* CarnivalHood: masks on golden roofs (03-design/Other-Seasons/10_tema_carnaval.png) */
+[data-theme="carnival"] {
+  --bh-night: #0d0b1f;
+  --bh-sky: #393277;
+  --bh-surface: #1f1b44;
+  --bh-surface-2: #2e2862;
+  --bh-muted: #d4cdf5;
+  --bh-accent: #ffd264;
+  --bh-accent-ink: #2a1e02;
+  --bh-moon: #ffd264;
+  --bh-glow: #ffd264;
+  --bh-pass-bg: linear-gradient(180deg, #fff3cf, #ffe08f);
+  --scene-sky: #393277;
+  --scene-moon: #ffd264;
+  --scene-star: #ffd264;
+  --scene-hills: #c4b5d0;
+  --scene-ground: #c4b5d0;
+  --scene-roof: #ffd264;
+  --scene-wall-1: #533a5e;
+  --scene-wall-2: #744a67;
+  --scene-wall-3: #8b5565;
+  --scene-window: #ffcd72;
+  --scene-door: #2f263b;
+  --scene-ornament: #6b3f99;
+  --scene-ornament-2: #ffd264;
+  --scene-trim: transparent;
+  --scene-particle: #ffd264;
+}
+
+/* HarvestHood: autumn leaves on amber roofs (03-design/Other-Seasons/11_tema_otono.png) */
+[data-theme="harvest"] {
+  --bh-night: #150d07;
+  --bh-sky: #925b39;
+  --bh-surface: #2f1d12;
+  --bh-surface-2: #4a2e1c;
+  --bh-muted: #f2d3b5;
+  --bh-accent: #f9c66c;
+  --bh-accent-ink: #2a1604;
+  --bh-moon: #f9c66c;
+  --bh-glow: #f9c66c;
+  --bh-pass-bg: linear-gradient(180deg, #fbefd9, #f2d7a8);
+  --scene-sky: #925b39;
+  --scene-moon: #f9c66c;
+  --scene-star: #f9c66c;
+  --scene-hills: #c9b8ad;
+  --scene-ground: #c9b8ad;
+  --scene-roof: #f9c66c;
+  --scene-wall-1: #533a5e;
+  --scene-wall-2: #744a67;
+  --scene-wall-3: #8b5565;
+  --scene-window: #ffcd72;
+  --scene-door: #2f263b;
+  --scene-ornament: #a84a2a;
+  --scene-ornament-2: #6e2d17;
+  --scene-trim: transparent;
+  --scene-particle: #d8692f;
+}
+
+/* PartyHood: balloons on pink roofs (03-design/Other-Seasons/12_tema_cumpleanos.png) */
+[data-theme="birthday"] {
+  --bh-night: #0b1020;
+  --bh-sky: #516b9c;
+  --bh-surface: #1b2440;
+  --bh-surface-2: #29365c;
+  --bh-muted: #d6def2;
+  --bh-accent: #ffcae5;
+  --bh-accent-ink: #3a1026;
+  --bh-moon: #ffcae5;
+  --bh-glow: #ffcae5;
+  --bh-pass-bg: linear-gradient(180deg, #fff0f7, #ffd8ea);
+  --scene-sky: #516b9c;
+  --scene-moon: #ffcae5;
+  --scene-star: #ffcae5;
+  --scene-hills: #c4b5d0;
+  --scene-ground: #c4b5d0;
+  --scene-roof: #ffcae5;
+  --scene-wall-1: #533a5e;
+  --scene-wall-2: #744a67;
+  --scene-wall-3: #8b5565;
+  --scene-window: #ffcd72;
+  --scene-door: #2f263b;
+  --scene-ornament: #f48fb1;
+  --scene-ornament-2: #8fd3d1;
+  --scene-trim: transparent;
+  --scene-particle: #ffd264;
+}
