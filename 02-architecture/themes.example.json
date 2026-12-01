@@ -1,0 +1,85 @@
+{
+  "themes": [
+    {
+      "id": "boohood",
+      "name": "BooHood",
+      "season": "Halloween",
+      "tokens": {
+        "background": "#2b1d46",
+        "accent": "#ff994c"
+      },
+      "illustration": "05_tema_halloween.png"
+    },
+    {
+      "id": "hollyhood",
+      "name": "HollyHood",
+      "season": "Navidad",
+      "tokens": {
+        "background": "#24415e",
+        "accent": "#ffd58a"
+      },
+      "illustration": "06_tema_navidad.png"
+    },
+    {
+      "id": "bunnyhood",
+      "name": "BunnyHood",
+      "season": "Pascua",
+      "tokens": {
+        "background": "#91bdad",
+        "accent": "#f4c4d7"
+      },
+      "illustration": "07_tema_pascua.png"
+    },
+    {
+      "id": "fiestahood",
+      "name": "FiestaHood",
+      "season": "Verano",
+      "tokens": {
+        "background": "#e9a76e",
+        "accent": "#ffe29a"
+      },
+      "illustration": "08_tema_fiestas.png"
+    },
+    {
+      "id": "lovehood",
+      "name": "LoveHood",
+      "season": "San Valentín",
+      "tokens": {
+        "background": "#783854",
+        "accent": "#ffb9cf"
+      },
+      "illustration": "09_tema_san_valentin.png"
+    },
+    {
+      "id": "carnivalhood",
+      "name": "CarnivalHood",
+      "season": "Carnaval",
+      "tokens": {
+        "background": "#393277",
+        "accent": "#ffd264"
+      },
+      "illustration": "10_tema_carnaval.png"
+    },
+    {
+      "id": "harvesthood",
+      "name": "HarvestHood",
+      "season": "Otoño",
+      "tokens": {
+        "background": "#925b39",
+        "accent": "#f9c66c"
+      },
+      "illustration": "11_tema_otono.png"
+    },
+    {
+      "id": "partyhood",
+      "name": "PartyHood",
+      "season": "Cumpleaños",
+      "tokens": {
+        "background": "#516b9c",
+        "accent": "#ffcae5"
+      },
+      "illustration": "12_tema_cumpleanos.png"
+    }
+  ],
+  "defaultTheme": "boohood"
+}
