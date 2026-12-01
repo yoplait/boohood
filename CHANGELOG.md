@@ -13,44 +13,48 @@ Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 _Release(s) tagged on this date: `v0.1.0`_
 
 ### Features
-- neighborhoods, QR invitations, recipes, Magic Shield and theme engine (`b299ba6`)
-- theme: seasonal village scenes, ambient motion and themed header (`7c1ad02`)
-- seed: synthetic Pumpkin Valley demo data (`370e9d3`)
-- deploy: Vercel and Neon deployment guide and prod make targets (`2f80dc9`)
+- neighborhoods, QR invitations, recipes, Magic Shield and theme engine (`f19e9fe`)
+- theme: seasonal village scenes, ambient motion and themed header (`a5e9b73`)
+- seed: synthetic Pumpkin Valley demo data (`788f4b7`)
+- deploy: Vercel and Neon deployment guide and prod make targets (`1715a45`)
+- deploy: pin Vercel functions to fra1 and use Neon unpooled URL for migrations (`b35d138`)
+- deploy: merge branch feat/vercel-deploy (`93b5fd3`)
 
 ### Fixes
-- lazy database client and runnable Docker image (`97ea2ac`)
+- lazy database client and runnable Docker image (`c2a1e0d`)
+- kiro: ask for confirmation on git push instead of blocking it (`871a331`)
+- kiro: merge branch fix/guard-push-confirm (`7de7d69`)
 
 ### Refactors
-- move the application into src/ and add a Makefile (`0ba6882`)
+- move the application into src/ and add a Makefile (`e7950e6`)
 
 ### Documentation
-- add planning material and provenance record (`103abc5`)
-- README run instructions, verified progress log and task traceability (`1906238`)
-- hackathon: Devpost draft and demo script from verified features (`a32fd3d`)
-- English and Spanish versions of all public documentation (`e82f538`)
-- record restructure verification in progress log (`0808d6f`)
+- add planning material and provenance record (`8fb0338`)
+- README run instructions, verified progress log and task traceability (`0074270`)
+- hackathon: Devpost draft and demo script from verified features (`3458b4e`)
+- English and Spanish versions of all public documentation (`dc8208b`)
+- record restructure verification in progress log (`46c0ec2`)
 
 ### Tests
-- unit, integration and property-based tests (`21f7040`)
-- e2e: mobile invitation-to-recipe journey and reduced motion (`957566f`)
+- unit, integration and property-based tests (`9d9b578`)
+- e2e: mobile invitation-to-recipe journey and reduced motion (`a953d75`)
 
 ### Chores
-- kiro: add guard-shell and safety-critical-edit agent hooks (`214eead`)
+- kiro: add guard-shell and safety-critical-edit agent hooks (`24c1007`)
 
 ### CI
-- lint, typecheck, tests, build, e2e, audit and secret scan; Dockerfile (`ed61e4c`)
-- release: changelog generator, release workflows and versioning (`bad6da5`)
-- release: merge branch feat/release-pipeline (`7ea9e26`)
+- lint, typecheck, tests, build, e2e, audit and secret scan; Dockerfile (`021ab83`)
+- release: changelog generator, release workflows and versioning (`041694c`)
+- release: merge branch feat/release-pipeline (`d112428`)
 
 ### Build
-- scaffold Next.js 16 app with Prisma 7 and local PostgreSQL (`88f2662`)
+- scaffold Next.js 16 app with Prisma 7 and local PostgreSQL (`d4013e1`)
 
 ### Other
-- spec: refine MVP requirements, design and tasks (`f1f424f`)
+- spec: refine MVP requirements, design and tasks (`befcfa1`)
 
 ## 2026-11-30
 
 ### Other
-- Initialize BooHood for Kiroween 2026 (`f988cc4`)
-- Record public repository verification (`325d792`)
+- Initialize BooHood for Kiroween 2026 (`47ea78d`)
+- Record public repository verification (`83c3f60`)

@@ -1,0 +1,23 @@
+# Never upload local secrets or build output with `vercel deploy`.
+.env
+.env.*
+!.env.example
+!.env.production.example
+src/.env
+src/.env.*
+!src/.env.example
+!src/.env.production.example
+node_modules
+src/node_modules
+src/.next
+src/generated
+src/test-results
+src/playwright-report
+.run
+.vercel
+01-product
+02-architecture
+03-design
+04-development
+05-hackathon
+docs/screenshots

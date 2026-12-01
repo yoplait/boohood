@@ -2,100 +2,115 @@
 
 **English** · [Español](deploy-vercel.es.md)
 
-This guide puts BooHood on a public URL at no cost. The app runs on **Vercel (Hobby plan)** and PostgreSQL runs on **Neon (Free plan)**. Both are free with no card. Neon's free plan has no time limit, so the app can stay online until judging ends on 29 Jan 2027.
+BooHood runs on **Vercel (Hobby plan)** with **Neon PostgreSQL (Free plan)**, both at no cost. Neon's free plan has no time limit, so the app stays online until judging ends on 29 Jan 2027. The Hobby plan is for personal, non-commercial use. A hackathon demo fits; a commercial BooHood would need Vercel Pro.
 
-Vercel's Hobby plan is for personal, non-commercial use. A hackathon demo fits. A commercial BooHood would need Vercel Pro or another host.
+**Live deployment (done on 2026-12-01 with the steps below):**
 
-## Overview
-
-| Step | Who | Where |
-| --- | --- | --- |
-| 1. Push the code to GitHub | You | Terminal |
-| 2. Create the database | You | neon.com |
-| 3. Migrate and seed the database | Kiro or you | `make prod-migrate`, `make prod-seed` |
-| 4. Import the repository | You | vercel.com |
-| 5. Check the deployment | Kiro or you | `make prod-check` |
-| 6. Add `boohood.faresoft.tech` | You in Vercel, then the DNS (Terraform) step | Vercel and Namecheap |
-
-## 1. Push the code to GitHub
-
-Vercel builds from GitHub, so the repository must contain the latest commits.
-
-```bash
-git push origin main
-```
-
-Then check on <https://github.com/yoplait/boohood> that the repository is **public** and that **About** shows the MIT license.
-
-## 2. Create the database in Neon
-
-1. Sign in at <https://neon.com> and create a project:
-   - **Name:** `boohood`
-   - **Postgres version:** 17
-   - **Region:** AWS Europe Central (Frankfurt), `eu-central-1`
-2. Open **Connect** and copy two connection strings:
-   - **Pooled** (the host contains `-pooler`). The app uses this one.
-   - **Direct** (turn off "Connection pooling"). Migrations use this one.
-
-   Both must end in `?sslmode=require`.
-
-## 3. Migrate and seed the production database
-
-On your machine, create `src/.env.production` from the example. Git ignores this file, so it is never committed.
-
-```bash
-cp src/.env.production.example src/.env.production
-```
-
-Fill in the values:
-
-| Variable | Value |
+| Item | Value |
 | --- | --- |
-| `DATABASE_URL` | Neon **pooled** string |
-| `DIRECT_DATABASE_URL` | Neon **direct** string |
-| `APP_URL` | `https://boohood.faresoft.tech` |
-| `DEMO_PASSWORD` | A new long random password, different from your local one. Generate it with `openssl rand -base64 18` |
+| Public URL | <https://boohood.faresoft.tech> |
+| Health check | `GET /api/health` returns `{"status":"ok","db":"ok"}` |
+| Vercel project | `faresoft/boohood`, Root Directory `src`, connected to GitHub `yoplait/boohood` (production branch `main`) |
+| Functions region | `fra1` (Frankfurt), set in `src/vercel.json` |
+| Database | Neon `boohood-db`, plan `free_v3`, region `fra1`, connected to Production and Preview |
+| DNS | `CNAME boohood → b5950c9cdf4a8fe4.vercel-dns-017.com.` (TTL 300), managed in the fareso/infra Terraform (`dns-faresoft`) |
+| HTTPS | Let's Encrypt certificate issued by Vercel, valid until 1 Mar 2027 |
 
-Then run:
+The rest of this guide shows how to reproduce it from scratch with the Vercel CLI.
+
+## 0. Requirements
+
+- The code is on GitHub `main`.
+- The Vercel CLI is installed. Use **version 65.16.0**: version 68 ships a native binary that failed on this Mac with `Unknown system error -88`.
+
+  ```bash
+  npm i -g vercel@65.16.0
+  vercel login           # opens the browser; you approve once
+  vercel teams ls        # the team is "faresoft"
+  ```
+
+## 1. Create the project (Root Directory `src`)
+
+`vercel link` cannot set the Root Directory, so create the project through the Vercel API with the CLI token. Then link the local copy:
 
 ```bash
-make prod-migrate     # creates the tables in Neon
-make prod-seed        # asks for confirmation, then loads the synthetic demo data
+TOKEN=$(python3 -c "import json;print(json.load(open('$HOME/Library/Application Support/com.vercel.cli/auth.json'))['token'])")
+curl -s -X POST "https://api.vercel.com/v11/projects?slug=faresoft" \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"name":"boohood","framework":"nextjs","rootDirectory":"src","gitRepository":{"type":"github","repo":"yoplait/boohood"}}'
+
+vercel link --yes --project boohood --scope faresoft
 ```
 
-`make prod-seed` prints a demo invitation link. Keep it for testing. It only replaces accounts ending in `@demo.boohood.app`.
+- **Git connection:** the project is linked to GitHub, so every push to `main` deploys to production and every pull request gets a preview.
+- **Node.js version:** comes from `"engines": {"node": "24.x"}` in `src/package.json`. The API does not accept a `nodeVersion` field.
+- **Ignored files:** `vercel link` creates `.vercel/` and `.env.local`. Git ignores both.
 
-## 4. Import the repository in Vercel
-
-1. On <https://vercel.com/new>, choose **Import Git Repository**, then **GitHub**, and authorize access to `yoplait/boohood`.
-2. Configure the project:
-
-   | Setting | Value |
-   | --- | --- |
-   | Project name | `boohood` |
-   | Framework preset | Next.js (detected automatically) |
-   | **Root Directory** | **`src`** (click **Edit**, choose `src`). This is required: the app lives in `src/` |
-   | Build command | default (`npm run build`, which runs `prisma generate && next build`) |
-   | Install command | default |
-   | Node.js version | 24.x (read from `package.json`) |
-
-3. Under **Environment Variables**, add these for **Production** and **Preview**:
-
-   | Name | Value |
-   | --- | --- |
-   | `DATABASE_URL` | Neon **pooled** string |
-   | `APP_URL` | `https://boohood.faresoft.tech`. Until the domain works, use the `https://boohood-….vercel.app` address Vercel gives you, then change it in step 6 |
-
-   Do not add `DEMO_PASSWORD` or `DIRECT_DATABASE_URL`. The running app does not need them.
-
-4. Click **Deploy**. The first build takes about a minute.
-
-## 5. Check the deployment
-
-Replace the address with your Vercel URL:
+## 2. Create the Neon database
 
 ```bash
-make prod-check DEPLOY_URL=https://boohood-xxxx.vercel.app
+vercel integration add neon --name boohood-db --billing-plan free_v3 \
+  --meta region=fra1 --meta auth=false -e production -e preview --no-env-pull --scope faresoft
+```
+
+The CLI asks you to accept the Vercel Marketplace addendum and Neon's terms and privacy policy. This step must be done by a person. Neon then adds these variables to the project:
+
+- `DATABASE_URL`: pooled connection. The app uses this one.
+- `DATABASE_URL_UNPOOLED`: direct connection. Migrations use this one.
+- `PG*` and `POSTGRES_*` helpers.
+
+## 3. Production variables and local secrets
+
+```bash
+printf "https://boohood.faresoft.tech" | vercel env add APP_URL production --scope faresoft
+printf "https://boohood.faresoft.tech" | vercel env add APP_URL preview --scope faresoft
+
+vercel env pull src/.env.production --environment production --yes --scope faresoft
+```
+
+`src/.env.production` is git-ignored and excluded from uploads by `.vercelignore`. Add the demo password to that file locally. It is not a Vercel variable.
+
+```bash
+printf 'DEMO_PASSWORD="%s"\n' "$(openssl rand -base64 18 | tr -d '/+=')" >> src/.env.production
+```
+
+## 4. Migrate and seed
+
+```bash
+make prod-migrate      # uses DATABASE_URL_UNPOOLED; applies every migration
+make prod-seed         # asks for confirmation; loads the synthetic demo data
+```
+
+`make prod-seed` only replaces accounts ending in `@demo.boohood.app` and prints a fresh demo invitation link.
+
+## 5. Deploy
+
+```bash
+vercel deploy --prod --yes --scope faresoft
+```
+
+The CLI uploads the repository root, about 850 KB, and builds in `src/`. `.vercelignore` keeps secrets, `node_modules`, build output and the planning folders out of the upload. After this first deployment, pushes to `main` deploy automatically.
+
+## 6. Custom domain and DNS
+
+```bash
+vercel domains add boohood.faresoft.tech boohood --scope faresoft
+```
+
+Vercel answers with the DNS record to create:
+
+| Type | Name | Value | TTL |
+| --- | --- | --- | --- |
+| CNAME | `boohood` | `b5950c9cdf4a8fe4.vercel-dns-017.com.` | 300 |
+
+`cname.vercel-dns.com.` also works, but the project-specific value comes first. The zone `faresoft.tech` lives in the separate fareso/infra Terraform repository (`dns-faresoft`), which publishes the record in Namecheap. No TXT record is needed. Vercel shows `verified: true` and, once the CNAME resolves, `misconfigured: false`. It then issues the HTTPS certificate on its own.
+
+The CNAME target is not a website. Opening `https://b5950c9cdf4a8fe4.vercel-dns-017.com/` returns `404 DEPLOYMENT_NOT_FOUND`, which is expected.
+
+## 7. Check
+
+```bash
+make prod-check DEPLOY_URL=https://boohood.faresoft.tech
 ```
 
 Expected output:
@@ -106,32 +121,16 @@ Landing: 200
 Unknown pass page: ok
 ```
 
-Then test on a phone over mobile data:
+If your machine still says "Could not resolve host", it has cached the old negative DNS answer. Check through a public resolver instead:
 
-1. Sign in as `judge@demo.boohood.app` with the production `DEMO_PASSWORD`.
-2. Open a recipe and check the warning.
-3. Switch the season and back.
-4. Open the invitation link from step 3 in a private window.
+```bash
+dig +short boohood.faresoft.tech @8.8.8.8
+curl -s --resolve boohood.faresoft.tech:443:$(dig +short b5950c9cdf4a8fe4.vercel-dns-017.com @8.8.8.8 | tail -1) https://boohood.faresoft.tech/api/health
+```
 
-## 6. Custom domain `boohood.faresoft.tech`
+On macOS, `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` clears the cache.
 
-1. In Vercel, open **BooHood**, then **Settings**, then **Domains**, then **Add**, and type `boohood.faresoft.tech`.
-2. Vercel shows a DNS record to create:
-
-   | Type | Name | Value |
-   | --- | --- | --- |
-   | CNAME | `boohood` | the value shown by Vercel (for example `xxxx.vercel-dns-xxx.com`) |
-
-3. **Hand-off to the DNS step:** copy the **Value** exactly as shown, or take a screenshot. The zone `faresoft.tech` is managed in the separate infrastructure Terraform repository (`dns-faresoft`), not in this repo. That step adds the CNAME, applies it in Namecheap and checks that it resolves publicly.
-4. Wait until Vercel shows **Valid Configuration**. Vercel then issues the HTTPS certificate on its own.
-5. If `APP_URL` still points at the `vercel.app` address, change it to `https://boohood.faresoft.tech` (**Settings**, then **Environment Variables**) and redeploy (**Deployments**, then **⋯**, then **Redeploy**). Invitation links and QR codes are built from `APP_URL`.
-6. Run the check again:
-
-   ```bash
-   make prod-check DEPLOY_URL=https://boohood.faresoft.tech
-   ```
-
-   Then create a new Ghost Pass in the app, so its QR code uses the final domain.
+Deployment URLs such as `boohood-xxxx-faresoft.vercel.app` show "Protected by Vercel Authentication". This is Vercel's default deployment protection. The custom domain is public, and it is the URL to give judges.
 
 ## Judge access
 
@@ -141,16 +140,17 @@ Then test on a phone over mobile data:
 
 ## Updates and rollback
 
-- Every push to `main` deploys automatically. Pull requests get preview URLs.
-- If a new deployment breaks, open **Deployments**, choose the last good one, then **⋯** and **Promote to Production**. This is instant.
-- New migrations: run `make prod-migrate` **before** pushing the code that needs them.
+- **Code changes:** every push to `main` deploys automatically, and pull requests get preview URLs.
+- **Rollback:** open **Deployments**, choose the last good one, then **⋯** and **Promote to Production**. This is instant.
+- **New migrations:** run `make prod-migrate` **before** pushing the code that needs them.
 
 ## Troubleshooting
 
 | Symptom | Likely cause and fix |
 | --- | --- |
+| `vercel` fails with "Unknown system error -88" | Install the JavaScript CLI: `npm i -g vercel@65.16.0` |
+| `vercel integration add` stops after the terms text | It is waiting for "Accept all of the documents?". Run it in an interactive terminal |
 | Build fails with "No Next.js version detected" | Root Directory is not `src`. Fix it in **Settings**, then **General** |
-| `/api/health` returns 503 `db: unreachable` | `DATABASE_URL` missing or wrong in Vercel, or the string lacks `?sslmode=require` |
-| Sign-in works but data is missing | `make prod-migrate` or `make prod-seed` was not run against this database |
-| Invitation links point to `localhost` or `vercel.app` | `APP_URL` is wrong. Update it and redeploy |
-| Domain stuck on "Invalid Configuration" | The CNAME is not published yet. Check with `dig +short boohood.faresoft.tech CNAME` |
+| `/api/health` returns 503 `db: unreachable` | `DATABASE_URL` is missing in the environment, or the database is not migrated |
+| Invitation links point to the wrong host | `APP_URL` is wrong. Update it and redeploy |
+| Domain shows "Invalid Configuration" | The CNAME is not published yet. Check with `dig +short boohood.faresoft.tech CNAME @8.8.8.8` |
