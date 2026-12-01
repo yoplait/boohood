@@ -1,5 +1,7 @@
 # BooHood design system
 
+**English** · [Español](Design-System.es.md)
+
 Visual references live in this folder: [Halloween/](Halloween/), [Christmas/](Christmas/), [Easter/](Easter/), [Other-Seasons/](Other-Seasons/) and [UI-Mockups/](UI-Mockups/). They are original concept illustrations (see [PROVENANCE.md](../PROVENANCE.md)) used as inspiration. The app does not ship these PNG files: it recreates the scenes as its own SVG and CSS.
 
 ## Principles
@@ -31,7 +33,7 @@ Visual references live in this folder: [Halloween/](Halloween/), [Christmas/](Ch
 | `--bh-caution` | `#ffd66b` | Unknown and cross-contact states |
 | `--bh-moon` | `#f8ddaa` | Moon, parchment highlights |
 
-Seasonal themes override the same variables through `[data-theme="…"]`. The available themes are `halloween`, `christmas`, `easter` and `summer`. Themes never override `--bh-danger`, `--bh-caution` or `--bh-magic`, so warning states look the same everywhere.
+Seasonal themes override the same variables through `[data-theme="…"]`. The available themes are `halloween`, `christmas`, `easter`, `summer`, `valentine`, `carnival`, `harvest` and `birthday`. Themes never override `--bh-danger`, `--bh-caution` or `--bh-magic`, so warning states look the same everywhere.
 
 ## Type
 
@@ -60,13 +62,13 @@ The theme changes presentation only. Names other than BooHood are provisional an
 | Recipe book | Spellbook | Christmas recipe book | Recipe basket | Street feast book |
 | Assistant (P1) | Friendly witch | Kitchen elf | Kitchen bunny | Party chef |
 | Points (P2) | Pumpkins | Stars | Eggs | — |
-| Ambient motion | Ghosts, bats | Snowflakes | Butterflies | Lanterns |
+| Ambient motion | Ghosts, bats | Snowflakes | Butterflies | Fireflies |
 | Contest (P2) | Best costume | Best decoration | Egg hunt | — |
 
-Roadmap themes shown in [Other-Seasons/](Other-Seasons/), not implemented: LoveHood (hearts), CarnivalHood (masks), HarvestHood (autumn market) and PartyHood (balloons).
+Preview themes based on [Other-Seasons/](Other-Seasons/): LoveHood (hearts), CarnivalHood (masks), HarvestHood (autumn market) and PartyHood (balloons). They have their own palette, scene and wording, but are labelled as previews.
 
 ## Motion
 
 - Use only CSS keyframes. The MVP needs no animation library.
-- Effects: twinkle (4–7 s), window flicker, ghost float, bat flight, cauldron bubbles, and a page-turn fade.
+- Effects: twinkle (4–7 s), window flicker, ghost float, bat flight, seasonal particles, cauldron bubbles, and a page-turn fade.
 - Under `@media (prefers-reduced-motion: reduce)`, every animation stops and transitions drop to 0 ms.

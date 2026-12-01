@@ -6,3 +6,4 @@
 - Use npm scripts for local development and CI. Add and document `npm ci`, `npm run dev`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`, and `npm run build` as those scripts are introduced.
 - Cover tenant isolation, invite redemption, and allergen warning states. Test the mobile invitation-to-recipe path and reduced-motion behavior.
 - Update [project progress](docs/progress.md) with verification results. Record actual Kiro contributions with the surface, task, outcome, and commit or pull request when available.
+- Keep public documentation bilingual. English `*.md` is canonical. Update the Spanish `*.es.md` sibling in the same change. Specs, steering, this file and code stay in English.

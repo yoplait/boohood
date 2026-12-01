@@ -1,5 +1,7 @@
 # BooHood implementation progress
 
+**English** · [Español](progress.es.md)
+
 Each entry records a real action with its tool, outcome and evidence. Work that is not committed is marked "uncommitted", and must not be cited in the submission until it has a commit.
 
 ## 2026-11-30
@@ -34,7 +36,7 @@ All rows below are Kiro IDE agent sessions on 2026-12-01.
 | --- | --- | --- | --- | --- |
 | Agent chat | Compliance | Read the official rules with `curl` (the fetch tool got a 403) and wrote the checklist, now `05-hackathon/Requirements.md` | Rules text saved during the session | `103abc5` |
 | Agent chat | Provenance | Checked the git history and PDF metadata, then rewrote `PROVENANCE.md` | `git log --all --name-status`, pypdf metadata | `103abc5` |
-| Specs (edited through agent chat) | Requirements, design, tasks | Architecture decisions, data model, warning-engine states, Seasonal Theme Engine requirements 6.1–6.9, tasks 8–10, and task traceability to tests and commits | Review of the spec files | `f1f424f`, this update |
+| Specs (edited through agent chat) | Requirements, design, tasks | Architecture decisions, data model, warning-engine states, Seasonal Theme Engine requirements 6.1–6.9, tasks 8–10, and task traceability to tests and commits | Review of the spec files | `f1f424f`, `1906238` |
 | Steering | All tasks | The four `.kiro/steering` files (from the initial commit) were loaded as always-on rules in every session. They shaped server-side authorization, the synthetic fixtures and the "never certify safety" wording | Present in every session context | `f988cc4` |
 | Agent chat | Task 1 | Scaffold, Prisma 7 schema and migrations, Docker Compose PostgreSQL, npm scripts | PostgreSQL healthy, migrations applied | `88f2662` |
 | Agent chat | Tasks 2–5 | Auth and sessions, tenant checks, invitations and QR, recipes, Magic Shield engine, owner-only profiles | Tests below | `b299ba6` |
@@ -44,5 +46,6 @@ All rows below are Kiro IDE agent sessions on 2026-12-01.
 | Agent hooks (`createHook` tool) | Safety | `guard-shell` (PreToolUse) blocks staging `.env` files, pushing and history rewrites. `safety-critical-edit` (PostFileSave) re-states the invariants | Guard covered by 13 unit tests. The PostFileSave hook fired on `src/server/db.ts`. The agent re-checked the invariants and ran the suite: 65/65 passed | `214eead` |
 | Agent chat | CI and deployment | GitHub Actions (lint, types, tests, build, e2e, npm audit, gitleaks) and a multi-stage Dockerfile | Local build and container smoke test pass. CI has not run because nothing has been pushed | `ed61e4c`, next commit |
 | Agent chat | Debugging | Sandbox and Docker socket permissions, Prisma 7 client generation, Docker build and start failures | See the bug list above | various |
+| Agent chat | Bilingual docs | Spanish versions (`*.es.md`) of all public documentation, with language links | Link check | next commit |
 
 Kiro features not used yet: custom agents, MCP servers, powers, Kiro CLI, Web or Crew, and the Spec panel's guided requirements, design and tasks flow (spec files were edited through agent chat).

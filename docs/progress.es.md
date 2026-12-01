@@ -1,0 +1,51 @@
+# Progreso de implementación de BooHood
+
+[English](progress.md) · **Español**
+
+Cada entrada recoge una acción real con su herramienta, su resultado y su evidencia. El trabajo sin commit se marca como "sin commit" y no se cita en la entrega hasta que lo tenga. La versión en inglés es la que cuenta para la entrega.
+
+## 2026-11-30
+
+Codex redactó la documentación del repositorio, las specs del MVP y el steering. La implementación y la validación quedaban pendientes. Evidencia: commits `f988cc4` y `325d792` (solo Markdown, `LICENSE` y `.gitignore`).
+
+## 2026-12-01: resultados de verificación
+
+| Comprobación | Comando | Resultado |
+| --- | --- | --- |
+| Lint | `npm run lint` | 0 problemas |
+| Tipos | `npx tsc --noEmit` | 0 errores |
+| Unitarios, integración y propiedades | `npx vitest run` | 7 archivos, 65 tests superados, contra PostgreSQL 17 (`boohood_test`) |
+| Prueba de mutación | Se desactivó la comprobación de membresía en `requireMembership` y se ejecutó la batería de aislamiento | El test de propiedades falló, como se esperaba. La comprobación se restauró y se verificó con `cmp` |
+| End-to-end (perfil Pixel 7) | `npx playwright test` | 3 superados: recorrido completo, recuperación ante un pase no válido y movimiento reducido |
+| Build de producción | `npm run build` | 13 rutas generadas |
+| Imagen Docker | `docker build` y después `docker run` contra la base de datos de Compose | Se construyó tras dos arreglos (ver abajo). El contenedor aplicó las migraciones, `/api/health` devolvió `{"status":"ok","db":"ok"}`, `/` devolvió 200 y `/join/nope` mostró el mensaje de recuperación |
+
+Fallos encontrados y corregidos al verificar:
+
+- **Canje simultáneo:** un doble toque en "Join" podía provocar un error de restricción única. Ahora el canje trata la carrera perdida como "ya es miembro". El test de integración comprueba que todas las llamadas simultáneas salen bien.
+- **Build de Docker:** el cliente de base de datos se creaba al importar el módulo, así que `next build` fallaba sin `DATABASE_URL`. Ahora el cliente se crea al usarlo por primera vez (`src/server/db.ts`).
+- **Arranque de Docker:** a la imagen le faltaban las dependencias de la CLI de Prisma. Una etapa aparte instala ahora la versión fijada de la CLI.
+- **Sincronización del test:** el test e2e navegaba antes de que terminara la redirección del registro. Ahora el helper espera a la redirección. Era un fallo del test, no de la app.
+- **Visual:** los nombres largos de tema se salían del selector, la insignia de desarrollo de Next.js tapaba la navegación inferior, y la cabecera muestra ahora la marca del tema activo.
+
+## Contribuciones de Kiro
+
+Todas las filas son sesiones del agente de Kiro IDE del 2026-12-01.
+
+| Función de Kiro | Spec o tarea | Contribución | Verificación | Commit |
+| --- | --- | --- | --- | --- |
+| Chat del agente | Cumplimiento | Leyó las reglas oficiales con `curl` (la herramienta de lectura recibía un 403) y escribió la lista, que ahora es `05-hackathon/Requirements.md` | Texto de las reglas guardado en la sesión | `103abc5` |
+| Chat del agente | Procedencia | Revisó el historial de git y los metadatos de los PDF, y reescribió `PROVENANCE.md` | `git log --all --name-status`, metadatos con pypdf | `103abc5` |
+| Specs (editadas desde el chat del agente) | Requisitos, diseño y tareas | Decisiones de arquitectura, modelo de datos, estados del motor de avisos, requisitos 6.1–6.9 del motor de temas, tareas 8–10 y trazabilidad de tareas a tests y commits | Revisión de los archivos de spec | `f1f424f`, `1906238` |
+| Steering | Todas las tareas | Los cuatro archivos de `.kiro/steering` (del commit inicial) se cargaron como reglas siempre activas en cada sesión. Marcaron la autorización en servidor, los datos sintéticos y la redacción de "nunca certificar la seguridad" | Presentes en el contexto de cada sesión | `f988cc4` |
+| Chat del agente | Tarea 1 | Base del proyecto, esquema y migraciones de Prisma 7, PostgreSQL con Docker Compose, scripts de npm | PostgreSQL sano, migraciones aplicadas | `88f2662` |
+| Chat del agente | Tareas 2–5 | Auth y sesiones, comprobaciones de comunidad, invitaciones y QR, recetas, motor del Magic Shield, perfiles solo para su dueño | Tests más abajo | `b299ba6` |
+| Chat del agente y tests basados en propiedades | Tareas 2–5, 9 y 10 | Propiedades con fast-check para la detección de alérgenos, el aislamiento entre comunidades, la idempotencia y validez de las invitaciones, la invariancia al cambiar de tema, la seguridad de las redirecciones y el formato de los tokens | 65/65 superados. La prueba de mutación confirma que el test detecta una comprobación rota | `21f7040` |
+| Chat del agente | Tareas 8–10 | Registro de ocho temas, tokens sacados de las ilustraciones, escenas y animaciones por tema, cambio solo para administradores | Tests unitarios de contraste en los 8 temas, cambio de tema en e2e | `b299ba6`, `7c1ad02` |
+| Chat del agente | Tareas 6–7 | Datos de demo, recorrido móvil con Playwright, capturas | 3/3 e2e superados | `370e9d3`, `957566f` |
+| Agent hooks (herramienta `createHook`) | Seguridad | `guard-shell` (PreToolUse) bloquea añadir `.env` a git, hacer push y reescribir el historial. `safety-critical-edit` (PostFileSave) recuerda las reglas | El guard tiene 13 tests unitarios. El hook PostFileSave se activó con `src/server/db.ts`. El agente revisó las reglas y ejecutó la batería: 65/65 superados | `214eead` |
+| Chat del agente | CI y despliegue | GitHub Actions (lint, tipos, tests, build, e2e, npm audit, gitleaks) y un Dockerfile multietapa | El build local y la prueba del contenedor pasan. El CI no se ha ejecutado porque no se ha hecho push | `ed61e4c`, `97ea2ac` |
+| Chat del agente | Depuración | Permisos del sandbox y del socket de Docker, generación del cliente de Prisma 7, fallos de build y arranque de Docker | Ver la lista de fallos de arriba | varios |
+| Chat del agente | Documentación bilingüe | Versiones en castellano (`*.es.md`) de toda la documentación pública, con enlaces entre idiomas | Comprobación de enlaces | siguiente commit |
+
+Funciones de Kiro sin usar todavía: agentes personalizados, servidores MCP, powers, Kiro CLI, Web o Crew, y el flujo guiado del panel de Specs (requisitos, diseño y tareas). Los archivos de spec se editaron desde el chat del agente.

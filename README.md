@@ -1,5 +1,7 @@
 # BooHood
 
+**English** · [Español](README.es.md)
+
 Connecting neighbors through spooky recipes, allergy awareness, and the magic of Halloween.
 
 BooHood is a mobile-first neighborhood app built with [Kiro](https://kiro.dev) for [Kiroween 2026](https://kiroween.devpost.com/), in the **Costume Contest** category. A family scans a QR invitation, joins a private neighborhood, shares recipes, and sees personal warnings about declared allergens, possible cross-contact, and unconfirmed ingredient information.
