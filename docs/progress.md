@@ -6,15 +6,43 @@ Each entry records a real action with its tool, outcome and evidence. Work that 
 
 Codex drafted the repository documentation, MVP specifications, and steering. Application implementation and validation are pending. Evidence: commits `f988cc4` and `325d792` (Markdown, `LICENSE` and `.gitignore` only).
 
+## 2026-12-01 — verification results
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Lint | `npm run lint` | 0 problems |
+| Types | `npx tsc --noEmit` | 0 errors |
+| Unit, integration, property-based | `npx vitest run` | 7 files, 65 tests passed, against PostgreSQL 17 (`boohood_test`) |
+| Mutation check | Disabled the membership guard in `requireMembership` and ran the isolation suite | The property test failed as expected. The guard was restored, verified with `cmp` |
+| End-to-end (Pixel 7 profile) | `npx playwright test` | 3 passed: full journey, invalid pass recovery, reduced motion |
+| Production build | `npm run build` | 13 routes built |
+| Docker image | `docker build`, then `docker run` against the Compose database | Built after two fixes (see below). Container applied migrations, `/api/health` returned `{"status":"ok","db":"ok"}`, `/` returned 200, `/join/nope` showed the recovery message |
+
+Bugs found and fixed during verification:
+
+- **Concurrent redemption:** a double tap on "Join" could raise a unique-constraint error. Redemption now treats a lost race as "already a member". The integration test now asserts that all concurrent calls succeed.
+- **Docker build:** the database client was created at import time, so `next build` failed without `DATABASE_URL`. The client is now created lazily (`src/server/db.ts`).
+- **Docker start:** the runtime image lacked the Prisma CLI's dependencies. A separate stage now installs the pinned CLI version.
+- **Test timing:** the e2e test navigated before the sign-up redirect finished. The helper now waits for the redirect. This was a test fault, not an app fault.
+- **Visual:** long theme names overflowed the picker, the Next.js dev badge covered the bottom navigation, and the header now shows the active theme's brand.
+
 ## Kiro contributions
 
-| Date | Kiro surface | Spec or task | Contribution | Verification | Commit |
-| --- | --- | --- | --- | --- | --- |
-| 2026-12-01 | IDE agent chat | Compliance | Read the official rules with `curl` (the fetch tool got a 403). Wrote the compliance checklist, now `05-hackathon/Requirements.md` | Rules text saved during the session | uncommitted |
-| 2026-12-01 | IDE agent chat | Task 1 (scaffold) | Ran `create-next-app`, installed Prisma 7, Zod, Vitest and Playwright, wrote `docker-compose.yml` and `.env.example` | PostgreSQL container healthy (`docker compose ps`). `prisma migrate dev` applied `20261201031027_init`. `prisma generate` exit 0 | uncommitted |
-| 2026-12-01 | IDE agent chat | Spec design | Rewrote `design.md` with architecture decisions, data model, warning-engine states and the Seasonal Theme Engine scope. Added requirement section 6, the acceptance scenario and tasks 8–10 | Review of the spec files | uncommitted |
-| 2026-12-01 | IDE agent chat | Tasks 2–5, 8 (in progress) | Wrote the services, server actions and pages under `src/`, the allergen warning engine, and the theme registry and tokens | Not yet verified: lint, typecheck and tests have not run | uncommitted |
-| 2026-12-01 | IDE agent chat | Environment | Diagnosed the sandbox blocking `~/.docker` and the Docker socket. Docker access was later restored | `docker version` exit 0 | n/a |
-| 2026-12-01 | IDE agent chat | Provenance | Checked the git history and PDF metadata, then rewrote `PROVENANCE.md` | `git log --all --name-status` | uncommitted |
+All rows below are Kiro IDE agent sessions on 2026-12-01.
 
-Kiro features not used yet: agent hooks, custom agents, MCP servers, powers, and the Spec panel's requirements-design-tasks workflow (spec files have so far been edited through agent chat). Property-based tests are planned (tasks 9 and 10).
+| Kiro feature | Spec or task | Contribution | Verification | Commit |
+| --- | --- | --- | --- | --- |
+| Agent chat | Compliance | Read the official rules with `curl` (the fetch tool got a 403) and wrote the checklist, now `05-hackathon/Requirements.md` | Rules text saved during the session | `103abc5` |
+| Agent chat | Provenance | Checked the git history and PDF metadata, then rewrote `PROVENANCE.md` | `git log --all --name-status`, pypdf metadata | `103abc5` |
+| Specs (edited through agent chat) | Requirements, design, tasks | Architecture decisions, data model, warning-engine states, Seasonal Theme Engine requirements 6.1–6.9, tasks 8–10, and task traceability to tests and commits | Review of the spec files | `f1f424f`, this update |
+| Steering | All tasks | The four `.kiro/steering` files (from the initial commit) were loaded as always-on rules in every session. They shaped server-side authorization, the synthetic fixtures and the "never certify safety" wording | Present in every session context | `f988cc4` |
+| Agent chat | Task 1 | Scaffold, Prisma 7 schema and migrations, Docker Compose PostgreSQL, npm scripts | PostgreSQL healthy, migrations applied | `88f2662` |
+| Agent chat | Tasks 2–5 | Auth and sessions, tenant checks, invitations and QR, recipes, Magic Shield engine, owner-only profiles | Tests below | `b299ba6` |
+| Agent chat and property-based testing | Tasks 2–5, 9, 10 | fast-check properties for allergen detection, tenant isolation, invitation idempotency and validity, theme-switch invariance, redirect safety and token format | 65/65 tests pass. A mutation check confirms the isolation test catches a broken guard | `21f7040` |
+| Agent chat | Tasks 8–10 | Eight-theme registry, tokens from the concept art, themed scenes and ambient motion, admin-only switch | Unit contrast tests for all 8 themes, e2e switch | `b299ba6`, `7c1ad02` |
+| Agent chat | Tasks 6–7 | Seed data, Playwright mobile journey, screenshots | 3/3 e2e pass | `370e9d3`, `957566f` |
+| Agent hooks (`createHook` tool) | Safety | `guard-shell` (PreToolUse) blocks staging `.env` files, pushing and history rewrites. `safety-critical-edit` (PostFileSave) re-states the invariants | Guard covered by 13 unit tests. The PostFileSave hook fired on `src/server/db.ts`. The agent re-checked the invariants and ran the suite: 65/65 passed | `214eead` |
+| Agent chat | CI and deployment | GitHub Actions (lint, types, tests, build, e2e, npm audit, gitleaks) and a multi-stage Dockerfile | Local build and container smoke test pass. CI has not run because nothing has been pushed | `ed61e4c`, next commit |
+| Agent chat | Debugging | Sandbox and Docker socket permissions, Prisma 7 client generation, Docker build and start failures | See the bug list above | various |
+
+Kiro features not used yet: custom agents, MCP servers, powers, Kiro CLI, Web or Crew, and the Spec panel's guided requirements, design and tasks flow (spec files were edited through agent chat).
