@@ -8,7 +8,7 @@
       "matcher": "src/(features/(allergens|invitations|neighborhoods)/|theme/|server/)",
       "action": {
         "type": "agent",
-        "prompt": "A safety-critical BooHood file was just saved. Before finishing: (1) never let any warning state say a dish is safe, and keep SAFETY_DISCLAIMER on every Magic Shield; (2) keep membership checks on the server in the same query as the tenant id; (3) themes must not override --bh-danger, --bh-caution or --bh-magic; (4) run `npm test` (unit, integration and property-based tests) and report the real result in docs/progress.md."
+        "prompt": "A safety-critical BooHood file was just saved. Before finishing: (1) never let any warning state say a dish is safe, and keep SAFETY_DISCLAIMER on every Magic Shield; (2) keep membership checks on the server in the same query as the tenant id; (3) themes must not override --bh-danger, --bh-caution or --bh-magic; (4) run `make test` (unit, integration and property-based tests) and report the real result in docs/progress.md."
       }
     }
   ]

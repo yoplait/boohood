@@ -6,7 +6,7 @@ const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 export default defineConfig({
   resolve: {
     alias: {
-      "@": r("./src"),
+      "@": r("./"),
       // "server-only" throws outside React Server Components; tests run server code directly.
       "server-only": r("./tests/support/server-only.ts"),
     },

@@ -12,12 +12,12 @@ Codex drafted the repository documentation, MVP specifications, and steering. Ap
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Lint | `npm run lint` | 0 problems |
+| Lint | `make lint` | 0 problems |
 | Types | `npx tsc --noEmit` | 0 errors |
 | Unit, integration, property-based | `npx vitest run` | 7 files, 65 tests passed, against PostgreSQL 17 (`boohood_test`) |
 | Mutation check | Disabled the membership guard in `requireMembership` and ran the isolation suite | The property test failed as expected. The guard was restored, verified with `cmp` |
 | End-to-end (Pixel 7 profile) | `npx playwright test` | 3 passed: full journey, invalid pass recovery, reduced motion |
-| Production build | `npm run build` | 13 routes built |
+| Production build | `make build` | 13 routes built |
 | Docker image | `docker build`, then `docker run` against the Compose database | Built after two fixes (see below). Container applied migrations, `/api/health` returned `{"status":"ok","db":"ok"}`, `/` returned 200, `/join/nope` showed the recovery message |
 
 Bugs found and fixed during verification:
@@ -44,8 +44,9 @@ All rows below are Kiro IDE agent sessions on 2026-12-01.
 | Agent chat | Tasks 8–10 | Eight-theme registry, tokens from the concept art, themed scenes and ambient motion, admin-only switch | Unit contrast tests for all 8 themes, e2e switch | `b299ba6`, `7c1ad02` |
 | Agent chat | Tasks 6–7 | Seed data, Playwright mobile journey, screenshots | 3/3 e2e pass | `370e9d3`, `957566f` |
 | Agent hooks (`createHook` tool) | Safety | `guard-shell` (PreToolUse) blocks staging `.env` files, pushing and history rewrites. `safety-critical-edit` (PostFileSave) re-states the invariants | Guard covered by 13 unit tests. The PostFileSave hook fired on `src/server/db.ts`. The agent re-checked the invariants and ran the suite: 65/65 passed | `214eead` |
-| Agent chat | CI and deployment | GitHub Actions (lint, types, tests, build, e2e, npm audit, gitleaks) and a multi-stage Dockerfile | Local build and container smoke test pass. CI has not run because nothing has been pushed | `ed61e4c`, next commit |
+| Agent chat | CI and deployment | GitHub Actions (lint, types, tests, build, e2e, npm audit, gitleaks) and a multi-stage Dockerfile | Local build and container smoke test pass. CI has not run because nothing has been pushed | `ed61e4c`, `97ea2ac` |
 | Agent chat | Debugging | Sandbox and Docker socket permissions, Prisma 7 client generation, Docker build and start failures | See the bug list above | various |
-| Agent chat | Bilingual docs | Spanish versions (`*.es.md`) of all public documentation, with language links | Link check | next commit |
+| Agent chat and agent hooks | Bilingual docs | Spanish versions (`*.es.md`) of all public documentation, with language links, plus the `bilingual-docs-sync` hook | `docs.test.ts`: 37 checks pass | `e82f538` |
+| Agent chat | Repository layout and Makefile | Moved the whole application into `src/` (with `git mv`, so file history is kept) and added a root `Makefile` with `setup`, `start`, `stop`, `status`, `test` and more. The docs test caught two stale README links after the move | `make setup`, `make check`, `make start`/`make stop` (results in the next row) | next commit |
 
 Kiro features not used yet: custom agents, MCP servers, powers, Kiro CLI, Web or Crew, and the Spec panel's guided requirements, design and tasks flow (spec files were edited through agent chat).

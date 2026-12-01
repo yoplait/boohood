@@ -36,33 +36,37 @@ Aún no está construido: la asistente AI Witch (necesita credenciales de IA aut
 
 ## Ejecutarlo en local
 
-Requisitos: Node.js 24 o superior, npm y Docker (Docker Desktop, Rancher Desktop o similar).
+Requisitos: Node.js 24 o superior, npm, `make` y Docker (Docker Desktop, Rancher Desktop o similar). La aplicación está en `src/`. El `Makefile` de la raíz ejecuta todas las tareas, así que nunca hace falta `cd src`.
 
 ```bash
 git clone https://github.com/yoplait/boohood.git
 cd boohood
-cp .env.example .env          # valores solo locales; define DEMO_PASSWORD
-npm ci
-npm run db:up                 # PostgreSQL 17 en Docker
-npm run db:migrate
-npm run db:seed               # datos de demo sintéticos; imprime un enlace de invitación
-npm run dev                   # http://localhost:3000
+make env                      # crea src/.env; después define DEMO_PASSWORD en él
+make setup                    # npm ci, PostgreSQL en Docker, migraciones, base de datos de test, datos de demo
+make start                    # base de datos y servidor de desarrollo en segundo plano en http://localhost:3000
+make stop                     # para el servidor y la base de datos (los datos se conservan)
 ```
 
-Entra como `judge@demo.boohood.app` con tu `DEMO_PASSWORD`. Esa cuenta administra Pumpkin Valley y tiene alergia al gluten e intolerancia a los frutos secos, así que verás todos los estados de aviso y podrás cambiar de tema. Abre el enlace de invitación impreso en una ventana privada para probar cómo se une un vecino.
+Entra como `judge@demo.boohood.app` con tu `DEMO_PASSWORD`. Esa cuenta administra Pumpkin Valley y tiene alergia al gluten e intolerancia a los frutos secos, así que verás todos los estados de aviso y podrás cambiar de tema. `make seed` imprime un enlace de invitación de demo: ábrelo en una ventana privada para probar cómo se une un vecino.
 
-Si el puerto 3000 está ocupado, ejecuta `npx next dev -p 3100` y pon `APP_URL=http://localhost:3100` en `.env`.
+Si el puerto 3000 está ocupado, usa otro: `make start PORT=3100`, `make status PORT=3100`. Ejecuta `make` para ver todos los comandos.
 
-## Tests
+## Comandos de make
 
-| Comando | Qué comprueba |
+| Comando | Qué hace |
 | --- | --- |
-| `npm run lint` | ESLint (reglas de Next.js) |
-| `npm run typecheck` | TypeScript en modo estricto |
-| `npm run db:test:prepare` | Crea y migra la base de datos aparte `boohood_test` |
-| `npm test` | Tests unitarios, de integración y basados en propiedades (Vitest y fast-check) contra PostgreSQL |
-| `npm run test:e2e` | Recorrido móvil con Playwright en un perfil Pixel 7, incluido el movimiento reducido |
-| `npm run build` | Build de producción |
+| `make setup` | Preparación inicial: dependencias, `.env`, base de datos, migraciones, base de datos de test y datos de demo |
+| `make start` / `make stop` / `make restart` | Arranca en segundo plano la base de datos y el servidor de desarrollo, o los para |
+| `make status` / `make logs` | Muestra el estado del servidor, del health check y de la base de datos, o sigue el log del servidor |
+| `make dev` | Ejecuta el servidor de desarrollo en primer plano |
+| `make seed` | Vuelve a cargar los datos de demo sintéticos |
+| `make lint` / `make typecheck` | ESLint y TypeScript en modo estricto |
+| `make test` | Tests unitarios, de integración y basados en propiedades (Vitest y fast-check) contra PostgreSQL |
+| `make test-e2e` | Recorrido móvil con Playwright en un perfil Pixel 7, incluido el movimiento reducido |
+| `make test-docs` | Enlaces de la documentación y parejas inglés/castellano |
+| `make check` | Lint, comprobación de tipos y tests |
+| `make build` / `make docker-build` / `make docker-run` | Build de producción, imagen Docker y la imagen ejecutándose en local en el puerto 3200 |
+| `make clean` | Borra la salida del build y los informes de tests |
 
 Los tests basados en propiedades cubren el aislamiento entre comunidades, la detección de alérgenos, la validación e idempotencia de invitaciones y la coherencia de los temas estacionales.
 
@@ -71,20 +75,19 @@ Los tests basados en propiedades cubren el aislamiento entre comunidades, la det
 La app es un único servidor Next.js más PostgreSQL.
 
 ```bash
-docker build -t boohood .
+docker build -t boohood src
 docker run -p 3000:3000 -e DATABASE_URL=... -e APP_URL=https://tu-dominio boohood
 ```
 
-El contenedor aplica las migraciones al arrancar y expone `GET /api/health`. Carga los datos de demo una vez con `DEMO_PASSWORD=... ALLOW_DEMO_SEED=1 npm run db:seed` contra la base de datos de destino. Todavía no se ha desplegado en ningún servidor.
+El contenedor aplica las migraciones al arrancar y expone `GET /api/health`. Carga los datos de demo una vez contra la base de datos de destino con `cd src && DEMO_PASSWORD=... ALLOW_DEMO_SEED=1 npx prisma db seed`. Todavía no se ha desplegado en ningún servidor.
 
 ## Guía del repositorio
 
 | Carpeta | Contenido |
 | --- | --- |
 | [.kiro/](.kiro/) | Steering, specs ([requisitos](.kiro/specs/boohood-mvp/requirements.md), [diseño](.kiro/specs/boohood-mvp/design.md), [tareas](.kiro/specs/boohood-mvp/tasks.md)) y hooks de Kiro. Están en inglés porque son instrucciones para el agente |
-| [src/](src/) | `app/` rutas, `features/` módulos de dominio con servicios solo de servidor, `theme/` motor de temas, `components/` interfaz compartida |
-| [prisma/](prisma/) | Esquema, migraciones y datos de demo |
-| [tests/](tests/) | Tests unitarios, de integración, basados en propiedades y end-to-end |
+| [Makefile](Makefile) | Comandos para arrancar, parar, probar y construir |
+| [src/](src/) | Toda la aplicación: `app/` rutas, `features/` módulos de dominio con servicios solo de servidor, `theme/` motor de temas, `components/` interfaz compartida, `prisma/` esquema, migraciones y datos de demo, `tests/` tests unitarios, de integración, basados en propiedades y end-to-end, además de `package.json`, el Dockerfile y Docker Compose |
 | [01-product/](01-product/) – [05-hackathon/](05-hackathon/) | Alcance del producto, propuesta de arquitectura, sistema de diseño, prompt de Kiro, cumplimiento de reglas y borradores de la entrega |
 | [docs/](docs/) | [Registro de progreso y contribuciones de Kiro](docs/progress.es.md), capturas |
 
