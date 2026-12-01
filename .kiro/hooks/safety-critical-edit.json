@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Safety-critical file reminder",
+      "trigger": "PostFileSave",
+      "description": "When the allergen engine, theme tokens, invitation or tenant-check code is saved, reminds the agent of the invariants and the tests that must pass.",
+      "matcher": "src/(features/(allergens|invitations|neighborhoods)/|theme/|server/)",
+      "action": {
+        "type": "agent",
+        "prompt": "A safety-critical BooHood file was just saved. Before finishing: (1) never let any warning state say a dish is safe, and keep SAFETY_DISCLAIMER on every Magic Shield; (2) keep membership checks on the server in the same query as the tenant id; (3) themes must not override --bh-danger, --bh-caution or --bh-magic; (4) run `npm test` (unit, integration and property-based tests) and report the real result in docs/progress.md."
+      }
+    }
+  ]
+}
