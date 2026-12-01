@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Guard shell commands",
+      "trigger": "PreToolUse",
+      "description": "Blocks shell commands that would stage .env files, stage everything at once, force push, push without approval, rewrite history or change commit dates.",
+      "matcher": "execute_bash",
+      "action": {
+        "type": "command",
+        "command": "node scripts/hooks/guard-shell.mjs",
+        "timeout": 10
+      }
+    }
+  ]
+}
