@@ -1,0 +1,6 @@
+* @yoplait
+
+# Release, CI and Kiro configuration
+/.github/** @yoplait
+/.kiro/** @yoplait
+/VERSION @yoplait
