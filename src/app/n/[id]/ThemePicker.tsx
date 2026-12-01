@@ -23,17 +23,17 @@ export function ThemePicker({ neighborhoodId, current }: { neighborhoodId: strin
                   type="submit"
                   aria-pressed={active}
                   data-testid={`theme-${id}`}
-                  className={`flex min-h-16 w-full items-center gap-3 rounded-2xl border-2 p-3 text-left ${
+                  className={`flex min-h-16 w-full items-center gap-2.5 overflow-hidden rounded-2xl border-2 p-3 text-left ${
                     active ? "border-accent bg-surface-2" : "border-muted/20 hover:border-muted/50"
                   }`}
                 >
                   <span
                     aria-hidden="true"
-                    className="h-9 w-9 shrink-0 rounded-full"
+                    className="h-8 w-8 shrink-0 rounded-full"
                     style={{ background: `linear-gradient(135deg, ${t.swatch[0]} 50%, ${t.swatch[1]} 50%)` }}
                   />
                   <span className="min-w-0">
-                    <span className="block font-bold text-ink">{t.brand}</span>
+                    <span className="block break-words text-[15px] font-bold leading-tight text-ink">{t.brand}</span>
                     <span className="block text-xs text-muted">{t.season}</span>
                     <span className="block text-[11px] font-bold text-muted">
                       {active ? "Current · " : ""}
