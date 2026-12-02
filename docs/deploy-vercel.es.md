@@ -132,6 +132,34 @@ En macOS, `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` limpia
 
 Las URL de despliegue como `boohood-xxxx-faresoft.vercel.app` muestran "Protected by Vercel Authentication". Es la protección por defecto de Vercel. El dominio propio es público, y es la URL que se da al jurado.
 
+## 8. Login con Google (opcional)
+
+El botón "Continue with Google" solo aparece cuando están definidas `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET`. El login con email y contraseña sigue funcionando sin ellas, y es el que usan el jurado y los tests e2e.
+
+1. **Proyecto de Google Cloud:** créalo en <https://console.cloud.google.com/projectcreate>, con el nombre `boohood`.
+2. **Marca** (<https://console.cloud.google.com/auth/branding>):
+   - Nombre de la app: `BooHood`, con tu email de asistencia y de contacto del desarrollador.
+   - Página principal `https://boohood.faresoft.tech`, política de privacidad `https://boohood.faresoft.tech/privacy`, condiciones `https://boohood.faresoft.tech/terms`.
+   - Dominio autorizado `faresoft.tech`.
+   - Logo: `03-design/logo/BooHood.png` (120×120). Subir un logo hace que Google revise la marca.
+3. **Acceso a los datos:** solo los permisos no sensibles `openid`, `.../auth/userinfo.email` y `.../auth/userinfo.profile`.
+4. **Público:** Externo. Pulsa **Publicar app** para pasar de Prueba a En producción.
+5. **Propiedad del dominio:** la verificación de la marca exige que el dominio de la página principal esté verificado en Search Console (<https://search.google.com/search-console>). La app ya sirve la etiqueta HTML `google-site-verification` desde `src/app/layout.tsx`. Añade la propiedad de prefijo de URL `https://boohood.faresoft.tech` y pulsa **Verificar**. Tras un intento fallido, Google pide esperar 24 horas antes de repetir la verificación de la marca.
+6. **Cliente:** crea uno de tipo **Aplicación web** en <https://console.cloud.google.com/auth/clients>.
+   - Orígenes autorizados de JavaScript: `https://boohood.faresoft.tech` y `http://localhost:3000`.
+   - URI de redireccionamiento autorizados: `https://boohood.faresoft.tech/api/auth/google/callback` y `http://localhost:3000/api/auth/google/callback`.
+7. **Guarda las credenciales en Vercel.** No las pegues en chats ni las subas al repositorio.
+
+   ```bash
+   vercel env add GOOGLE_CLIENT_ID production --scope faresoft      # tipo: Config (el client id es público)
+   vercel env add GOOGLE_CLIENT_SECRET production --scope faresoft  # tipo: Secret
+   ```
+
+   Para probar en local, pon esas dos líneas en `src/.env`.
+8. Ejecuta `make prod-migrate`, que crea la tabla `Account`, antes de desplegar el código que la necesita.
+
+Comprueba que `/api/auth/google` responde `307` hacia `accounts.google.com`.
+
 ## Acceso para el jurado
 
 - Pon `judge@demo.boohood.app` y el `DEMO_PASSWORD` de producción **solo** en el campo de pruebas de Devpost. Nunca en el repositorio ni en el vídeo.
