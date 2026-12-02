@@ -6,6 +6,7 @@ _Conventional Commits, newest day first; within each day: Features, Fixes, Docum
 
 Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
+- **`v0.4.1`** — 2026-12-02
 - **`v0.4.0`** — 2026-12-02
 - **`v0.3.1`** — 2026-12-02
 - **`v0.3.0`** — 2026-12-02
@@ -24,7 +25,7 @@ Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
 ## 2026-12-02
 
-_Release(s) tagged on this date: `v0.4.0`, `v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.5`, `v0.1.4`, `v0.1.3`, `v0.1.2`_
+_Release(s) tagged on this date: `v0.4.1`, `v0.4.0`, `v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.5`, `v0.1.4`, `v0.1.3`, `v0.1.2`_
 
 ### Features
 - legal: privacy policy and terms of service pages (`1334c8b`)
@@ -52,9 +53,12 @@ _Release(s) tagged on this date: `v0.4.0`, `v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.5
 - i18n: merge branch fix/i18n-es-copy (`7b4d393`)
 - release: drop [skip ci] from the local changelog commit so tag pushes run CI and releases (`c32ee92`)
 - ui: 44 px touch targets for the logo and legal links, and a mobile visual review script (`6a70a6c`)
+- ui: 44 px header logo and See all link on signed-in screens (`2d52e14`)
+- ui: merge branch fix/touch-targets (`fe34b16`)
 
 ### Documentation
 - progress: restore the Kiro contributions heading and record v0.4.0 checks (`8ea04ca`)
+- hackathon: update the Devpost draft, video script and checklist for v0.4.1 (`9bfa60e`)
 
 ### Chores
 - kiro: commit workspace MCP configuration and the release-per-feature rule (`fa4107b`)
@@ -65,6 +69,7 @@ _Release(s) tagged on this date: `v0.4.0`, `v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.5
 - release: bump version to 0.3.0 (`01e61b7`)
 - release: bump version to 0.3.1 (`f64bf9f`)
 - release: bump version to 0.4.0 (`c1b5c1b`)
+- release: bump version to 0.4.1 (`c82e86f`)
 
 ### CI
 - allow running CI manually with workflow_dispatch (`ee6ab4a`)
