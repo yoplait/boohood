@@ -86,7 +86,11 @@ function Landing() {
           Sign in
         </Link>
       </div>
-      <p className="mt-6 text-center text-xs text-muted">Demo data is fictional.</p>
+      <p className="mt-6 text-center text-xs text-muted">
+        Demo data is fictional ·{" "}
+        <Link href="/privacy" className="underline">Privacy</Link> ·{" "}
+        <Link href="/terms" className="underline">Terms</Link>
+      </p>
     </main>
   );
 }
