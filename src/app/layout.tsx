@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Creepster, Lato } from "next/font/google";
 import "./globals.css";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 
 const creepster = Creepster({
   variable: "--font-creepster",
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        <SiteAnalytics />
       </body>
     </html>
   );
