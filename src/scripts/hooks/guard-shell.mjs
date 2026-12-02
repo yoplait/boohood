@@ -19,9 +19,9 @@ process.stdin.on("end", () => {
     [/\bgit\s+commit\b.*--date/, "Do not change commit dates. Provenance must stay truthful."],
   ];
   // A normal push is not blocked: Kiro asks the user to confirm it in the IDE.
+  // The owner authorized normal pushes; only force pushes still need confirmation.
   const ask = [
-    [/\bgit\s+push\b.*(--force|-f)(\s|$)/, "FORCE PUSH: this overwrites history on GitHub and cannot be undone. Confirm only if you asked for it."],
-    [/\bgit\s+push\b/, "Publishing to GitHub needs your confirmation."],
+    [/\bgit\s+push\b.*(--force(-with-lease)?(=\S*)?|-f|\s\+\S+)(\s|$)/, "FORCE PUSH: this overwrites history on GitHub and cannot be undone. Confirm only if you asked for it."],
   ];
   // Conventional Commits check for the first -m message (same rule as fareso/taxi.io git_guard).
   const commit = /\bgit\b(?:\s+-c\s+\S+(?:\s+\S+)?)*\s+commit\b[^\n]*?\s-m\s+(["'])([\s\S]*?)\1/.exec(cmd);
