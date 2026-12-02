@@ -7,11 +7,21 @@ _Conventional Commits, newest day first; within each day: Features, Fixes, Docum
 Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
 - **`v0.2.0`** — 2026-12-02
+- **`v0.1.5`** — 2026-12-02
+- **`v0.1.4`** — 2026-12-02
+- **`v0.1.3`** — 2026-12-02
+- **`v0.1.2`** — 2026-12-02
+- **`v0.1.1`** — 2026-12-01
 - **`v0.1.0`** — 2026-12-01
+- **`v0.0.5`** — 2026-12-01
+- **`v0.0.4`** — 2026-12-01
+- **`v0.0.3`** — 2026-12-01
+- **`v0.0.2`** — 2026-12-01
+- **`v0.0.1`** — 2026-11-30
 
 ## 2026-12-02
 
-_Release(s) tagged on this date: `v0.2.0`_
+_Release(s) tagged on this date: `v0.2.0`, `v0.1.5`, `v0.1.4`, `v0.1.3`, `v0.1.2`_
 
 ### Features
 - legal: privacy policy and terms of service pages (`1334c8b`)
@@ -35,10 +45,12 @@ _Release(s) tagged on this date: `v0.2.0`_
 - kiro: commit workspace MCP configuration and the release-per-feature rule (`fa4107b`)
 - kiro: merge branch chore/mcp-config-and-release-rule (`040b0cb`)
 - release: bump version to 0.2.0 (`a294245`)
+- kiro: remove the MCP template now that .kiro/settings/mcp.json is committed (`cd0e317`)
+- kiro: merge branch chore/remove-mcp-template (`a3fe7ce`)
 
 ## 2026-12-01
 
-_Release(s) tagged on this date: `v0.1.0`_
+_Release(s) tagged on this date: `v0.1.1`, `v0.1.0`, `v0.0.5`, `v0.0.4`, `v0.0.3`, `v0.0.2`_
 
 ### Features
 - neighborhoods, QR invitations, recipes, Magic Shield and theme engine (`f19e9fe`)
@@ -84,6 +96,8 @@ _Release(s) tagged on this date: `v0.1.0`_
 - spec: refine MVP requirements, design and tasks (`befcfa1`)
 
 ## 2026-11-30
+
+_Release(s) tagged on this date: `v0.0.1`_
 
 ### Other
 - Initialize BooHood for Kiroween 2026 (`47ea78d`)
