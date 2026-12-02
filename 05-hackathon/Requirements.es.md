@@ -24,16 +24,16 @@ Fuente: [Official Rules](https://kiroween.devpost.com/rules), leídas el 2026-12
 | --- | --- | --- |
 | 1 | App funcional construida con Kiro (IDE, CLI, Web o Crew). "Insufficient use of Kiro" descalifica. | Hecho. App en producción construida con Kiro IDE. El uso real, con commits y resultados de tests, queda en `docs/progress.es.md`. |
 | 2 | Proyecto creado dentro del periodo de envío. Hay que declarar el código o trabajo previo que vaya más allá de frameworks, librerías y plantillas estándar. | Primer commit el 2026-11-30. Material de planificación declarado en `PROVENANCE.es.md`. |
-| 3 | Repositorio público en GitHub (no GitLab ni Bitbucket) con una licencia de código abierto visible en la sección About. | Repositorio `yoplait/boohood`, con archivo MIT. Comprueba en el navegador que es público y que GitHub detecta la licencia. |
+| 3 | Repositorio público en GitHub (no GitLab ni Bitbucket) con una licencia de código abierto visible en la sección About. | Hecho. Comprobado el 2026-12-02 con la API de GitHub: público, licencia detectada como "MIT License" y página https://boohood.faresoft.tech. |
 | 4 | `/.kiro` en la raíz del repositorio y con commit. Nunca añadir `.kiro` a `.gitignore`. | OK. Comprobado con `git check-ignore`. |
 | 5 | El repositorio contiene todo el código, los recursos y las instrucciones necesarios para que la app funcione. | Hecho: instrucciones en el README y objetivos de `make`, verificados desde cero con tests, build y Docker. La CI ejecuta las mismas comprobaciones en cada push. |
 | 6 | URL pública de la app funcionando. Las credenciales del jurado van solo en el campo del formulario de Devpost. La app debe seguir gratuita y sin restricciones hasta el 29 ene 2027. | Hecho: https://boohood.faresoft.tech (Vercel Hobby y Neon gratis, sin muro de pago). Mantener los dos hasta el 29 ene 2027. |
-| 7 | Vídeo de demo de menos de 3 minutos, público en YouTube, que muestre la app en su dispositivo (el recorrido en el móvil), sin marcas de terceros ni música con copyright. | Pendiente. Guion en `Demo-Script.md`. |
-| 8 | Descripción en texto de las funciones implementadas. Todos los materiales en inglés. | Borrador en `Devpost-Submission.md`. |
-| 9 | Explicación de cómo se usó Kiro (ver abajo). | Borrador. Evidencia en `docs/progress.md`. |
+| 7 | Vídeo de demo de menos de 3 minutos, público en YouTube, que muestre la app en su dispositivo (el recorrido en el móvil), sin marcas de terceros ni música con copyright. | Pendiente (lo graba el participante). Guion actualizado para la v0.4.1 en `Demo-Script.es.md`. |
+| 8 | Descripción en texto de las funciones implementadas. Todos los materiales en inglés. | Borrador actualizado para la v0.4.1 en `Devpost-Submission.es.md`, que describe solo funciones en producción. |
+| 9 | Explicación de cómo se usó Kiro (ver abajo). | Borrador actualizado en `Devpost-Submission.es.md` ("Cómo usamos Kiro"). Evidencia en `docs/progress.es.md` y en cada release. |
 | 10 | Elegir la categoría (Costume Contest) y las categorías de bonus. | Pendiente. |
 | 11 | Trabajo original y propiedad del participante. SDK, API, datos y código abierto de terceros usados según sus licencias. | Dependencias con licencias abiertas. `npm audit` en el CI. |
-| 12 | Sin apoyo económico ni preferente de AWS ni de Devpost para el proyecto. | Confírmalo tú. |
+| 12 | Sin apoyo económico ni preferente de AWS ni de Devpost para el proyecto. | Confírmalo tú. Confirma también que no eres empleado de AWS ni de Devpost ni familiar de uno (las reglas los excluyen). |
 
 ## Trabajo previo y herramientas de IA
 
@@ -79,7 +79,7 @@ Registra evidencia real de cada punto en `docs/progress.md` y escribe "not used"
 - [x] Agent hooks y los flujos que automatizan.
 - [x] Desarrollo guiado por specs frente a vibe coding.
 - [x] Archivos de steering y qué estrategia ayudó más.
-- [ ] Servidores MCP y lo que permitieron. Sin usar todavía.
+- [x] Servidores MCP y lo que permitieron. GitHub (logs de jobs de CI, el aviso de `effect`, comprobación de ejecuciones y jobs) y Context7 (documentación de la librería de OAuth); Playwright, Vercel y fetch configurados y probados.
 - [x] Tests basados en propiedades y los fallos que encontraron.
 - [ ] Kiro powers. Sin usar todavía.
 
@@ -94,7 +94,7 @@ Registra evidencia real de cada punto en `docs/progress.md` y escribe "not used"
 
 ## Pasos finales de la entrega
 
-- [ ] Comprobar que el repositorio es público y que GitHub muestra la licencia MIT en About.
+- [x] Comprobar que el repositorio es público y que GitHub muestra la licencia MIT en About (2026-12-02).
 - [ ] Comprobar la URL de la app desde un móvil con datos.
 - [ ] Poner las credenciales de demo del jurado solo en el campo de pruebas de Devpost.
 - [ ] Escribir en inglés la descripción de las funciones implementadas, a partir de los borradores de `05-hackathon/` y de los resultados reales.

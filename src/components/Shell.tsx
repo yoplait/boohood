@@ -22,7 +22,7 @@ export async function Shell({
   return (
     <div data-theme={theme} data-testid="theme-root" className="bh-themed min-h-dvh pb-28">
       <header className="mx-auto flex max-w-xl items-center justify-between px-5 pt-5">
-        <Link href="/" className="font-display text-3xl tracking-wide text-accent" aria-label={`${brand} home`}>
+        <Link href="/" className="inline-flex min-h-11 items-center font-display text-3xl tracking-wide text-accent" aria-label={`${brand} home`}>
           {brand}
         </Link>
         <div className="flex items-center gap-1">

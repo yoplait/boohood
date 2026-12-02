@@ -73,7 +73,7 @@ export default async function Dashboard({ params, searchParams }: PageProps<"/n/
       <section className="mt-8" aria-labelledby="menu-title">
         <div className="flex items-baseline justify-between">
           <h2 id="menu-title" className="text-2xl font-black text-ink">{theme.copy.menuTitle}</h2>
-          <Link href={`/n/${id}/recipes`} className="text-sm font-bold text-accent underline underline-offset-4">
+          <Link href={`/n/${id}/recipes`} className="inline-flex min-h-11 min-w-11 items-center justify-end text-sm font-bold text-accent underline underline-offset-4">
             {v.seeAll}
           </Link>
         </div>
