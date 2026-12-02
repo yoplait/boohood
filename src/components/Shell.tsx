@@ -36,6 +36,12 @@ export async function Shell({
       </header>
       <main id="main" className="mx-auto max-w-xl px-5">
         {children}
+        <p className="mt-10 text-center text-sm">
+          <Link href="/feedback" data-testid="feedback-link" className="font-bold text-muted underline underline-offset-4 hover:text-ink">
+            <span aria-hidden="true">💡 </span>
+            {t.feedback.title}
+          </Link>
+        </p>
       </main>
       <BottomNav neighborhoodId={neighborhoodId} active={active} labels={t.nav} />
     </div>

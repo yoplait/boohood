@@ -48,6 +48,37 @@ export function preferenceName(code: DietaryPreference, locale: Locale): string 
   return locale === "es" ? (PREFERENCES_ES[code] ?? code) : preferenceLabel(code);
 }
 
+/** Spanish for the server's validation and error messages, keyed by the English text. */
+const ERRORS_ES: Record<string, string> = {
+  "Enter a display name": "Escribe tu nombre",
+  "Enter a valid email": "Escribe un correo electrónico válido",
+  "Use at least 8 characters": "Usa al menos 8 caracteres",
+  "Use at most 200 characters": "Usa como máximo 200 caracteres",
+  "Enter your password": "Escribe tu contraseña",
+  "An account with this email already exists.": "Ya existe una cuenta con este correo.",
+  "Email or password is incorrect.": "El correo o la contraseña no son correctos.",
+  "Use at least 3 characters": "Usa al menos 3 caracteres",
+  "Only neighborhood admins can do this.": "Solo quien administra el barrio puede hacer esto.",
+  "Some selections were not recognized. Please try again.": "No hemos reconocido algunas opciones. Vuelve a intentarlo.",
+  "Name each ingredient": "Pon nombre a cada ingrediente",
+  "At least 1 serving": "Al menos 1 ración",
+  "Add at least one ingredient": "Añade al menos un ingrediente",
+  "Add at least one step": "Añade al menos un paso",
+  "Recipe not found.": "No encontramos la receta.",
+  "Only the author or an admin can edit this recipe.": "Solo quien la publicó o quien administra el barrio puede editar esta receta.",
+  "You do not have access to this neighborhood.": "No tienes acceso a este barrio.",
+  "Write at least 5 characters": "Escribe al menos 5 caracteres",
+  "Use at most 2000 characters": "Usa como máximo 2000 caracteres",
+};
+
+/** Translate a server message; unknown messages are shown as they are. */
+export function translateError(message: string | undefined, locale: Locale): string | undefined {
+  if (!message || locale === "en") return message;
+  return ERRORS_ES[message] ?? message;
+}
+
+export const KNOWN_ERRORS = Object.keys(ERRORS_ES);
+
 /** Spanish wording for each seasonal theme. Brand names (BooHood, HollyHood…) stay as they are. */
 const THEME_ES: Record<string, { season: string; tagline: string; menuTitle: string; pass: string; cookbook: string; categories: Record<RecipeCategory, string> }> = {
   halloween: { season: "Halloween", tagline: "Tu barrio. Tu magia.", menuTitle: "El menú mágico de esta noche", pass: "Pase Fantasma", cookbook: "El recetario de la bruja", categories: { SWEET: "Dulces terroríficos", SAVORY: "Bocados encantados", DRINK: "Pociones", BAKED: "Horneados del caldero", MAIN: "El festín de la noche" } },

@@ -30,6 +30,7 @@ function En() {
         <li>If you sign in with Google: your Google account ID, email address and name. We do not request or store your photo, contacts or any other Google data.</li>
         <li>The neighborhoods you join and the recipes you publish.</li>
         <li>Your Magic Shield (allergies, intolerances and dietary preferences), if you choose to set one.</li>
+        <li>Suggestions you send through the suggestion box: the message, its type, the page you came from and, only if you give it, an email address for a reply. Only the app owner can read them.</li>
         <li>A session cookie that keeps you signed in, and a language cookie that remembers English or Spanish. We use no tracking or advertising cookies.</li>
         <li>Anonymous, cookie-free page statistics from Vercel Web Analytics (pages visited, country, device type, referrer). They contain no account data, and invitation codes are removed from links before they are counted.</li>
       </ul>
@@ -78,6 +79,7 @@ function Es() {
         <li>Si entras con Google: el identificador de tu cuenta de Google, tu correo y tu nombre. No pedimos ni guardamos tu foto, tus contactos ni ningún otro dato de Google.</li>
         <li>Los barrios a los que te unes y las recetas que publicas.</li>
         <li>Tu Escudo Mágico (alergias, intolerancias y preferencias alimentarias), si decides activarlo.</li>
+        <li>Las sugerencias que envías por el buzón: el mensaje, su tipo, la página desde la que llegaste y, solo si nos lo das, un correo para responderte. Solo las lee el responsable de la app.</li>
         <li>Una cookie de sesión para mantenerte dentro y una cookie de idioma que recuerda si prefieres castellano o inglés. No usamos cookies de seguimiento ni de publicidad.</li>
         <li>Estadísticas anónimas de visitas, sin cookies, de Vercel Web Analytics (páginas visitadas, país, tipo de dispositivo y página de origen). No contienen datos de tu cuenta, y los códigos de invitación se eliminan de los enlaces antes de contarlos.</li>
       </ul>

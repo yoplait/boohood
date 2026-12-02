@@ -2,9 +2,9 @@ import Link from "next/link";
 import { LocaleSwitch } from "./LocaleSwitch";
 import type { Locale } from "@/i18n";
 
-const LABELS: Record<Locale, { updated: string; nav: string; privacy: string; terms: string }> = {
-  en: { updated: "Last updated", nav: "Legal", privacy: "Privacy policy", terms: "Terms of service" },
-  es: { updated: "Última actualización", nav: "Información legal", privacy: "Política de privacidad", terms: "Condiciones de uso" },
+const LABELS: Record<Locale, { updated: string; nav: string; privacy: string; terms: string; feedback: string }> = {
+  en: { updated: "Last updated", nav: "Legal", privacy: "Privacy policy", terms: "Terms of service", feedback: "Suggestions" },
+  es: { updated: "Última actualización", nav: "Información legal", privacy: "Política de privacidad", terms: "Condiciones de uso", feedback: "Sugerencias" },
 };
 
 /** Shared frame for the privacy policy and the terms of service. */
@@ -34,6 +34,7 @@ export function LegalPage({
       <nav aria-label={l.nav} className="mt-6 flex gap-4 text-sm text-muted">
         <Link href="/privacy" className="underline">{l.privacy}</Link>
         <Link href="/terms" className="underline">{l.terms}</Link>
+        <Link href="/feedback" className="underline">{l.feedback}</Link>
       </nav>
     </main>
   );

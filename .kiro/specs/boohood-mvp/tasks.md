@@ -48,6 +48,10 @@ Status reflects verified results. Each task lists its requirements, tests and co
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5_
   - Tests: `src/tests/unit/i18n.test.ts` (13 tests, fast-check properties for level invariance and language choice), `src/tests/e2e/journey.spec.ts` (Spanish recipe page and a phone set to `es-ES`)
   - Commits: merge of `feat/i18n-es` (v0.3.0)
+- [x] 12. Suggestion box (`/feedback`) with an owner-only inbox (`/feedback/inbox`), plus Spanish server error messages.
+  - _Requirements: 8.1–8.6_
+  - Tests: `src/tests/unit/feedback.test.ts`, `src/tests/integration/feedback.test.ts`, e2e "anyone can leave a suggestion in Spanish"
+  - Commits: merge of `feat/feedback-box` (v0.4.0)
 - [ ] Validate AI Witch, recipe QR codes, family profiles, neighborhood map, and PWA as separate specs once the MVP is stable. The AI Witch needs authorized provider credentials and must not be faked.
 
 ## P2

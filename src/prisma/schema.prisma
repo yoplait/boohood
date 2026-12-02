@@ -40,6 +40,32 @@ model User {
   recipes     Recipe[]
   invitations Invitation[]   @relation("InvitationCreator")
   createdNeighborhoods Neighborhood[] @relation("NeighborhoodCreator")
+  feedback    Feedback[]
+}
+
+enum FeedbackKind {
+  IDEA
+  PROBLEM
+  OTHER
+}
+
+/// Suggestion box. Readable only by the app owner (FEEDBACK_ADMIN_EMAILS). No IP address is stored.
+model Feedback {
+  id        String       @id @default(cuid())
+  kind      FeedbackKind @default(IDEA)
+  message   String
+  /// Optional reply address given by the sender.
+  email     String?
+  locale    String       @default("en")
+  /// Page the sender came from (path only, invitation tokens redacted).
+  path      String?
+  userId    String?
+  createdAt DateTime     @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
 }
 
 /// External sign-in identity (for now only "google"). Stores only the provider's user id.

@@ -30,6 +30,7 @@ BooHood is a mobile-first neighborhood app built with [Kiro](https://kiro.dev) f
   - **Previews:** FiestaHood, LoveHood, CarnivalHood, HarvestHood and PartyHood.
 
   The admin switches the season, and every member sees new scenes, motion, wording and recipe category names. Members, recipes, profiles and invitation links stay unchanged, and property-based tests check this.
+- **Suggestion box.** Anyone can send an idea or report a problem at `/feedback`, in English or Spanish. Only the owner can read them, no IP address is stored, and invitation tokens are removed from the page address.
 - **English and Spanish.** The interface follows the phone's language and has an EN · ES switch. Links and QR codes are the same in both languages, and a test checks that translated warnings keep their level and never call food safe.
 - **Accessibility.** Mobile-first layout, 44 px touch targets, at least 4.5:1 contrast in every theme (checked by a test), and all animation stops under `prefers-reduced-motion`.
 
