@@ -77,40 +77,22 @@ export type RedeemResult =
  * unique key guarantees a single membership; an existing ADMIN role is preserved.
  */
 export async function redeemInvitation(userId: string, token: string): Promise<RedeemResult> {
-  return db.$transaction(async (tx) => {
-    const inv = await tx.invitation.findUnique({
-      where: { tokenHash: hashToken(token) },
-      select: { neighborhoodId: true, expiresAt: true, revokedAt: true },
-    });
-    if (!inv) return { ok: false, reason: "INVALID" } as const;
-    if (inv.revokedAt) return { ok: false, reason: "REVOKED" } as const;
-    if (inv.expiresAt <= new Date()) return { ok: false, reason: "EXPIRED" } as const;
-
-    const existing = await tx.membership.findUnique({
-      where: { userId_neighborhoodId: { userId, neighborhoodId: inv.neighborhoodId } },
-      select: { id: true },
-    });
-    await tx.membership.upsert({
-      where: { userId_neighborhoodId: { userId, neighborhoodId: inv.neighborhoodId } },
-      create: { userId, neighborhoodId: inv.neighborhoodId, role: "MEMBER" },
-      update: {},
-    });
-    return { ok: true, neighborhoodId: inv.neighborhoodId, alreadyMember: !!existing } as const;
-  }).catch(async (e: unknown) => {
-    // A concurrent redemption by the same user won the unique (userId, neighborhoodId) race.
-    if (isUniqueViolation(e)) {
-      const inv = await db.invitation.findUnique({
-        where: { tokenHash: hashToken(token) },
-        select: { neighborhoodId: true },
-      });
-      if (inv) return { ok: true, neighborhoodId: inv.neighborhoodId, alreadyMember: true } as const;
-    }
-    throw e;
+  const inv = await db.invitation.findUnique({
+    where: { tokenHash: hashToken(token) },
+    select: { neighborhoodId: true, expiresAt: true, revokedAt: true },
   });
-}
+  if (!inv) return { ok: false, reason: "INVALID" };
+  if (inv.revokedAt) return { ok: false, reason: "REVOKED" };
+  if (inv.expiresAt <= new Date()) return { ok: false, reason: "EXPIRED" };
 
-function isUniqueViolation(e: unknown): boolean {
-  return typeof e === "object" && e !== null && (e as { code?: string }).code === "P2002";
+  // One atomic INSERT ... ON CONFLICT DO NOTHING on the (userId, neighborhoodId) unique key:
+  // concurrent taps cannot create a second membership, never wait for a transaction slot,
+  // and an existing role (for example ADMIN) is never overwritten.
+  const { count } = await db.membership.createMany({
+    data: [{ userId, neighborhoodId: inv.neighborhoodId, role: "MEMBER" }],
+    skipDuplicates: true,
+  });
+  return { ok: true, neighborhoodId: inv.neighborhoodId, alreadyMember: count === 0 };
 }
 
 export function invitationUrl(token: string): string {

@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/features/auth/session";
 import { inspectInvitation } from "@/features/invitations/service";
 import { acceptInvitationAction } from "@/features/invitations/actions";
 import { db } from "@/server/db";
+import { googleConfig } from "@/features/auth/google";
 
 export const metadata: Metadata = { title: "Ghost Pass", robots: { index: false } };
 
@@ -72,6 +73,15 @@ export default async function JoinPage({ params }: PageProps<"/join/[token]">) {
       <div className="mt-8 space-y-3">
         {!user ? (
           <>
+            {googleConfig() && (
+              <a
+                href={`/api/auth/google?next=${encodeURIComponent(here)}`}
+                data-testid="google-join"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white font-bold text-[#1f1f1f] shadow"
+              >
+                Join with Google
+              </a>
+            )}
             <Link href={`/sign-up?next=${encodeURIComponent(here)}`} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent font-bold text-accent-ink">
               Create an account to join
             </Link>
