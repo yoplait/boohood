@@ -28,16 +28,32 @@ enum CrossContact {
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
-  passwordHash String
+  /// Null for users who only sign in with Google.
+  passwordHash String?
   displayName  String
   createdAt    DateTime @default(now())
 
+  accounts    Account[]
   sessions    Session[]
   profile     DietaryProfile?
   memberships Membership[]
   recipes     Recipe[]
   invitations Invitation[]   @relation("InvitationCreator")
   createdNeighborhoods Neighborhood[] @relation("NeighborhoodCreator")
+}
+
+/// External sign-in identity (for now only "google"). Stores only the provider's user id.
+model Account {
+  id                String   @id @default(cuid())
+  provider          String
+  providerAccountId String
+  userId            String
+  createdAt         DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
 }
 
 model Session {
