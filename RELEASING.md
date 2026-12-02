@@ -23,6 +23,8 @@ BooHood follows the same flow as fareso/taxi.io: Conventional Commits, a `VERSIO
 
 ## `VERSION` file
 
+**When to release:** as soon as a user-visible feature, a security fix or a database migration is on `main`. Use a minor bump for features and migrations and a patch bump for fixes. Lesson learned: `v0.2.0` bundled six features because no tag was cut after each one.
+
 `VERSION` holds the **next** version to tag. After publishing a tag, bump it for the following release with `make bump PART=patch|minor|major`, which commits `chore(release): bump version to X.Y.Z`.
 
 ## Cut a release
