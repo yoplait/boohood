@@ -6,6 +6,7 @@ _Conventional Commits, newest day first; within each day: Features, Fixes, Docum
 
 Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
+- **`v0.4.0`** — 2026-12-02
 - **`v0.3.1`** — 2026-12-02
 - **`v0.3.0`** — 2026-12-02
 - **`v0.2.0`** — 2026-12-02
@@ -23,7 +24,7 @@ Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
 ## 2026-12-02
 
-_Release(s) tagged on this date: `v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.5`, `v0.1.4`, `v0.1.3`, `v0.1.2`_
+_Release(s) tagged on this date: `v0.4.0`, `v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.5`, `v0.1.4`, `v0.1.3`, `v0.1.2`_
 
 ### Features
 - legal: privacy policy and terms of service pages (`1334c8b`)
@@ -39,6 +40,8 @@ _Release(s) tagged on this date: `v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.5`, `v0.1.4
 - i18n: locale resolution from cookie and Accept-Language (`b0613f2`)
 - i18n: English and Spanish interface with language switch (`97e4292`)
 - i18n: merge branch feat/i18n-es (`fbae249`)
+- feedback: suggestion box with owner-only inbox and Spanish error messages (`cd6ff2d`)
+- feedback: merge branch feat/feedback-box (#3) (`2c3c2c9`)
 
 ### Fixes
 - deps: override effect to 3.22.6 to patch ReDoS advisory (`617402b`)
@@ -47,6 +50,11 @@ _Release(s) tagged on this date: `v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.5`, `v0.1.4
 - kiro: merge branch fix/guard-allow-push (`8009133`)
 - i18n: natural Spanish copy and Spanish privacy and terms pages (`caebb63`)
 - i18n: merge branch fix/i18n-es-copy (`7b4d393`)
+- release: drop [skip ci] from the local changelog commit so tag pushes run CI and releases (`c32ee92`)
+- ui: 44 px touch targets for the logo and legal links, and a mobile visual review script (`6a70a6c`)
+
+### Documentation
+- progress: restore the Kiro contributions heading and record v0.4.0 checks (`8ea04ca`)
 
 ### Chores
 - kiro: commit workspace MCP configuration and the release-per-feature rule (`fa4107b`)
@@ -56,6 +64,10 @@ _Release(s) tagged on this date: `v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.5`, `v0.1.4
 - kiro: merge branch chore/remove-mcp-template (`a3fe7ce`)
 - release: bump version to 0.3.0 (`01e61b7`)
 - release: bump version to 0.3.1 (`f64bf9f`)
+- release: bump version to 0.4.0 (`c1b5c1b`)
+
+### CI
+- allow running CI manually with workflow_dispatch (`ee6ab4a`)
 
 ### Other
 - Merge branch 'main' into feat/i18n-es (`52b00d7`)
