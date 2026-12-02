@@ -6,7 +6,35 @@ _Conventional Commits, newest day first; within each day: Features, Fixes, Docum
 
 Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
+- **`v0.2.0`** — 2026-12-02
 - **`v0.1.0`** — 2026-12-01
+
+## 2026-12-02
+
+_Release(s) tagged on this date: `v0.2.0`_
+
+### Features
+- legal: privacy policy and terms of service pages (`1334c8b`)
+- legal: merge branch feat/legal-pages (`3b0025e`)
+- auth: continue with Google (OAuth PKCE) and atomic invitation redemption (`193cadb`)
+- auth: merge branch feat/google-signin (`063654b`)
+- ui: use the BooHood pumpkin-house logo as favicon and Apple touch icon (`8f57253`)
+- ui: merge branch feat/app-icon (`10d5a43`)
+- ui: vector BooHood icon with favicon, touch, manifest and OAuth sizes (`5775b28`)
+- ui: merge branch docs/google-signin (`a53e563`)
+- analytics: cookie-free Vercel Web Analytics with invitation tokens redacted (`e99b8b0`)
+- analytics: merge branch feat/vercel-analytics (`c423b94`)
+
+### Fixes
+- deps: override effect to 3.22.6 to patch ReDoS advisory (`617402b`)
+- deps: merge branch fix/effect-redos-override (`5c1c395`)
+- kiro: allow normal git push and catch --force-with-lease (`8f0b67f`)
+- kiro: merge branch fix/guard-allow-push (`8009133`)
+
+### Chores
+- kiro: commit workspace MCP configuration and the release-per-feature rule (`fa4107b`)
+- kiro: merge branch chore/mcp-config-and-release-rule (`040b0cb`)
+- release: bump version to 0.2.0 (`a294245`)
 
 ## 2026-12-01
 
@@ -34,6 +62,8 @@ _Release(s) tagged on this date: `v0.1.0`_
 - hackathon: Devpost draft and demo script from verified features (`3458b4e`)
 - English and Spanish versions of all public documentation (`dc8208b`)
 - record restructure verification in progress log (`46c0ec2`)
+- deploy: record the live Vercel CLI deployment and the author email rewrite (`a44db5d`)
+- deploy: merge branch docs/vercel-cli-deploy (`ac3ad40`)
 
 ### Tests
 - unit, integration and property-based tests (`9d9b578`)
