@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ShieldBadge } from "@/components/MagicShield";
-import { allergenLabel, type AllergenCode } from "@/features/allergens/taxonomy";
+import type { AllergenCode } from "@/features/allergens/taxonomy";
+import { allergenName, messages, type Locale } from "@/i18n";
 import { evaluateRecipe, type DietaryProfileInput } from "@/features/allergens/warnings";
 import { toDisclosure } from "@/features/recipes/disclosure";
 import type { RecipeCategory } from "@/features/recipes/categories";
@@ -24,12 +25,15 @@ export function RecipeList({
   recipes,
   profile,
   categoryLabels,
+  locale = "en",
 }: {
   neighborhoodId: string;
   recipes: Row[];
   profile: DietaryProfileInput | null;
   categoryLabels: Record<RecipeCategory, string>;
+  locale?: Locale;
 }) {
+  const t = messages(locale);
   return (
     <ul className="space-y-3" data-testid="recipe-list">
       {recipes.map((r) => {
@@ -49,17 +53,17 @@ export function RecipeList({
                 </span>
                 <span className="block truncate text-lg font-bold text-ink">{r.title}</span>
                 <span className="block text-sm text-muted">
-                  By {r.author.displayName} · {r.servings} {r.servings === 1 ? "portion" : "portions"}
+                  {t.common.by(r.author.displayName)} · {t.common.portions(r.servings)}
                 </span>
                 <span className="mt-1 block truncate text-xs text-muted">
                   {r.allergenStatus === "UNKNOWN"
-                    ? "Allergens not confirmed"
+                    ? t.recipes.notConfirmed
                     : r.allergens.length
-                      ? `Contains: ${r.allergens.map((a) => allergenLabel(a as AllergenCode)).join(", ")}`
-                      : "No listed allergens declared"}
+                      ? t.recipes.contains(r.allergens.map((a) => allergenName(a as AllergenCode, locale)).join(", "))
+                      : t.recipes.noneDeclared}
                 </span>
                 <span className="mt-2 block">
-                  <ShieldBadge level={result.level} />
+                  <ShieldBadge level={result.level} locale={locale} />
                 </span>
               </span>
             </Link>

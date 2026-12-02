@@ -6,29 +6,31 @@ type Item = { href: string; label: string; key: "village" | "recipes" | "profile
 export function BottomNav({
   neighborhoodId,
   active,
+  labels = { main: "Main", village: "Village", recipes: "Recipes", profile: "Profile" },
 }: {
   neighborhoodId?: string;
   active: Item["key"];
+  labels?: { main: string; village: string; recipes: string; profile: string };
 }) {
   const base = neighborhoodId ? `/n/${neighborhoodId}` : "/";
   const items: Item[] = [
-    { key: "village", label: "Village", href: base, icon: <HouseIcon /> },
+    { key: "village", label: labels.village, href: base, icon: <HouseIcon /> },
     {
       key: "recipes",
-      label: "Recipes",
+      label: labels.recipes,
       href: neighborhoodId ? `${base}/recipes` : "/",
       icon: <BookIcon />,
     },
     {
       key: "profile",
-      label: "Profile",
+      label: labels.profile,
       href: neighborhoodId ? `/profile?n=${neighborhoodId}` : "/profile",
       icon: <ShieldIcon />,
     },
   ];
   return (
     <nav
-      aria-label="Main"
+      aria-label={labels.main}
       className="fixed inset-x-0 bottom-0 z-20 border-t border-muted/15 bg-night/90 pb-[env(safe-area-inset-bottom)] backdrop-blur"
     >
       <ul className="mx-auto flex max-w-xl justify-around">

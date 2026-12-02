@@ -7,12 +7,16 @@ import { getDashboard } from "@/features/neighborhoods/service";
 import { listRecipes, toDisclosure } from "@/features/recipes/service";
 import { getOwnProfile } from "@/features/allergens/profile";
 import { evaluateRecipe } from "@/features/allergens/warnings";
-import { getTheme } from "@/theme/themes";
+import { themeText } from "@/i18n";
+import { getI18n } from "@/i18n/server";
 import { orNotFound } from "./guard";
 import { RecipeList } from "./RecipeList";
 import { ThemePicker } from "./ThemePicker";
 
-export const metadata: Metadata = { title: "Village" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t.nav.village };
+}
 
 export default async function Dashboard({ params, searchParams }: PageProps<"/n/[id]">) {
   const { id } = await params;
@@ -21,7 +25,9 @@ export default async function Dashboard({ params, searchParams }: PageProps<"/n/
   const [dash, recipes, profile] = await orNotFound(() =>
     Promise.all([getDashboard(user.id, id), listRecipes(user.id, id), getOwnProfile(user.id)]),
   );
-  const theme = getTheme(dash.theme);
+  const { locale, t } = await getI18n();
+  const v = t.village;
+  const theme = themeText(dash.theme, locale);
   const conflicts = profile
     ? recipes.filter((r) => evaluateRecipe(toDisclosure(r), profile).level === "CONFLICT").length
     : null;
@@ -30,7 +36,7 @@ export default async function Dashboard({ params, searchParams }: PageProps<"/n/
     <Shell neighborhoodId={id} active="village" theme={theme.id}>
       {welcome && (
         <p role="status" className="bh-page-in mt-4 rounded-2xl border border-magic/50 bg-magic/10 px-4 py-3 font-bold text-magic">
-          <span aria-hidden="true">✨ </span>Your {theme.copy.pass} worked. Welcome to {dash.name}!
+          <span aria-hidden="true">✨ </span>{v.welcome(theme.copy.pass, dash.name)}
         </p>
       )}
       <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-accent" data-testid="theme-brand">
@@ -44,22 +50,22 @@ export default async function Dashboard({ params, searchParams }: PageProps<"/n/
       </div>
 
       <dl className="mt-5 grid grid-cols-3 gap-3">
-        <Stat value={dash.stats.families} label="Families" />
-        <Stat value={dash.stats.recipes} label="Recipes" />
-        <Stat value={conflicts ?? "—"} label={conflicts === null ? "Shield not set" : "Conflicts for you"} />
+        <Stat value={dash.stats.families} label={v.families} />
+        <Stat value={dash.stats.recipes} label={v.recipes} />
+        <Stat value={conflicts ?? "—"} label={conflicts === null ? v.shieldNotSet : v.conflicts} />
       </dl>
 
       <div className="mt-5 grid grid-cols-2 gap-3">
         <Link href={`/n/${id}/recipes/new`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-4 text-center font-bold text-accent-ink">
-          Add a recipe
+          {v.addRecipe}
         </Link>
         {dash.role === "ADMIN" ? (
           <Link href={`/n/${id}/invite`} className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-accent/60 px-4 text-center font-bold text-accent">
-            Invite neighbors
+            {v.invite}
           </Link>
         ) : (
           <Link href={`/profile?n=${id}`} className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-accent/60 px-4 text-center font-bold text-accent">
-            My Magic Shield
+            {v.myShield}
           </Link>
         )}
       </div>
@@ -68,19 +74,19 @@ export default async function Dashboard({ params, searchParams }: PageProps<"/n/
         <div className="flex items-baseline justify-between">
           <h2 id="menu-title" className="text-2xl font-black text-ink">{theme.copy.menuTitle}</h2>
           <Link href={`/n/${id}/recipes`} className="text-sm font-bold text-accent underline underline-offset-4">
-            See all
+            {v.seeAll}
           </Link>
         </div>
         <div className="mt-4">
           {recipes.length === 0 ? (
-            <p className="bh-card p-5 text-muted">The cookbook is empty. Add the first recipe!</p>
+            <p className="bh-card p-5 text-muted">{v.empty}</p>
           ) : (
-            <RecipeList neighborhoodId={id} recipes={recipes.slice(0, 4)} profile={profile} categoryLabels={theme.categories} />
+            <RecipeList neighborhoodId={id} recipes={recipes.slice(0, 4)} profile={profile} categoryLabels={theme.categories} locale={locale} />
           )}
         </div>
       </section>
 
-      {dash.role === "ADMIN" && <ThemePicker neighborhoodId={id} current={theme.id} />}
+      {dash.role === "ADMIN" && <ThemePicker neighborhoodId={id} current={theme.id} locale={locale} />}
     </Shell>
   );
 }

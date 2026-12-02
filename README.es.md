@@ -30,6 +30,7 @@ BooHood es una app de barrio pensada para el móvil. Se ha construido con [Kiro]
   - **Vistas previas:** FiestaHood, LoveHood, CarnivalHood, HarvestHood y PartyHood.
 
   El administrador cambia la estación y todos los miembros ven escenas, animaciones, textos y nombres de categoría nuevos. Miembros, recetas, perfiles y enlaces de invitación no cambian, y lo comprueban tests basados en propiedades.
+- **Castellano e inglés.** La interfaz sigue el idioma del móvil y tiene un selector EN · ES. Los enlaces y los QR son los mismos en los dos idiomas, y un test comprueba que los avisos traducidos mantienen su nivel y nunca dicen que la comida sea segura.
 - **Accesibilidad.** Diseño para el móvil, zonas táctiles de 44 px, contraste de al menos 4.5:1 en todos los temas (lo comprueba un test), y las animaciones se detienen con `prefers-reduced-motion`.
 
 Aún no está construido: la asistente AI Witch (necesita credenciales de IA autorizadas y no se va a simular), las fotos de recetas, los QR por plato, el mapa del barrio, la gamificación y la instalación como PWA.

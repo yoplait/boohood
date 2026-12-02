@@ -28,6 +28,8 @@ Cada familia prepara un **Magic Shield** privado con alergias, intolerancias y p
 
 BooHood nunca dice que un plato sea seguro. Cada aviso lleva un descargo que pide confirmarlo con quien cocinó.
 
+La interfaz está en inglés y en castellano. Sigue el idioma del móvil, y la misma invitación QR funciona en los dos. Los avisos traducidos mantienen exactamente el mismo nivel, y un test basado en propiedades lo comprueba.
+
 **Una plataforma. Infinitas celebraciones.** Halloween es nuestro punto de partida, no nuestro límite. El motor de temas estacionales cambia el aspecto de la misma aldea sin tocar sus datos:
 
 - **Principal:** BooHood (Halloween).

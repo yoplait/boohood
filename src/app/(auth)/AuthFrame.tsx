@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { VillageScene } from "@/components/VillageScene";
+import { LocaleSwitch } from "@/components/LocaleSwitch";
 
 export function AuthFrame({
   title,
@@ -12,8 +13,9 @@ export function AuthFrame({
 }) {
   return (
     <main id="main" className="mx-auto max-w-md px-5 pb-16">
-      <div className="pt-8">
+      <div className="flex items-center justify-between pt-8">
         <Link href="/" className="font-display text-4xl text-accent">BooHood</Link>
+        <LocaleSwitch />
       </div>
       <div className="mt-5 overflow-hidden rounded-3xl border border-muted/15">
         <VillageScene className="block aspect-[750/260] w-full" creatures={false} />

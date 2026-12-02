@@ -83,6 +83,7 @@ test("a neighbor joins by invitation, sees personal allergen warnings, and keeps
   await expect(shield).toHaveAttribute("data-level", "CONFLICT");
   await expect(shield.getByRole("heading")).toHaveText("Conflict: contains Gluten");
   await expect(shield).toContainText("does not certify food safety");
+  const monsterUrl = guest.url();
 
   await guest.goto(`${villageUrl}/recipes`);
   await guest.getByRole("link", { name: /Mystery pumpkins/ }).click();
@@ -92,6 +93,19 @@ test("a neighbor joins by invitation, sees personal allergen warnings, and keeps
   // Search (3.2)
   await guest.goto(`${villageUrl}/recipes?q=monster`);
   await expect(guest.getByTestId("recipe-list").getByRole("listitem")).toHaveCount(1);
+
+  // --- Spanish: same page, same URL, same warning level (UI language) ---
+  await guest.goto(monsterUrl);
+  await guest.getByTestId("locale-es").click();
+  await expect(guest.locator("html")).toHaveAttribute("lang", "es");
+  expect(guest.url()).toBe(monsterUrl);
+  await expect(shield).toHaveAttribute("data-level", "CONFLICT");
+  await expect(shield.getByRole("heading")).toHaveText("Conflicto: contiene Gluten");
+  await expect(shield).toContainText("no certifica la seguridad alimentaria");
+  await expect(guest.getByRole("button", { name: "Cerrar sesión" })).toBeVisible();
+  await guest.getByTestId("locale-en").click();
+  await expect(guest.locator("html")).toHaveAttribute("lang", "en");
+  await expect(shield.getByRole("heading")).toHaveText("Conflict: contains Gluten");
 
   // --- Admin switches the season; data stays (6.3, 6.4) ---
   await admin.goto(villageUrl);
@@ -127,6 +141,24 @@ test("an unknown invitation shows a clear recovery message (2.3)", async ({ page
   const err = page.getByTestId("invite-error");
   await expect(err).toHaveAttribute("data-state", "INVALID");
   await expect(err).toContainText("not recognized");
+});
+
+test("a phone set to Spanish opens BooHood in Spanish and can switch to English", async ({ browser }) => {
+  const ctx = await browser.newContext({ locale: "es-ES" });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page.getByText("Tu barrio. Tu magia.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Crear una cuenta" })).toBeVisible();
+
+  // Invitation links and QR codes are the same in every language.
+  await page.goto("/join/not-a-real-pass");
+  await expect(page.getByTestId("invite-error")).toContainText("No reconocemos este Ghost Pass");
+  await page.getByTestId("locale-en").click();
+  await expect(page).toHaveURL(/\/join\/not-a-real-pass$/);
+  await expect(page.getByTestId("invite-error")).toContainText("not recognized");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await ctx.close();
 });
 
 test("ambient animations stop under reduced motion (5.2, 6.8)", async ({ browser }) => {

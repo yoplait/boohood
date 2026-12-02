@@ -22,12 +22,12 @@ Fuente: [Official Rules](https://kiroween.devpost.com/rules), leídas el 2026-12
 
 | # | Regla | Estado |
 | --- | --- | --- |
-| 1 | App funcional construida con Kiro (IDE, CLI, Web o Crew). "Insufficient use of Kiro" descalifica. | En curso. El uso real queda en `docs/progress.es.md`. |
+| 1 | App funcional construida con Kiro (IDE, CLI, Web o Crew). "Insufficient use of Kiro" descalifica. | Hecho. App en producción construida con Kiro IDE. El uso real, con commits y resultados de tests, queda en `docs/progress.es.md`. |
 | 2 | Proyecto creado dentro del periodo de envío. Hay que declarar el código o trabajo previo que vaya más allá de frameworks, librerías y plantillas estándar. | Primer commit el 2026-11-30. Material de planificación declarado en `PROVENANCE.es.md`. |
 | 3 | Repositorio público en GitHub (no GitLab ni Bitbucket) con una licencia de código abierto visible en la sección About. | Repositorio `yoplait/boohood`, con archivo MIT. Comprueba en el navegador que es público y que GitHub detecta la licencia. |
 | 4 | `/.kiro` en la raíz del repositorio y con commit. Nunca añadir `.kiro` a `.gitignore`. | OK. Comprobado con `git check-ignore`. |
-| 5 | El repositorio contiene todo el código, los recursos y las instrucciones necesarios para que la app funcione. | Hecho en local: instrucciones en el README, verificadas desde cero con tests, build y Docker. |
-| 6 | URL pública de la app funcionando. Las credenciales del jurado van solo en el campo del formulario de Devpost. La app debe seguir gratuita y sin restricciones hasta el 29 ene 2027. | Pendiente. |
+| 5 | El repositorio contiene todo el código, los recursos y las instrucciones necesarios para que la app funcione. | Hecho: instrucciones en el README y objetivos de `make`, verificados desde cero con tests, build y Docker. La CI ejecuta las mismas comprobaciones en cada push. |
+| 6 | URL pública de la app funcionando. Las credenciales del jurado van solo en el campo del formulario de Devpost. La app debe seguir gratuita y sin restricciones hasta el 29 ene 2027. | Hecho: https://boohood.faresoft.tech (Vercel Hobby y Neon gratis, sin muro de pago). Mantener los dos hasta el 29 ene 2027. |
 | 7 | Vídeo de demo de menos de 3 minutos, público en YouTube, que muestre la app en su dispositivo (el recorrido en el móvil), sin marcas de terceros ni música con copyright. | Pendiente. Guion en `Demo-Script.md`. |
 | 8 | Descripción en texto de las funciones implementadas. Todos los materiales en inglés. | Borrador en `Devpost-Submission.md`. |
 | 9 | Explicación de cómo se usó Kiro (ver abajo). | Borrador. Evidencia en `docs/progress.md`. |

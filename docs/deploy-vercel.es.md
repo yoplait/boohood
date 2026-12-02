@@ -160,6 +160,21 @@ El botón "Continue with Google" solo aparece cuando están definidas `GOOGLE_CL
 
 Comprueba que `/api/auth/google` responde `307` hacia `accounts.google.com`.
 
+## 9. Web Analytics
+
+BooHood usa Vercel Web Analytics, que no pone cookies. `src/components/SiteAnalytics.tsx` sustituye `/join/<token>` por `/join/[token]` antes de enviar cada visita, así que los tokens de invitación nunca llegan a los datos de analítica.
+
+1. En el proyecto de Vercel, abre **Analytics** y elige **Enable**.
+2. Vuelve a desplegar. Comprueba que `https://boohood.faresoft.tech/_vercel/insights/script.js` devuelve `200`.
+
+## 10. Idiomas
+
+No hace falta configurar nada. BooHood sigue el idioma del navegador (castellano o inglés) y guarda la elección del selector EN · ES en la cookie `bh_locale`. Para comprobar la web de producción en castellano:
+
+```bash
+curl -s -H "Accept-Language: es-ES" https://boohood.faresoft.tech/ | grep -o 'lang="es"\|Tu barrio. Tu magia.'
+```
+
 ## Acceso para el jurado
 
 - Pon `judge@demo.boohood.app` y el `DEMO_PASSWORD` de producción **solo** en el campo de pruebas de Devpost. Nunca en el repositorio ni en el vídeo.

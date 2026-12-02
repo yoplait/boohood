@@ -45,6 +45,14 @@
 6.8. Where reduced motion is requested, BooHood shall stop every theme's ambient animation.
 6.9. BooHood shall store recipe categories as neutral codes (sweet, savory, drink, baked, main) and show them with the active theme's labels.
 
+## 7. Interface language (English and Spanish)
+
+7.1. BooHood shall show its interface in English or Spanish. English is the default.
+7.2. When a visitor has not chosen a language, BooHood shall use the first supported language in the browser's `Accept-Language` header.
+7.3. When a user chooses a language with the EN · ES switch, BooHood shall remember it and keep the user on the same page.
+7.4. BooHood shall keep URLs, QR codes and invitation links identical in every language.
+7.5. In every language, BooHood shall show the same allergen warning level and findings, shall never label food as safe, and shall always show the safety disclaimer.
+
 ## Acceptance scenario
 
 A new user joins through a QR invitation, publishes a recipe, sees a declared conflict and an unknown-information warning, and the administrator changes the theme without data loss. A user of another neighborhood cannot read any of these records. No screen labels food as safe.

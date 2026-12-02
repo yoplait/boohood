@@ -1,0 +1,87 @@
+import { en, type Messages } from "./en";
+import { es } from "./es";
+import type { Locale } from "./locale";
+import type { AllergenCode, DietaryPreference } from "@/features/allergens/taxonomy";
+import { allergenLabel, preferenceLabel } from "@/features/allergens/taxonomy";
+import type { WarningResult } from "@/features/allergens/warnings";
+import type { RecipeCategory } from "@/features/recipes/categories";
+import { getTheme } from "@/theme/themes";
+
+export type { Messages };
+export * from "./locale";
+
+const DICTS: Record<Locale, Messages> = { en, es };
+
+export function messages(locale: Locale): Messages {
+  return DICTS[locale];
+}
+
+const ALLERGENS_ES: Record<AllergenCode, string> = {
+  GLUTEN: "Gluten",
+  CRUSTACEANS: "Crustáceos",
+  EGGS: "Huevo",
+  FISH: "Pescado",
+  PEANUTS: "Cacahuete",
+  SOYBEANS: "Soja",
+  MILK: "Leche",
+  TREE_NUTS: "Frutos secos",
+  CELERY: "Apio",
+  MUSTARD: "Mostaza",
+  SESAME: "Sésamo",
+  SULPHITES: "Sulfitos",
+  LUPIN: "Altramuces",
+  MOLLUSCS: "Moluscos",
+};
+
+const PREFERENCES_ES: Record<DietaryPreference, string> = {
+  VEGETARIAN: "Vegetariana",
+  VEGAN: "Vegana",
+  HALAL: "Halal",
+  KOSHER: "Kosher",
+};
+
+export function allergenName(code: AllergenCode, locale: Locale): string {
+  return locale === "es" ? (ALLERGENS_ES[code] ?? code) : allergenLabel(code);
+}
+
+export function preferenceName(code: DietaryPreference, locale: Locale): string {
+  return locale === "es" ? (PREFERENCES_ES[code] ?? code) : preferenceLabel(code);
+}
+
+/** Spanish wording for each seasonal theme. Brand names (BooHood, HollyHood…) stay as they are. */
+const THEME_ES: Record<string, { season: string; tagline: string; menuTitle: string; pass: string; cookbook: string; categories: Record<RecipeCategory, string> }> = {
+  halloween: { season: "Halloween", tagline: "Tu barrio. Tu magia.", menuTitle: "El menú mágico de esta noche", pass: "Ghost Pass", cookbook: "El recetario de la bruja", categories: { SWEET: "Dulces terroríficos", SAVORY: "Bocados encantados", DRINK: "Pociones", BAKED: "Horneados del caldero", MAIN: "El festín de la noche" } },
+  christmas: { season: "Navidad", tagline: "Cocinas cálidas, ventanas encendidas.", menuTitle: "El menú festivo de esta noche", pass: "Holly Pass", cookbook: "El recetario navideño", categories: { SWEET: "Dulces navideños", SAVORY: "Picoteo de fiesta", DRINK: "Bebidas calientes", BAKED: "Horneados de Navidad", MAIN: "Banquete navideño" } },
+  easter: { season: "Pascua", tagline: "Comparte lo que florece en tu cocina.", menuTitle: "La cesta de primavera de hoy", pass: "Bunny Pass", cookbook: "La cesta de recetas", categories: { SWEET: "Dulces de primavera", SAVORY: "Bocados de picnic", DRINK: "Bebidas del jardín", BAKED: "Horneados de Pascua", MAIN: "Brunch familiar" } },
+  summer: { season: "Fiestas de verano", tagline: "Tu calle. Tu fiesta.", menuTitle: "El banquete callejero de esta noche", pass: "Fiesta Pass", cookbook: "El libro del banquete", categories: { SWEET: "Dulces de verano", SAVORY: "Tapas", DRINK: "Bebidas frescas", BAKED: "Horneados de fiesta", MAIN: "Barbacoa" } },
+  valentine: { season: "San Valentín", tagline: "Cocina algo para alguien a quien quieres.", menuTitle: "El menú de enamorados de esta noche", pass: "Love Pass", cookbook: "El recetario de enamorados", categories: { SWEET: "Bombones", SAVORY: "Platos para compartir", DRINK: "Bebidas rosas", BAKED: "Horneados con corazón", MAIN: "Cena para dos" } },
+  carnival: { season: "Carnaval", tagline: "Máscaras puestas, hornos encendidos.", menuTitle: "El menú del desfile de esta noche", pass: "Carnival Pass", cookbook: "El recetario de Carnaval", categories: { SWEET: "Dulces de Carnaval", SAVORY: "Aperitivos callejeros", DRINK: "Bebidas del desfile", BAKED: "Fritos y horneados", MAIN: "Festín del desfile" } },
+  harvest: { season: "Cosecha de otoño", tagline: "Producto local, mesas compartidas.", menuTitle: "El menú del mercado de hoy", pass: "Harvest Pass", cookbook: "El recetario de la cosecha", categories: { SWEET: "Dulces del huerto", SAVORY: "Bocados del mercado", DRINK: "Sidra y bebidas calientes", BAKED: "Horneados de cosecha", MAIN: "Guisos tradicionales" } },
+  birthday: { season: "Cumpleaños", tagline: "Cada cumpleaños es una fiesta de barrio.", menuTitle: "El menú de fiesta de hoy", pass: "Party Pass", cookbook: "El recetario de fiesta", categories: { SWEET: "Dulces de fiesta", SAVORY: "Picoteo de fiesta", DRINK: "Bebidas de fiesta", BAKED: "Tartas de cumpleaños", MAIN: "Platos de fiesta" } },
+};
+
+/** Theme wording in the active language; visuals and data are unchanged. */
+export function themeText(themeId: string | null | undefined, locale: Locale) {
+  const t = getTheme(themeId);
+  const es = THEME_ES[t.id];
+  if (locale === "es" && es) return { ...t, season: es.season, categories: es.categories, copy: { ...t.copy, tagline: es.tagline, menuTitle: es.menuTitle, pass: es.pass, cookbook: es.cookbook } };
+  return t;
+}
+
+/**
+ * Rebuild the warning texts in the active language from the engine's codes.
+ * The level never changes, so a translation can never turn a warning into "safe".
+ */
+export function localizeWarning(r: WarningResult, locale: Locale): WarningResult {
+  const t = messages(locale).shield;
+  const name = (c: string) => allergenName(c as AllergenCode, locale);
+  const kind = (k: "allergy" | "intolerance" | undefined) => t.kind[k ?? "allergy"];
+  return {
+    level: r.level,
+    title: r.level === "CONFLICT" ? t.title.CONFLICT(r.conflicts.map((c) => name(c.code)).join(", ")) : t.title[r.level],
+    conflicts: r.conflicts.map((f) => ({ ...f, text: t.contains(name(f.code), kind(f.kind)) })),
+    crossContact: r.crossContact.map((f) => ({ ...f, text: t.traces(name(f.code), kind(f.kind)) })),
+    unknowns: r.unknowns.map((f) => ({ ...f, text: t.unknown[f.code] ?? f.text })),
+    preferenceMismatches: r.preferenceMismatches.map((f) => ({ ...f, text: t.notMarked(preferenceName(f.code as DietaryPreference, locale)) })),
+  };
+}

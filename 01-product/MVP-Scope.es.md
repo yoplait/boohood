@@ -45,4 +45,4 @@ Un usuario nuevo se une con un QR, publica una receta, ve un conflicto declarado
 
 ## Idioma
 
-Las reglas exigen materiales de entrega en inglés, así que la interfaz está en inglés. La documentación está en inglés y en castellano. El castellano como idioma de la interfaz llegará más adelante.
+Las reglas exigen materiales de entrega en inglés, así que el inglés es el idioma por defecto de la interfaz y la demo lo usa. Desde la v0.3.0 la interfaz también está en castellano: BooHood sigue el idioma del móvil, y un selector EN · ES guarda la elección en una cookie. Las URL y las invitaciones QR no cambian con el idioma. Los avisos de alérgenos se reconstruyen a partir de los códigos del motor, así que una traducción no puede cambiar el nivel de un aviso. Los mensajes de validación del servidor y las páginas legales siguen en inglés. La documentación está en inglés y en castellano.

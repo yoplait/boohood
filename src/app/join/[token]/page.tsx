@@ -7,43 +7,32 @@ import { inspectInvitation } from "@/features/invitations/service";
 import { acceptInvitationAction } from "@/features/invitations/actions";
 import { db } from "@/server/db";
 import { googleConfig } from "@/features/auth/google";
+import { LocaleSwitch } from "@/components/LocaleSwitch";
+import { getI18n } from "@/i18n/server";
 
 export const metadata: Metadata = { title: "Ghost Pass", robots: { index: false } };
-
-const RECOVERY: Record<"EXPIRED" | "REVOKED" | "INVALID", { title: string; text: string }> = {
-  EXPIRED: {
-    title: "This Ghost Pass has faded",
-    text: "The invitation expired. Ask the village keeper for a new QR code.",
-  },
-  REVOKED: {
-    title: "This Ghost Pass was revoked",
-    text: "The village keeper cancelled this invitation. Ask them for a new one.",
-  },
-  INVALID: {
-    title: "This Ghost Pass is not recognized",
-    text: "Check that you scanned the full QR code or copied the whole link, then try again.",
-  },
-};
 
 export default async function JoinPage({ params }: PageProps<"/join/[token]">) {
   const { token: raw } = await params;
   const token = decodeURIComponent(raw);
   const [inv, user] = await Promise.all([inspectInvitation(token), getCurrentUser()]);
   const here = `/join/${encodeURIComponent(token)}`;
+  const { t } = await getI18n();
+  const j = t.join;
 
   if (inv.state !== "VALID") {
-    const r = RECOVERY[inv.state];
+    const [title, text] = j.recovery[inv.state];
     return (
       <Frame>
         <div role="alert" data-testid="invite-error" data-state={inv.state} className="bh-card border-2 border-caution p-5">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-caution">
-            <span aria-hidden="true">⚠ </span>Invitation problem
+            <span aria-hidden="true">⚠ </span>{j.problem}
           </p>
-          <h1 className="mt-1 text-2xl font-black text-ink">{r.title}</h1>
-          <p className="mt-2 text-muted">{r.text}</p>
+          <h1 className="mt-1 text-2xl font-black text-ink">{title}</h1>
+          <p className="mt-2 text-muted">{text}</p>
         </div>
         <Link href="/" className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-muted/30 font-bold text-ink">
-          Go to BooHood
+          {j.goHome}
         </Link>
       </Frame>
     );
@@ -65,7 +54,7 @@ export default async function JoinPage({ params }: PageProps<"/join/[token]">) {
           {inv.neighborhoodName}
         </h1>
         <p className="mt-3">
-          Your neighbors invite you to share recipes and check allergens together in this private village.
+          {j.invite}
         </p>
         <span aria-hidden="true" className="absolute inset-x-3 -bottom-2 h-4 rounded-full bg-gradient-to-b from-[#c99a5b] to-[#8a5a2b]" />
       </article>
@@ -79,25 +68,25 @@ export default async function JoinPage({ params }: PageProps<"/join/[token]">) {
                 data-testid="google-join"
                 className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white font-bold text-[#1f1f1f] shadow"
               >
-                Join with Google
+                {j.google}
               </a>
             )}
             <Link href={`/sign-up?next=${encodeURIComponent(here)}`} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent font-bold text-accent-ink">
-              Create an account to join
+              {j.createToJoin}
             </Link>
             <Link href={`/sign-in?next=${encodeURIComponent(here)}`} className="inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-muted/30 font-bold text-ink">
-              I already have an account
+              {j.haveAccount}
             </Link>
           </>
         ) : alreadyMember ? (
           <Link href={`/n/${inv.neighborhoodId}`} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent font-bold text-accent-ink">
-            You are already a member. Enter the village
+            {j.alreadyMember}
           </Link>
         ) : (
           <form action={acceptInvitationAction}>
             <input type="hidden" name="token" value={token} />
-            <SubmitButton pendingLabel="Crossing the gate…">Join {inv.neighborhoodName}</SubmitButton>
-            <p className="mt-3 text-center text-sm text-muted">Signed in as {user.displayName}</p>
+            <SubmitButton pendingLabel={j.joining}>{j.joinX(inv.neighborhoodName)}</SubmitButton>
+            <p className="mt-3 text-center text-sm text-muted">{j.signedInAs(user.displayName)}</p>
           </form>
         )}
       </div>
@@ -108,8 +97,9 @@ export default async function JoinPage({ params }: PageProps<"/join/[token]">) {
 function Frame({ children }: { children: React.ReactNode }) {
   return (
     <main id="main" className="mx-auto max-w-md px-5 pb-16">
-      <div className="pt-8">
+      <div className="flex items-center justify-between pt-8">
         <Link href="/" className="font-display text-4xl text-accent">BooHood</Link>
+        <LocaleSwitch />
       </div>
       <div className="mt-5 overflow-hidden rounded-3xl border border-muted/15">
         <VillageScene className="block aspect-[750/260] w-full" />

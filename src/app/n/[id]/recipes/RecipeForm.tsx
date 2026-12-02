@@ -7,6 +7,8 @@ import { EU_ALLERGENS, DIETARY_PREFERENCES } from "@/features/allergens/taxonomy
 import { RECIPE_CATEGORIES, type RecipeCategory } from "@/features/recipes/categories";
 import { RECIPE_EMOJIS } from "@/features/recipes/schemas";
 import type { FormState } from "@/features/auth/actions";
+import { useLocale, useT } from "@/i18n/client";
+import { allergenName, preferenceName } from "@/i18n";
 
 export interface RecipeDefaults {
   title: string;
@@ -53,26 +55,28 @@ export function RecipeForm({
   categoryLabels: Record<RecipeCategory, string>;
 }) {
   const [state, action] = useActionState<FormState, FormData>(saveRecipeAction, {});
+  const locale = useLocale();
   const [crossContact, setCrossContact] = useState(defaults.crossContact);
   const errs = state.fieldErrors ?? {};
+  const f = useT().form;
 
   return (
     <form action={action} className="mt-5 space-y-6" noValidate>
       <input type="hidden" name="neighborhoodId" value={neighborhoodId} />
       {recipeId && <input type="hidden" name="recipeId" value={recipeId} />}
-      <FormError message={state.error ?? (Object.keys(errs).length ? "Please fix the highlighted fields." : undefined)} />
+      <FormError message={state.error ?? (Object.keys(errs).length ? f.fix : undefined)} />
 
-      <Field label="Recipe name" name="title" required maxLength={80} defaultValue={defaults.title} errors={errs.title} />
+      <Field label={f.name} name="title" required maxLength={80} defaultValue={defaults.title} errors={errs.title} />
 
       <div className="space-y-1.5">
-        <label htmlFor="f-description" className="block text-sm font-bold text-ink">Short description (optional)</label>
+        <label htmlFor="f-description" className="block text-sm font-bold text-ink">{f.description}</label>
         <textarea id="f-description" name="description" rows={2} maxLength={400} defaultValue={defaults.description} className={textarea} />
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <Field label="Servings" name="servings" type="number" inputMode="numeric" min={1} max={200} required defaultValue={defaults.servings} errors={errs.servings} />
+        <Field label={f.servings} name="servings" type="number" inputMode="numeric" min={1} max={200} required defaultValue={defaults.servings} errors={errs.servings} />
         <div className="space-y-1.5">
-          <label htmlFor="f-category" className="block text-sm font-bold text-ink">Category</label>
+          <label htmlFor="f-category" className="block text-sm font-bold text-ink">{f.category}</label>
           <select id="f-category" name="category" defaultValue={defaults.category} className="block min-h-12 w-full rounded-xl border border-muted/25 bg-night/60 px-3 text-base text-ink">
             {RECIPE_CATEGORIES.map((c) => (
               <option key={c} value={c}>{categoryLabels[c]}</option>
@@ -82,14 +86,14 @@ export function RecipeForm({
       </div>
 
       <fieldset>
-        <legend className="text-sm font-bold text-ink">Cover</legend>
+        <legend className="text-sm font-bold text-ink">{f.cover}</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {RECIPE_EMOJIS.map((e) => (
             <label key={e} className="cursor-pointer">
               <input type="radio" name="emoji" value={e} defaultChecked={defaults.emoji === e} className="peer sr-only" />
               <span className="grid h-12 w-12 place-items-center rounded-xl border-2 border-muted/20 text-2xl peer-checked:border-accent peer-checked:bg-surface-2 peer-focus-visible:outline peer-focus-visible:outline-accent">
                 <span aria-hidden="true">{e}</span>
-                <span className="sr-only">Cover {e}</span>
+                <span className="sr-only">{f.cover} {e}</span>
               </span>
             </label>
           ))}
@@ -97,8 +101,8 @@ export function RecipeForm({
       </fieldset>
 
       <div className="space-y-1.5">
-        <label htmlFor="f-ingredients" className="block text-sm font-bold text-ink">Ingredients</label>
-        <p id="f-ingredients-hint" className="text-xs text-muted">One per line. Optional quantity before a bar: <code>200 g | flour</code></p>
+        <label htmlFor="f-ingredients" className="block text-sm font-bold text-ink">{f.ingredients}</label>
+        <p id="f-ingredients-hint" className="text-xs text-muted">{f.ingredientsHint}</p>
         <textarea
           id="f-ingredients"
           name="ingredients"
@@ -112,33 +116,33 @@ export function RecipeForm({
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="f-steps" className="block text-sm font-bold text-ink">Preparation steps</label>
-        <p id="f-steps-hint" className="text-xs text-muted">One step per line.</p>
+        <label htmlFor="f-steps" className="block text-sm font-bold text-ink">{f.steps}</label>
+        <p id="f-steps-hint" className="text-xs text-muted">{f.stepsHint}</p>
         <textarea id="f-steps" name="steps" rows={5} required aria-describedby="f-steps-hint" defaultValue={defaults.steps.join("\n")} className={textarea} />
         <FieldError errors={errs.steps} />
       </div>
 
       <fieldset className="bh-card space-y-4 border-2 border-accent/30 p-4">
-        <legend className="px-2 text-base font-black text-accent">Allergen disclosure</legend>
+        <legend className="px-2 text-base font-black text-accent">{f.disclosure}</legend>
         <p className="text-sm text-muted">
-          Neighbors use this to check their Magic Shield. Be accurate. If you are not sure, say so.
+          {f.disclosureHint}
         </p>
 
         <div role="radiogroup" aria-labelledby="status-label" className="space-y-2">
-          <p id="status-label" className="text-sm font-bold text-ink">Have you checked every ingredient label?</p>
-          <Radio name="allergenStatus" value="DECLARED" label="Yes, the list below is complete" defaultChecked={defaults.allergenStatus === "DECLARED"} />
-          <Radio name="allergenStatus" value="UNKNOWN" label="No, I am not sure" defaultChecked={defaults.allergenStatus === "UNKNOWN"} />
+          <p id="status-label" className="text-sm font-bold text-ink">{f.checked}</p>
+          <Radio name="allergenStatus" value="DECLARED" label={f.checkedYes} defaultChecked={defaults.allergenStatus === "DECLARED"} />
+          <Radio name="allergenStatus" value="UNKNOWN" label={f.checkedNo} defaultChecked={defaults.allergenStatus === "UNKNOWN"} />
         </div>
 
-        <AllergenChecks name="allergens" legend="Contains (EU 14 major allergens)" selected={defaults.allergens} />
+        <AllergenChecks name="allergens" legend={f.contains} selected={defaults.allergens} />
 
         <div role="radiogroup" aria-labelledby="cc-label" className="space-y-2">
-          <p id="cc-label" className="text-sm font-bold text-ink">Cross-contact in your kitchen</p>
+          <p id="cc-label" className="text-sm font-bold text-ink">{f.kitchen}</p>
           {(
             [
-              ["NONE", "No known cross-contact"],
-              ["MAY_CONTAIN", "May contain traces"],
-              ["UNKNOWN", "I don't know"],
+              ["NONE", f.ccNone],
+              ["MAY_CONTAIN", f.ccMay],
+              ["UNKNOWN", f.ccUnknown],
             ] as const
           ).map(([v, l]) => (
             <Radio key={v} name="crossContact" value={v} label={l} defaultChecked={defaults.crossContact === v} onChange={() => setCrossContact(v)} />
@@ -146,20 +150,20 @@ export function RecipeForm({
         </div>
 
         {crossContact === "MAY_CONTAIN" && (
-          <AllergenChecks name="mayContain" legend="May contain traces of" selected={defaults.mayContain} />
+          <AllergenChecks name="mayContain" legend={f.mayContain} selected={defaults.mayContain} />
         )}
       </fieldset>
 
       <fieldset>
-        <legend className="text-sm font-bold text-ink">Suitable for (optional)</legend>
+        <legend className="text-sm font-bold text-ink">{f.suitable}</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {DIETARY_PREFERENCES.map((p) => (
-            <Chip key={p.code} name="dietaryTags" value={p.code} label={p.label} defaultChecked={defaults.dietaryTags.includes(p.code)} />
+            <Chip key={p.code} name="dietaryTags" value={p.code} label={preferenceName(p.code, locale)} defaultChecked={defaults.dietaryTags.includes(p.code)} />
           ))}
         </div>
       </fieldset>
 
-      <SubmitButton pendingLabel="Writing the spell…">{recipeId ? "Save changes" : "Publish recipe"}</SubmitButton>
+      <SubmitButton pendingLabel={f.saving}>{recipeId ? f.save : f.publish}</SubmitButton>
     </form>
   );
 }
@@ -186,12 +190,13 @@ function Radio({
 }
 
 function AllergenChecks({ name, legend, selected }: { name: string; legend: string; selected: string[] }) {
+  const locale = useLocale();
   return (
     <fieldset>
       <legend className="text-sm font-bold text-ink">{legend}</legend>
       <div className="mt-2 grid grid-cols-2 gap-2">
         {EU_ALLERGENS.map((a) => (
-          <Chip key={a.code} name={name} value={a.code} label={a.short} defaultChecked={selected.includes(a.code)} />
+          <Chip key={a.code} name={name} value={a.code} label={locale === "es" ? allergenName(a.code, locale) : a.short} defaultChecked={selected.includes(a.code)} />
         ))}
       </div>
     </fieldset>
