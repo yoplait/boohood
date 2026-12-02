@@ -19,7 +19,8 @@ export default function PrivacyPage() {
         <li>If you sign in with Google: your Google account ID, email address and name. We do not request or store your photo, contacts or any other Google data.</li>
         <li>The neighborhoods you join and the recipes you publish.</li>
         <li>Your Magic Shield (allergies, intolerances and dietary preferences), if you choose to set one.</li>
-        <li>A session cookie that keeps you signed in. We use no tracking or advertising cookies and no analytics.</li>
+        <li>A session cookie that keeps you signed in. We use no tracking or advertising cookies.</li>
+        <li>Anonymous, cookie-free page statistics from Vercel Web Analytics (pages visited, country, device type, referrer). They contain no account data, and invitation codes are removed from links before they are counted.</li>
       </ul>
 
       <h2>Who can see it</h2>
