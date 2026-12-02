@@ -49,7 +49,7 @@ export default async function JoinPage({ params }: PageProps<"/join/[token]">) {
     <Frame>
       <article aria-labelledby="pass-title" className="bh-parchment bh-page-in relative rounded-[2rem] px-6 pb-7 pt-8 text-center">
         <span aria-hidden="true" className="absolute inset-x-3 -top-2 h-4 rounded-full bg-gradient-to-b from-[#c99a5b] to-[#8a5a2b]" />
-        <p className="text-xs font-black uppercase tracking-[0.25em] opacity-70">Ghost Pass</p>
+        <p className="text-xs font-black uppercase tracking-[0.25em] opacity-70">{t.common.pass}</p>
         <h1 id="pass-title" className="mt-2 font-display text-4xl leading-tight">
           {inv.neighborhoodName}
         </h1>

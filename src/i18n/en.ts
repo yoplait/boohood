@@ -10,6 +10,8 @@ export const en = {
     back: "Back",
     portions: (n: number) => `${n} ${n === 1 ? "portion" : "portions"}`,
     by: (name: string) => `By ${name}`,
+    pass: "Ghost Pass",
+    shield: "Magic Shield",
   },
   nav: { main: "Main", village: "Village", recipes: "Recipes", profile: "Profile" },
   landing: {

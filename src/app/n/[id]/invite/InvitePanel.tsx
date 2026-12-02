@@ -14,7 +14,8 @@ export function InvitePanel({
   neighborhoodName: string;
 }) {
   const [state, action] = useActionState<InviteState, FormData>(createInvitationAction, {});
-  const iv = useT().invite;
+  const tr = useT();
+  const iv = tr.invite;
   const locale = useLocale();
 
   return (
@@ -27,7 +28,7 @@ export function InvitePanel({
         >
           <ScrollRoll position="top" />
           <p className="text-center text-xs font-black uppercase tracking-[0.25em] opacity-70">
-            Ghost Pass
+            {tr.common.pass}
           </p>
           <h2 id="scroll-title" className="mt-1 text-center font-display text-3xl leading-tight">
             {iv.youAreInvited(neighborhoodName)}

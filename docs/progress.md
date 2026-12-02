@@ -43,7 +43,9 @@ The interface now follows the phone's language (Spanish or English) and has an E
 | Language choice | `i18n.test.ts` (fast-check) | Cookie first, then `Accept-Language` (with q-values), English by default. Any input returns a supported language |
 | End-to-end (Pixel 7 profile) | `make test-e2e` | 4 passed: full journey (now also switches the recipe page to Spanish, checks "Conflicto: contiene Gluten", `lang="es"` and the same URL, then back to English), invalid pass, phone set to `es-ES`, reduced motion |
 
-Still in English: server validation messages and the privacy and terms pages.
+Still in English: server validation messages.
+
+**v0.3.1, Spanish copy review and legal pages.** After the owner reviewed the screens on his phone, the Spanish was rewritten for families in Spain: "barrio" instead of "aldea", "Escudo Mágico" and "Pase Fantasma" instead of the English names, "Temporada del barrio" instead of the literal "Estación", "Tema principal", "Activo" and "Avance" for the theme tiers, and Spanish pass names for every season. "Ghost Pass" and "Magic Shield" now come from the dictionary instead of being hardcoded. The privacy policy and the terms of service are now in Spanish too, with the same content and the EN · ES switch. The e2e test for a phone set to `es-ES` also opens both legal pages.
 
 
 All rows below are Kiro IDE agent sessions on 2026-12-01.

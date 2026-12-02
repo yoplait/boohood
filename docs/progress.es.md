@@ -43,7 +43,9 @@ La interfaz sigue el idioma del móvil (castellano o inglés) y tiene un selecto
 | Elección de idioma | `i18n.test.ts` (fast-check) | Primero la cookie, después `Accept-Language` (con valores q), inglés por defecto. Cualquier entrada devuelve un idioma soportado |
 | Extremo a extremo (perfil Pixel 7) | `make test-e2e` | 4 superados: recorrido completo (ahora además cambia la receta a castellano, comprueba "Conflicto: contiene Gluten", `lang="es"` y la misma URL, y vuelve al inglés), pase no válido, móvil en `es-ES`, movimiento reducido |
 
-Siguen en inglés: los mensajes de validación del servidor y las páginas de privacidad y condiciones.
+Siguen en inglés: los mensajes de validación del servidor.
+
+**v0.3.1, revisión del castellano y páginas legales.** Tras revisar el propietario las pantallas en su móvil, el castellano se reescribió pensando en familias de España: "barrio" en lugar de "aldea", "Escudo Mágico" y "Pase Fantasma" en lugar de los nombres en inglés, "Temporada del barrio" en lugar del literal "Estación", "Tema principal", "Activo" y "Avance" para los niveles de tema, y nombres de pase en castellano para cada temporada. "Ghost Pass" y "Magic Shield" salen ahora del diccionario en vez de estar escritos en el código. La política de privacidad y las condiciones de uso están ahora también en castellano, con el mismo contenido y el selector EN · ES. El test e2e del móvil en `es-ES` abre además las dos páginas legales.
 
 
 Todas las filas son sesiones del agente de Kiro IDE del 2026-12-01.
