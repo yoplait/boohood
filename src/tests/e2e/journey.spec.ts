@@ -151,9 +151,15 @@ test("a phone set to Spanish opens BooHood in Spanish and can switch to English"
   await expect(page.getByText("Tu barrio. Tu magia.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Crear una cuenta" })).toBeVisible();
 
+  // The legal pages follow the language too.
+  await page.goto("/privacy");
+  await expect(page.getByRole("heading", { level: 1, name: "Política de privacidad" })).toBeVisible();
+  await page.goto("/terms");
+  await expect(page.getByRole("heading", { level: 1, name: "Condiciones de uso" })).toBeVisible();
+
   // Invitation links and QR codes are the same in every language.
   await page.goto("/join/not-a-real-pass");
-  await expect(page.getByTestId("invite-error")).toContainText("No reconocemos este Ghost Pass");
+  await expect(page.getByTestId("invite-error")).toContainText("No reconocemos este Pase Fantasma");
   await page.getByTestId("locale-en").click();
   await expect(page).toHaveURL(/\/join\/not-a-real-pass$/);
   await expect(page.getByTestId("invite-error")).toContainText("not recognized");

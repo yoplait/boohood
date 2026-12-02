@@ -28,7 +28,7 @@ export default async function InvitePage({ params }: PageProps<"/n/[id]/invite">
       <Link href={`/n/${id}`} className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-muted hover:text-ink">
         ← {iv.back(dash.name)}
       </Link>
-      <h1 className="mt-2 text-3xl font-black text-ink">Ghost Pass</h1>
+      <h1 className="mt-2 text-3xl font-black text-ink">{t.common.pass}</h1>
       <p className="mt-1 text-muted">
         {iv.intro}
       </p>

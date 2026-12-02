@@ -19,9 +19,9 @@ export function messages(locale: Locale): Messages {
 const ALLERGENS_ES: Record<AllergenCode, string> = {
   GLUTEN: "Gluten",
   CRUSTACEANS: "Crustáceos",
-  EGGS: "Huevo",
+  EGGS: "Huevos",
   FISH: "Pescado",
-  PEANUTS: "Cacahuete",
+  PEANUTS: "Cacahuetes",
   SOYBEANS: "Soja",
   MILK: "Leche",
   TREE_NUTS: "Frutos secos",
@@ -50,14 +50,14 @@ export function preferenceName(code: DietaryPreference, locale: Locale): string 
 
 /** Spanish wording for each seasonal theme. Brand names (BooHood, HollyHood…) stay as they are. */
 const THEME_ES: Record<string, { season: string; tagline: string; menuTitle: string; pass: string; cookbook: string; categories: Record<RecipeCategory, string> }> = {
-  halloween: { season: "Halloween", tagline: "Tu barrio. Tu magia.", menuTitle: "El menú mágico de esta noche", pass: "Ghost Pass", cookbook: "El recetario de la bruja", categories: { SWEET: "Dulces terroríficos", SAVORY: "Bocados encantados", DRINK: "Pociones", BAKED: "Horneados del caldero", MAIN: "El festín de la noche" } },
-  christmas: { season: "Navidad", tagline: "Cocinas cálidas, ventanas encendidas.", menuTitle: "El menú festivo de esta noche", pass: "Holly Pass", cookbook: "El recetario navideño", categories: { SWEET: "Dulces navideños", SAVORY: "Picoteo de fiesta", DRINK: "Bebidas calientes", BAKED: "Horneados de Navidad", MAIN: "Banquete navideño" } },
-  easter: { season: "Pascua", tagline: "Comparte lo que florece en tu cocina.", menuTitle: "La cesta de primavera de hoy", pass: "Bunny Pass", cookbook: "La cesta de recetas", categories: { SWEET: "Dulces de primavera", SAVORY: "Bocados de picnic", DRINK: "Bebidas del jardín", BAKED: "Horneados de Pascua", MAIN: "Brunch familiar" } },
-  summer: { season: "Fiestas de verano", tagline: "Tu calle. Tu fiesta.", menuTitle: "El banquete callejero de esta noche", pass: "Fiesta Pass", cookbook: "El libro del banquete", categories: { SWEET: "Dulces de verano", SAVORY: "Tapas", DRINK: "Bebidas frescas", BAKED: "Horneados de fiesta", MAIN: "Barbacoa" } },
-  valentine: { season: "San Valentín", tagline: "Cocina algo para alguien a quien quieres.", menuTitle: "El menú de enamorados de esta noche", pass: "Love Pass", cookbook: "El recetario de enamorados", categories: { SWEET: "Bombones", SAVORY: "Platos para compartir", DRINK: "Bebidas rosas", BAKED: "Horneados con corazón", MAIN: "Cena para dos" } },
-  carnival: { season: "Carnaval", tagline: "Máscaras puestas, hornos encendidos.", menuTitle: "El menú del desfile de esta noche", pass: "Carnival Pass", cookbook: "El recetario de Carnaval", categories: { SWEET: "Dulces de Carnaval", SAVORY: "Aperitivos callejeros", DRINK: "Bebidas del desfile", BAKED: "Fritos y horneados", MAIN: "Festín del desfile" } },
-  harvest: { season: "Cosecha de otoño", tagline: "Producto local, mesas compartidas.", menuTitle: "El menú del mercado de hoy", pass: "Harvest Pass", cookbook: "El recetario de la cosecha", categories: { SWEET: "Dulces del huerto", SAVORY: "Bocados del mercado", DRINK: "Sidra y bebidas calientes", BAKED: "Horneados de cosecha", MAIN: "Guisos tradicionales" } },
-  birthday: { season: "Cumpleaños", tagline: "Cada cumpleaños es una fiesta de barrio.", menuTitle: "El menú de fiesta de hoy", pass: "Party Pass", cookbook: "El recetario de fiesta", categories: { SWEET: "Dulces de fiesta", SAVORY: "Picoteo de fiesta", DRINK: "Bebidas de fiesta", BAKED: "Tartas de cumpleaños", MAIN: "Platos de fiesta" } },
+  halloween: { season: "Halloween", tagline: "Tu barrio. Tu magia.", menuTitle: "El menú mágico de esta noche", pass: "Pase Fantasma", cookbook: "El recetario de la bruja", categories: { SWEET: "Dulces terroríficos", SAVORY: "Bocados encantados", DRINK: "Pociones", BAKED: "Horneados del caldero", MAIN: "El festín de la noche" } },
+  christmas: { season: "Navidad", tagline: "Cocinas calentitas, ventanas encendidas.", menuTitle: "El menú festivo de esta noche", pass: "Pase Navideño", cookbook: "El recetario navideño", categories: { SWEET: "Dulces navideños", SAVORY: "Picoteo de fiesta", DRINK: "Bebidas calientes", BAKED: "Horneados de Navidad", MAIN: "Banquete navideño" } },
+  easter: { season: "Pascua", tagline: "Comparte lo que florece en tu cocina.", menuTitle: "La cesta de primavera de hoy", pass: "Pase de Pascua", cookbook: "La cesta de recetas", categories: { SWEET: "Dulces de primavera", SAVORY: "Bocados de picnic", DRINK: "Bebidas del jardín", BAKED: "Horneados de Pascua", MAIN: "Brunch familiar" } },
+  summer: { season: "Fiestas de verano", tagline: "Tu calle. Tu fiesta.", menuTitle: "El banquete callejero de esta noche", pass: "Pase de Fiesta", cookbook: "El libro del banquete", categories: { SWEET: "Dulces de verano", SAVORY: "Tapas", DRINK: "Bebidas frescas", BAKED: "Horneados de fiesta", MAIN: "Barbacoa" } },
+  valentine: { season: "San Valentín", tagline: "Cocina algo para alguien a quien quieres.", menuTitle: "El menú de enamorados de esta noche", pass: "Pase del Amor", cookbook: "El recetario de enamorados", categories: { SWEET: "Bombones", SAVORY: "Platos para compartir", DRINK: "Bebidas rosas", BAKED: "Horneados con corazón", MAIN: "Cena para dos" } },
+  carnival: { season: "Carnaval", tagline: "Máscaras puestas, hornos encendidos.", menuTitle: "El menú del desfile de esta noche", pass: "Pase de Carnaval", cookbook: "El recetario de Carnaval", categories: { SWEET: "Dulces de Carnaval", SAVORY: "Aperitivos callejeros", DRINK: "Bebidas del desfile", BAKED: "Fritos y horneados", MAIN: "Festín del desfile" } },
+  harvest: { season: "Cosecha de otoño", tagline: "Producto local, mesas compartidas.", menuTitle: "El menú del mercado de hoy", pass: "Pase de la Cosecha", cookbook: "El recetario de la cosecha", categories: { SWEET: "Dulces del huerto", SAVORY: "Bocados del mercado", DRINK: "Sidra y bebidas calientes", BAKED: "Horneados de cosecha", MAIN: "Guisos tradicionales" } },
+  birthday: { season: "Cumpleaños", tagline: "Cada cumpleaños es una fiesta de barrio.", menuTitle: "El menú de fiesta de hoy", pass: "Pase de Cumpleaños", cookbook: "El recetario de fiesta", categories: { SWEET: "Dulces de fiesta", SAVORY: "Picoteo de fiesta", DRINK: "Bebidas de fiesta", BAKED: "Tartas de cumpleaños", MAIN: "Platos de fiesta" } },
 };
 
 /** Theme wording in the active language; visuals and data are unchanged. */

@@ -96,7 +96,7 @@ English (`src/i18n/en.ts`) is the canonical dictionary. Spanish (`es.ts`) is typ
 | Library | Own typed dictionaries | Two languages and no plural rules beyond simple functions. No new dependency. |
 | URLs | No `/es` prefix | QR codes and invitation links printed on doors must keep working in every language. |
 | Warnings | `localizeWarning` rebuilds texts from finding codes and `kind`, and copies the level unchanged | A translation cannot turn a conflict into a weaker state. The engine stays language-neutral and English remains its reference text. |
-| Not translated | Zod validation messages, privacy and terms pages | Legal text needs review before it is translated. |
+| Not translated | Zod validation messages | They are short and rare. The field labels around them are translated. |
 
 ## Visual design
 

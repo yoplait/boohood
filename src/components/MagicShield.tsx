@@ -45,7 +45,8 @@ export function MagicShield({
   locale?: Locale;
 }) {
   const v = VARIANTS[result.level];
-  const t = messages(locale).shield;
+  const m = messages(locale);
+  const t = m.shield;
   const findings = [
     ...result.conflicts,
     ...result.crossContact,
@@ -64,7 +65,7 @@ export function MagicShield({
         <ShieldIcon kind={v.icon} className={`h-12 w-12 shrink-0 ${v.tone}`} />
         <div className="min-w-0">
           <p className={`text-xs font-bold uppercase tracking-[0.18em] ${v.tone}`}>
-            Magic Shield · {t.spell[result.level]}
+            {m.common.shield} · {t.spell[result.level]}
           </p>
           <h2 id="shield-title" className="mt-1 text-xl font-bold text-ink">
             {result.title}

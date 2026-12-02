@@ -45,4 +45,4 @@ A new user joins with a QR code, publishes a recipe, sees a declared conflict an
 
 ## Language
 
-The rules require English submission materials, so English is the default UI language and the demo uses it. Since v0.3.0 the UI is also in Spanish: BooHood follows the phone's language, and an EN · ES switch stores the choice in a cookie. URLs and QR invitations do not change with the language. Allergen warnings are rebuilt from the engine's codes, so a translation cannot change a warning level. Server validation messages and the legal pages are still in English. The documentation is in English and Spanish.
+The rules require English submission materials, so English is the default UI language and the demo uses it. Since v0.3.0 the UI is also in Spanish: BooHood follows the phone's language, and an EN · ES switch stores the choice in a cookie. URLs and QR invitations do not change with the language. Allergen warnings are rebuilt from the engine's codes, so a translation cannot change a warning level. Server validation messages are still in English. The documentation is in English and Spanish.
