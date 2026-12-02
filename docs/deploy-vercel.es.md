@@ -175,6 +175,17 @@ No hace falta configurar nada. BooHood sigue el idioma del navegador (castellano
 curl -s -H "Accept-Language: es-ES" https://boohood.faresoft.tech/ | grep -o 'lang="es"\|Tu barrio. Tu magia.'
 ```
 
+## 11. Buzón de sugerencias
+
+Cualquiera puede enviar sugerencias en `/feedback`. Se guardan en la tabla `Feedback`, y solo los correos de `FEEDBACK_ADMIN_EMAILS` pueden leerlas en `/feedback/inbox` tras iniciar sesión.
+
+```bash
+vercel env add FEEDBACK_ADMIN_EMAILS production --scope faresoft   # p. ej. owner@example.com (separados por comas)
+make prod-migrate                                                   # crea la tabla Feedback
+```
+
+Aplica la migración antes de desplegar el código que la necesita.
+
 ## Acceso para el jurado
 
 - Pon `judge@demo.boohood.app` y el `DEMO_PASSWORD` de producción **solo** en el campo de pruebas de Devpost. Nunca en el repositorio ni en el vídeo.

@@ -53,6 +53,15 @@
 7.4. BooHood shall keep URLs, QR codes and invitation links identical in every language.
 7.5. In every language, BooHood shall show the same allergen warning level and findings, shall never label food as safe, and shall always show the safety disclaimer.
 
+## 8. Suggestion box
+
+8.1. BooHood shall let anyone, signed in or not, send a suggestion with a type (idea, problem, other), a message of 5 to 2000 characters, and an optional reply email.
+8.2. BooHood shall store the page the sender came from as a path only, with invitation tokens redacted, and shall not store IP addresses.
+8.3. BooHood shall limit suggestions to 5 per signed-in user per hour and 30 per hour for all anonymous senders together, and shall silently drop submissions that fill the hidden honeypot field.
+8.4. Only the owner emails listed in `FEEDBACK_ADMIN_EMAILS` shall read the suggestions. Anyone else shall get a not-found page.
+8.5. BooHood shall never write the message or the reply email to logs.
+8.6. In Spanish, server validation and error messages shall be shown in Spanish.
+
 ## Acceptance scenario
 
 A new user joins through a QR invitation, publishes a recipe, sees a declared conflict and an unknown-information warning, and the administrator changes the theme without data loss. A user of another neighborhood cannot read any of these records. No screen labels food as safe.

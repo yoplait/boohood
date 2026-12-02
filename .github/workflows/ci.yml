@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Manual run, for example when a push only contained "[skip ci]" commits.
+  workflow_dispatch:
 
 permissions:
   contents: read

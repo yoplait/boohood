@@ -2,7 +2,8 @@
 
 import { useFormStatus } from "react-dom";
 import { useState } from "react";
-import { useT } from "@/i18n/client";
+import { useLocale, useT } from "@/i18n/client";
+import { translateError } from "@/i18n";
 
 export function SubmitButton({
   children,
@@ -70,21 +71,23 @@ export function Field({
 }
 
 export function FieldError({ id, errors }: { id?: string; errors?: string[] }) {
+  const locale = useLocale();
   if (!errors?.length) return null;
   return (
     <p id={id} className="text-sm font-semibold text-danger">
       <span aria-hidden="true">⚠ </span>
-      {errors[0]}
+      {translateError(errors[0], locale)}
     </p>
   );
 }
 
 export function FormError({ message }: { message?: string }) {
+  const locale = useLocale();
   if (!message) return null;
   return (
     <p role="alert" className="rounded-xl border border-danger/50 bg-danger/10 px-4 py-3 text-sm font-semibold text-danger">
       <span aria-hidden="true">⚠ </span>
-      {message}
+      {translateError(message, locale)}
     </p>
   );
 }

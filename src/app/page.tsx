@@ -91,7 +91,8 @@ async function Landing() {
       <p className="mt-6 text-center text-xs text-muted">
         {t.common.demoFictional} ·{" "}
         <Link href="/privacy" className="underline">{t.common.privacy}</Link> ·{" "}
-        <Link href="/terms" className="underline">{t.common.terms}</Link>
+        <Link href="/terms" className="underline">{t.common.terms}</Link> ·{" "}
+        <Link href="/feedback" data-testid="feedback-link" className="underline">{t.common.feedback}</Link>
       </p>
     </main>
   );

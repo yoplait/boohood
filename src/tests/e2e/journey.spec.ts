@@ -167,6 +167,30 @@ test("a phone set to Spanish opens BooHood in Spanish and can switch to English"
   await ctx.close();
 });
 
+test("anyone can leave a suggestion in Spanish, and the inbox stays private", async ({ browser }) => {
+  const ctx = await browser.newContext({ locale: "es-ES" });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  await page.getByTestId("feedback-link").click();
+  await expect(page.getByRole("heading", { level: 1, name: /Buzón de sugerencias/ })).toBeVisible();
+  await page.getByLabel("Una idea").check();
+  await page.getByLabel("Tu mensaje").fill("Sería genial poder subir fotos de las recetas.");
+  await page.getByRole("button", { name: "Enviar sugerencia" }).click();
+  await expect(page.getByTestId("feedback-sent")).toContainText("¡Gracias!");
+
+  // A too-short message shows the error in Spanish.
+  await page.goto("/feedback");
+  await page.getByLabel("Tu mensaje").fill("ok");
+  await page.getByLabel("Tu mensaje").evaluate((el) => el.removeAttribute("minlength"));
+  await page.getByRole("button", { name: "Enviar sugerencia" }).click();
+  await expect(page.getByText("Escribe al menos 5 caracteres")).toBeVisible();
+
+  // The inbox is not visible to visitors.
+  await page.goto("/feedback/inbox");
+  await expect(page).toHaveURL(/\/sign-in/);
+  await ctx.close();
+});
+
 test("ambient animations stop under reduced motion (5.2, 6.8)", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce" });
   const page = await ctx.newPage();
