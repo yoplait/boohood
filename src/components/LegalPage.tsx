@@ -23,7 +23,7 @@ export function LegalPage({
   return (
     <main id="main" className="mx-auto max-w-xl px-5 pb-16">
       <div className="flex items-center justify-between pt-8">
-        <Link href="/" className="font-display text-4xl text-accent">BooHood</Link>
+        <Link href="/" className="inline-flex min-h-11 items-center font-display text-4xl text-accent">BooHood</Link>
         <LocaleSwitch />
       </div>
       <article className="bh-card mt-6 space-y-4 p-6 leading-relaxed text-ink [&_h2]:mt-6 [&_h2]:text-lg [&_h2]:font-black [&_li]:ml-5 [&_li]:list-disc [&_a]:text-accent [&_a]:underline">
@@ -31,10 +31,10 @@ export function LegalPage({
         <p className="text-sm text-muted">{l.updated}: {updated}</p>
         {children}
       </article>
-      <nav aria-label={l.nav} className="mt-6 flex gap-4 text-sm text-muted">
-        <Link href="/privacy" className="underline">{l.privacy}</Link>
-        <Link href="/terms" className="underline">{l.terms}</Link>
-        <Link href="/feedback" className="underline">{l.feedback}</Link>
+      <nav aria-label={l.nav} className="mt-6 flex flex-wrap gap-x-4 text-sm text-muted">
+        <Link href="/privacy" className="inline-flex min-h-11 items-center underline">{l.privacy}</Link>
+        <Link href="/terms" className="inline-flex min-h-11 items-center underline">{l.terms}</Link>
+        <Link href="/feedback" className="inline-flex min-h-11 items-center underline">{l.feedback}</Link>
       </nav>
     </main>
   );

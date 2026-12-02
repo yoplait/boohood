@@ -18,7 +18,7 @@ export default async function FeedbackInboxPage() {
   return (
     <main id="main" className="mx-auto max-w-xl px-5 pb-16">
       <div className="pt-8">
-        <Link href="/" className="font-display text-4xl text-accent">BooHood</Link>
+        <Link href="/" className="inline-flex min-h-11 items-center font-display text-4xl text-accent">BooHood</Link>
       </div>
       <h1 className="mt-6 text-3xl font-black text-ink">{f.inboxTitle} ({items.length})</h1>
       {items.length === 0 ? (

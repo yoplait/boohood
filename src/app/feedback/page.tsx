@@ -21,7 +21,7 @@ export default async function FeedbackPage() {
   return (
     <main id="main" className="mx-auto max-w-xl px-5 pb-16">
       <div className="flex items-center justify-between pt-8">
-        <Link href="/" className="font-display text-4xl text-accent">BooHood</Link>
+        <Link href="/" className="inline-flex min-h-11 items-center font-display text-4xl text-accent">BooHood</Link>
         <LocaleSwitch />
       </div>
       <section className="bh-card mt-6 p-6" aria-labelledby="feedback-title">
