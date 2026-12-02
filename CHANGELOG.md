@@ -6,6 +6,7 @@ _Conventional Commits, newest day first; within each day: Features, Fixes, Docum
 
 Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
+- **`v0.3.0`** — 2026-12-02
 - **`v0.2.0`** — 2026-12-02
 - **`v0.1.5`** — 2026-12-02
 - **`v0.1.4`** — 2026-12-02
@@ -21,7 +22,7 @@ Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
 ## 2026-12-02
 
-_Release(s) tagged on this date: `v0.2.0`, `v0.1.5`, `v0.1.4`, `v0.1.3`, `v0.1.2`_
+_Release(s) tagged on this date: `v0.3.0`, `v0.2.0`, `v0.1.5`, `v0.1.4`, `v0.1.3`, `v0.1.2`_
 
 ### Features
 - legal: privacy policy and terms of service pages (`1334c8b`)
@@ -34,6 +35,9 @@ _Release(s) tagged on this date: `v0.2.0`, `v0.1.5`, `v0.1.4`, `v0.1.3`, `v0.1.2
 - ui: merge branch docs/google-signin (`a53e563`)
 - analytics: cookie-free Vercel Web Analytics with invitation tokens redacted (`e99b8b0`)
 - analytics: merge branch feat/vercel-analytics (`c423b94`)
+- i18n: locale resolution from cookie and Accept-Language (`b0613f2`)
+- i18n: English and Spanish interface with language switch (`97e4292`)
+- i18n: merge branch feat/i18n-es (`fbae249`)
 
 ### Fixes
 - deps: override effect to 3.22.6 to patch ReDoS advisory (`617402b`)
@@ -47,6 +51,10 @@ _Release(s) tagged on this date: `v0.2.0`, `v0.1.5`, `v0.1.4`, `v0.1.3`, `v0.1.2
 - release: bump version to 0.2.0 (`a294245`)
 - kiro: remove the MCP template now that .kiro/settings/mcp.json is committed (`cd0e317`)
 - kiro: merge branch chore/remove-mcp-template (`a3fe7ce`)
+- release: bump version to 0.3.0 (`01e61b7`)
+
+### Other
+- Merge branch 'main' into feat/i18n-es (`52b00d7`)
 
 ## 2026-12-01
 
