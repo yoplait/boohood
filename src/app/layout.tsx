@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Creepster, Lato } from "next/font/google";
 import "./globals.css";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
+import { I18nProvider } from "@/i18n/client";
+import { getI18n } from "@/i18n/server";
 
 const creepster = Creepster({
   variable: "--font-creepster",
@@ -33,17 +35,18 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { locale, t } = await getI18n();
   return (
-    <html lang="en" data-theme="halloween" className={`${creepster.variable} ${lato.variable} antialiased`}>
+    <html lang={locale} data-theme="halloween" className={`${creepster.variable} ${lato.variable} antialiased`}>
       <body className="min-h-dvh">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:font-bold focus:text-accent-ink"
         >
-          Skip to content
+          {t.common.skip}
         </a>
-        {children}
+        <I18nProvider locale={locale}>{children}</I18nProvider>
         <SiteAnalytics />
       </body>
     </html>

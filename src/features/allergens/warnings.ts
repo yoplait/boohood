@@ -32,6 +32,8 @@ export type WarningLevel =
 export interface Finding {
   code: string;
   text: string;
+  /** For conflicts and cross-contact: which part of the viewer's profile matched. */
+  kind?: "allergy" | "intolerance";
 }
 
 export interface WarningResult {
@@ -90,6 +92,7 @@ export function evaluateRecipe(
     if (kind) {
       conflicts.push({
         code: a,
+        kind,
         text: `Contains ${allergenLabel(a)} (your ${kind}).`,
       });
     }
@@ -102,6 +105,7 @@ export function evaluateRecipe(
       if (kind && !recipe.allergens.includes(a)) {
         crossContact.push({
           code: a,
+          kind,
           text: `May contain traces of ${allergenLabel(a)} (your ${kind}).`,
         });
       }

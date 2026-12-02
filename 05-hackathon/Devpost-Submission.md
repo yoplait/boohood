@@ -28,6 +28,8 @@ Each family sets up a private **Magic Shield** of allergies, intolerances and pr
 
 BooHood never says a dish is safe. Every warning carries a disclaimer to check with the cook.
 
+The interface is in English and Spanish. It follows the phone's language, and the same QR invitation works in both. Translated warnings keep exactly the same level, which a property-based test checks.
+
 **One platform. Endless celebrations.** Halloween is our starting point, not our limitation. The Seasonal Theme Engine reskins the same village without touching its data:
 
 - **Primary:** BooHood (Halloween).

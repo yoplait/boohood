@@ -4,16 +4,21 @@ import { googleConfig } from "@/features/auth/google";
 import { FormError } from "@/components/forms";
 import { AuthForm } from "../AuthForm";
 import { AuthFrame } from "../AuthFrame";
-import { GoogleButton, GOOGLE_ERRORS } from "../GoogleButton";
+import { GoogleButton } from "../GoogleButton";
+import { getI18n } from "@/i18n/server";
 
-export const metadata: Metadata = { title: "Sign in" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t.auth.signIn };
+}
 
 export default async function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   const { next, error } = await searchParams;
   const safeNext = nextPathSchema.parse(next ?? "/");
-  const googleError = typeof error === "string" ? GOOGLE_ERRORS[error] : undefined;
+  const { t } = await getI18n();
+  const googleError = typeof error === "string" && Object.hasOwn(t.auth.googleErrors, error) ? t.auth.googleErrors[error] : undefined;
   return (
-    <AuthFrame title="Welcome back" subtitle="Sign in to return to your village.">
+    <AuthFrame title={t.auth.signInTitle} subtitle={t.auth.signInSubtitle}>
       {googleError && (
         <div className="mb-4">
           <FormError message={googleError} />

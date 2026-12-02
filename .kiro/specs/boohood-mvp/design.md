@@ -87,6 +87,17 @@ The original proposal (`docs/planning/02-architecture/`) suggested a registry th
 
 Invariants: a theme never changes domain data, tokens, or URLs, so QR codes keep working. Themes do not override the warning colors (`--bh-danger`, `--bh-caution`, `--bh-magic`), and warning text comes from `features/allergens`, not from theme wording.
 
+## Interface language
+
+English (`src/i18n/en.ts`) is the canonical dictionary. Spanish (`es.ts`) is typed as `Messages`, so a missing key fails the type check and a unit test compares key sets. `resolveLocale` picks the `bh_locale` cookie first, then `Accept-Language`, then English. Server components read the language with `getI18n()`. Client components read it from `I18nProvider` through `useT()`. The switch is a plain form with a server action, so it works without JavaScript. It sets the cookie and redirects to the same path, after `nextPathSchema` rejects external redirects.
+
+| Decision | Choice | Rationale |
+| --- | --- | --- |
+| Library | Own typed dictionaries | Two languages and no plural rules beyond simple functions. No new dependency. |
+| URLs | No `/es` prefix | QR codes and invitation links printed on doors must keep working in every language. |
+| Warnings | `localizeWarning` rebuilds texts from finding codes and `kind`, and copies the level unchanged | A translation cannot turn a conflict into a weaker state. The engine stays language-neutral and English remains its reference text. |
+| Not translated | Zod validation messages, privacy and terms pages | Legal text needs review before it is translated. |
+
 ## Visual design
 
 The design follows `docs/product-brief.md` and `docs/design-system.md`: night-purple surfaces, pumpkin-orange actions, mint highlights, and a vector village hero. Invitations appear as scrolls, recipes as spellbook pages, and warnings as shields with plain-language text and icons. Animations stop under `prefers-reduced-motion`.

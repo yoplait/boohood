@@ -1,9 +1,6 @@
-import {
-  SAFETY_DISCLAIMER,
-  type WarningLevel,
-  type WarningResult,
-} from "@/features/allergens/warnings";
+import { type WarningLevel, type WarningResult } from "@/features/allergens/warnings";
 import Link from "next/link";
+import { messages, type Locale } from "@/i18n";
 
 /**
  * Allergen status as a protective spell. Meaning is carried by the text title
@@ -11,28 +8,24 @@ import Link from "next/link";
  */
 const VARIANTS: Record<
   WarningLevel,
-  { spell: string; icon: IconKind; tone: string; border: string }
+  { icon: IconKind; tone: string; border: string }
 > = {
   CONFLICT: {
-    spell: "Curse detected",
     icon: "alert",
     tone: "text-danger",
     border: "border-danger",
   },
   CAUTION: {
-    spell: "Fog over the shield",
     icon: "question",
     tone: "text-caution",
     border: "border-caution",
   },
   NO_DECLARED_CONFLICT: {
-    spell: "Ward holds",
     icon: "shield",
     tone: "text-magic",
     border: "border-magic",
   },
   NO_PROFILE: {
-    spell: "Shield not set",
     icon: "info",
     tone: "text-muted",
     border: "border-muted/40",
@@ -43,12 +36,16 @@ export function MagicShield({
   result,
   declaredAllergens,
   profileHref,
+  locale = "en",
 }: {
+  /** Already localized with localizeWarning when the locale is not English. */
   result: WarningResult;
   declaredAllergens: string[];
   profileHref: string;
+  locale?: Locale;
 }) {
   const v = VARIANTS[result.level];
+  const t = messages(locale).shield;
   const findings = [
     ...result.conflicts,
     ...result.crossContact,
@@ -67,7 +64,7 @@ export function MagicShield({
         <ShieldIcon kind={v.icon} className={`h-12 w-12 shrink-0 ${v.tone}`} />
         <div className="min-w-0">
           <p className={`text-xs font-bold uppercase tracking-[0.18em] ${v.tone}`}>
-            Magic Shield · {v.spell}
+            Magic Shield · {t.spell[result.level]}
           </p>
           <h2 id="shield-title" className="mt-1 text-xl font-bold text-ink">
             {result.title}
@@ -78,23 +75,23 @@ export function MagicShield({
       {findings.length > 0 && (
         <ul className="mt-4 space-y-2">
           {result.conflicts.map((f) => (
-            <Item key={`c-${f.code}`} icon="alert" tone="text-danger" label="Conflict">{f.text}</Item>
+            <Item key={`c-${f.code}`} icon="alert" tone="text-danger" label={t.sr.conflict}>{f.text}</Item>
           ))}
           {result.crossContact.map((f) => (
-            <Item key={`x-${f.code}`} icon="question" tone="text-caution" label="Cross-contact">{f.text}</Item>
+            <Item key={`x-${f.code}`} icon="question" tone="text-caution" label={t.sr.cross}>{f.text}</Item>
           ))}
           {result.unknowns.map((f) => (
-            <Item key={`u-${f.code}`} icon="question" tone="text-caution" label="Unknown">{f.text}</Item>
+            <Item key={`u-${f.code}`} icon="question" tone="text-caution" label={t.sr.unknown}>{f.text}</Item>
           ))}
           {result.preferenceMismatches.map((f) => (
-            <Item key={`p-${f.code}`} icon="info" tone="text-muted" label="Preference">{f.text}</Item>
+            <Item key={`p-${f.code}`} icon="info" tone="text-muted" label={t.sr.preference}>{f.text}</Item>
           ))}
         </ul>
       )}
 
       <p className="mt-4 text-sm text-muted">
-        <span className="font-semibold text-ink">Declared allergens: </span>
-        {declaredAllergens.length > 0 ? declaredAllergens.join(", ") : "none declared"}
+        <span className="font-semibold text-ink">{t.declared}</span>
+        {declaredAllergens.length > 0 ? declaredAllergens.join(", ") : t.noneDeclared}
       </p>
 
       {result.level === "NO_PROFILE" && (
@@ -102,12 +99,12 @@ export function MagicShield({
           href={profileHref}
           className="mt-4 inline-flex min-h-11 items-center rounded-full bg-accent px-5 font-bold text-accent-ink"
         >
-          Set up my Magic Shield
+          {t.setUp}
         </Link>
       )}
 
       <p className="mt-4 border-t border-muted/20 pt-3 text-xs leading-relaxed text-muted">
-        {SAFETY_DISCLAIMER}
+        {t.disclaimer}
       </p>
     </section>
   );
@@ -136,14 +133,15 @@ function Item({
 }
 
 /** Compact status pill for recipe lists. Always includes a text label. */
-export function ShieldBadge({ level }: { level: WarningLevel }) {
-  const map: Record<WarningLevel, { text: string; icon: IconKind; cls: string }> = {
-    CONFLICT: { text: "Conflict", icon: "alert", cls: "text-danger border-danger/60" },
-    CAUTION: { text: "Check with cook", icon: "question", cls: "text-caution border-caution/60" },
-    NO_DECLARED_CONFLICT: { text: "No declared conflict", icon: "shield", cls: "text-magic border-magic/60" },
-    NO_PROFILE: { text: "Shield not set", icon: "info", cls: "text-muted border-muted/40" },
+export function ShieldBadge({ level, locale = "en" }: { level: WarningLevel; locale?: Locale }) {
+  const map: Record<WarningLevel, { icon: IconKind; cls: string }> = {
+    CONFLICT: { icon: "alert", cls: "text-danger border-danger/60" },
+    CAUTION: { icon: "question", cls: "text-caution border-caution/60" },
+    NO_DECLARED_CONFLICT: { icon: "shield", cls: "text-magic border-magic/60" },
+    NO_PROFILE: { icon: "info", cls: "text-muted border-muted/40" },
   };
   const b = map[level];
+  const text = messages(locale).shield.badge[level];
   return (
     <span
       data-testid="shield-badge"
@@ -151,7 +149,7 @@ export function ShieldBadge({ level }: { level: WarningLevel }) {
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold ${b.cls}`}
     >
       <ShieldIcon kind={b.icon} className="h-4 w-4" />
-      {b.text}
+      {text}
     </span>
   );
 }

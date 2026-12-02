@@ -28,7 +28,23 @@ Bugs found and fixed during verification:
 - **Test timing:** the e2e test navigated before the sign-up redirect finished. The helper now waits for the redirect. This was a test fault, not an app fault.
 - **Visual:** long theme names overflowed the picker, the Next.js dev badge covered the bottom navigation, and the header now shows the active theme's brand.
 
-## Kiro contributions
+## 2026-12-02 — English and Spanish interface (v0.3.0)
+
+The interface now follows the phone's language (Spanish or English) and has an EN · ES switch in the header, on the landing page, on sign-in and on the invitation page. The choice is stored in the `bh_locale` cookie. URLs, QR codes and invitation links are the same in both languages. Warnings are rebuilt from the engine's codes, so a translation cannot change a warning level.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Lint | `make lint` | 0 problems |
+| Types | `npx tsc --noEmit` | 0 errors |
+| Unit, integration, property-based | `make check` | 12 files, 152 tests passed (was 137). New `src/tests/unit/i18n.test.ts`: 13 tests |
+| Same keys in both languages | `i18n.test.ts` | Spanish and English dictionaries have identical key sets, and no Spanish string is empty |
+| Warnings keep their level | `i18n.test.ts` (fast-check) | For random recipes and profiles in both languages: same level and the same findings. No title or finding says "safe", "seguro" or "segura". English output equals the engine's text |
+| Disclaimer | `i18n.test.ts` | The English disclaimer is the engine's `SAFETY_DISCLAIMER`, word for word. The Spanish one is always shown |
+| Language choice | `i18n.test.ts` (fast-check) | Cookie first, then `Accept-Language` (with q-values), English by default. Any input returns a supported language |
+| End-to-end (Pixel 7 profile) | `make test-e2e` | 4 passed: full journey (now also switches the recipe page to Spanish, checks "Conflicto: contiene Gluten", `lang="es"` and the same URL, then back to English), invalid pass, phone set to `es-ES`, reduced motion |
+
+Still in English: server validation messages and the privacy and terms pages.
+
 
 All rows below are Kiro IDE agent sessions on 2026-12-01.
 
@@ -50,8 +66,11 @@ All rows below are Kiro IDE agent sessions on 2026-12-01.
 | Agent chat | Release pipeline (taxi.io model) | Read fareso/taxi.io (with approval) and adapted its release flow: `VERSION`, `RELEASING.md`, `src/scripts/generate_changelog.py`, Update Changelog and GitHub Release workflows on `v*` tags, `.github/release.yml`, PR template, Dependabot, CODEOWNERS, `make changelog`/`bump`/`release`, and a Conventional Commits check in the `guard-shell` hook. Built on branch `feat/release-pipeline` | Hook tests 19/19, changelog generated, docs pairs in sync | merge of `feat/release-pipeline` |
 | MCP (GitHub) | CI security job | Read the failing job log with `get_job_logs`: `npm audit` flagged `effect` ≤3.22.0 (ReDoS, GHSA-7589-6fvf-x4pw) pulled in by `@prisma/config`. Fixed with an npm `overrides` pin to `effect` 3.22.6, keeping Prisma 7 | `npm audit`: 0 vulnerabilities. CI #5 green on GitHub (security and verify) | `617402b` |
 | Agent hooks | Hook hardening | The guard hook's own test showed `--force-with-lease` was not recognized as a force push. Normal pushes are now allowed (owner decision); every force push form still asks | Hook tests 21/21 | `8f0b67f` |
-| MCP (Context7) and agent chat | Google sign-in | Checked the Arctic docs with Context7: the library is deprecated in favor of example code, so OAuth (PKCE S256, state, ID token claim checks) is implemented with `fetch` and no new dependency. New `Account` table; verified Google emails link to existing users; unverified emails are refused. Privacy and terms pages for the consent screen | Unit tests for the RFC 7636 vector, the URL, claim validation and the exchange; integration tests for linking (property: one user per Google account) | next commit |
-| Agent hooks and integration tests | Invitation redemption | After the safety-critical-edit hook fired, the concurrent-join test failed once with "Unable to start a transaction in the given time". Redemption now uses one atomic `INSERT … ON CONFLICT DO NOTHING` (`createMany` with `skipDuplicates`) instead of an interactive transaction | `make test` three consecutive runs: 137/137 each; lint and types clean | next commit |
+| MCP (Context7) and agent chat | Google sign-in | Checked the Arctic docs with Context7: the library is deprecated in favor of example code, so OAuth (PKCE S256, state, ID token claim checks) is implemented with `fetch` and no new dependency. New `Account` table; verified Google emails link to existing users; unverified emails are refused. Privacy and terms pages for the consent screen | Unit tests for the RFC 7636 vector, the URL, claim validation and the exchange; integration tests for linking (property: one user per Google account) | `193cadb` |
+| Agent hooks and integration tests | Invitation redemption | After the safety-critical-edit hook fired, the concurrent-join test failed once with "Unable to start a transaction in the given time". Redemption now uses one atomic `INSERT … ON CONFLICT DO NOTHING` (`createMany` with `skipDuplicates`) instead of an interactive transaction | `make test` three consecutive runs: 137/137 each; lint and types clean | `193cadb` |
+| Agent chat and agent hooks | English and Spanish interface | Typed dictionaries (`src/i18n/en.ts`, `es.ts`), cookie and `Accept-Language` language choice, EN · ES switch, Spanish allergen and theme names, and `localizeWarning`, which rebuilds warning texts from codes without touching the level. The safety-critical-edit hook fired on `warnings.ts` (findings now carry `kind`), and the full suite was run | 152/152 tests, e2e 4/4 (see 2026-12-02) | merge of `feat/i18n-es` |
+| MCP (GitHub, Context7, Playwright, Vercel, fetch) | Tooling | Configured in `.kiro/settings/mcp.json` and probed one by one. The GitHub server read the failing CI job log and lists releases; Context7 checked library docs before adding Google sign-in | See the MCP rows above | `fa4107b` |
+| Agent chat | Releases | Created the missing releases on the real milestone commits (tagged on 2026-12-02, stated in each release) and added the release-per-feature rule to `AGENTS.md` and `RELEASING.md`. Release descriptions list the tests and CI runs | `gh release list`: 12 releases, then v0.3.0 | `fa4107b` |
 | Agent chat | Repository layout and Makefile | Moved the whole application into `src/` (with `git mv`, so file history is kept) and added a root `Makefile` with `setup`, `start`, `stop`, `status`, `test` and more. The docs test caught two stale README links after the move | `make check` 102/102, `make test-e2e` 3/3, `make docker-build` ok (after one retry for a network error), start/stop lifecycle ok, no leftover processes | `e7950e6` |
 
-Kiro features not used yet: custom agents, MCP servers, powers, Kiro CLI, Web or Crew, and the Spec panel's guided requirements, design and tasks flow (spec files were edited through agent chat).
+Kiro features not used yet: custom agents, powers, Kiro CLI, Web or Crew, and the Spec panel's guided requirements, design and tasks flow (spec files were edited through agent chat).

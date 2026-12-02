@@ -160,6 +160,21 @@ The "Continue with Google" button appears only when `GOOGLE_CLIENT_ID` and `GOOG
 
 Check that `/api/auth/google` answers `307` towards `accounts.google.com`.
 
+## 9. Web Analytics
+
+BooHood uses Vercel Web Analytics, which sets no cookies. `src/components/SiteAnalytics.tsx` replaces `/join/<token>` with `/join/[token]` before a page view is sent, so invitation tokens never reach the analytics data.
+
+1. In the Vercel project, open **Analytics** and choose **Enable**.
+2. Redeploy. Check that `https://boohood.faresoft.tech/_vercel/insights/script.js` returns `200`.
+
+## 10. Languages
+
+No configuration is needed. BooHood follows the browser's language (Spanish or English) and stores the EN · ES choice in the `bh_locale` cookie. To check the production site in Spanish:
+
+```bash
+curl -s -H "Accept-Language: es-ES" https://boohood.faresoft.tech/ | grep -o 'lang="es"\|Tu barrio. Tu magia.'
+```
+
 ## Judge access
 
 - Put `judge@demo.boohood.app` and the production `DEMO_PASSWORD` **only** in the Devpost testing field. Never put them in the repository or the video.

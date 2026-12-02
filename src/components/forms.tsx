@@ -2,10 +2,11 @@
 
 import { useFormStatus } from "react-dom";
 import { useState } from "react";
+import { useT } from "@/i18n/client";
 
 export function SubmitButton({
   children,
-  pendingLabel = "Brewing…",
+  pendingLabel,
   className = "",
 }: {
   children: React.ReactNode;
@@ -13,6 +14,7 @@ export function SubmitButton({
   className?: string;
 }) {
   const { pending } = useFormStatus();
+  const t = useT();
   return (
     <button
       type="submit"
@@ -20,7 +22,7 @@ export function SubmitButton({
       aria-disabled={pending}
       className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 text-base font-bold text-accent-ink shadow-[0_8px_30px_-10px_var(--bh-accent)] transition hover:brightness-110 disabled:opacity-70 ${className}`}
     >
-      {pending ? pendingLabel : children}
+      {pending ? (pendingLabel ?? t.loading) : children}
     </button>
   );
 }
@@ -87,8 +89,9 @@ export function FormError({ message }: { message?: string }) {
   );
 }
 
-export function CopyButton({ value, label = "Copy link" }: { value: string; label?: string }) {
+export function CopyButton({ value, label }: { value: string; label?: string }) {
   const [copied, setCopied] = useState(false);
+  const t = useT();
   return (
     <button
       type="button"
@@ -103,7 +106,7 @@ export function CopyButton({ value, label = "Copy link" }: { value: string; labe
       }}
       className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-parchment-ink/40 px-5 text-sm font-bold text-parchment-ink hover:bg-parchment-ink/10"
     >
-      <span aria-live="polite">{copied ? "Copied!" : label}</span>
+      <span aria-live="polite">{copied ? t.invite.copied : (label ?? t.invite.copy)}</span>
     </button>
   );
 }
