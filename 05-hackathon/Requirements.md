@@ -24,16 +24,16 @@ Source: [Official Rules](https://kiroween.devpost.com/rules), read on 2026-12-01
 | --- | --- | --- |
 | 1 | Working app built with Kiro (IDE, CLI, Web or Crew). "Insufficient use of Kiro" disqualifies. | Done. Live app built with Kiro IDE. Real usage, with commits and test results, is recorded in `docs/progress.md`. |
 | 2 | Project newly created during the submission period. Disclose pre-existing code or work beyond standard frameworks, libraries and templates. | First commit 2026-11-30. Planning material disclosed in `PROVENANCE.md`. |
-| 3 | Public GitHub repo (not GitLab or Bitbucket) with an open source license visible in the repo About section. | Repo `yoplait/boohood`, MIT file present. Verify in the browser that it is public and the license is detected. |
+| 3 | Public GitHub repo (not GitLab or Bitbucket) with an open source license visible in the repo About section. | Done. Checked on 2026-12-02 through the GitHub API: public, license detected as "MIT License", homepage https://boohood.faresoft.tech. |
 | 4 | `/.kiro` at the repo root and committed. Never add `.kiro` to `.gitignore`. | OK. Checked with `git check-ignore`. |
 | 5 | Repo contains all source, assets and instructions needed to run the app. | Done: README instructions and `make` targets, verified from scratch with tests, build and Docker. CI runs the same checks on every push. |
 | 6 | Public URL to the working app. Judge credentials go in the Devpost form field only. The app must stay free and unrestricted until 29 Jan 2027. | Done: https://boohood.faresoft.tech (Vercel Hobby and Neon free, no paywall). Keep both until 29 Jan 2027. |
-| 7 | Demo video under 3 minutes, public on YouTube, shows the app on its target device (the mobile flow), no third-party trademarks or copyrighted music. | Pending. Script in `Demo-Script.md`. |
-| 8 | Text description of the implemented features. All materials in English. | Draft in `Devpost-Submission.md`. |
-| 9 | Write-up on how Kiro was used (see below). | Draft. Evidence in `docs/progress.md`. |
+| 7 | Demo video under 3 minutes, public on YouTube, shows the app on its target device (the mobile flow), no third-party trademarks or copyrighted music. | Pending (entrant records it). Script updated for v0.4.1 in `Demo-Script.md`. |
+| 8 | Text description of the implemented features. All materials in English. | Draft updated for v0.4.1 in `Devpost-Submission.md`, describing only live features. |
+| 9 | Write-up on how Kiro was used (see below). | Draft updated in `Devpost-Submission.md` ("How we used Kiro"). Evidence in `docs/progress.md` and in each release. |
 | 10 | Select the category (Costume Contest) and any bonus categories. | Pending. |
 | 11 | Original work owned by the entrant. Third-party SDKs, APIs, data and open source used within their licenses. | Dependencies under open licenses. `npm audit` in CI. |
-| 12 | No financial or preferential support from AWS or Devpost for the project. | Confirm with the entrant. |
+| 12 | No financial or preferential support from AWS or Devpost for the project. | Confirm with the entrant. Also confirm that the entrant is not an AWS or Devpost employee or a relative of one (rules exclude them). |
 
 ## Prior work and AI tools
 
@@ -77,7 +77,7 @@ Record real evidence for each item in `docs/progress.md`, and write "not used" w
 - [x] Agent hooks and the workflows they automate.
 - [x] Spec-driven development versus vibe coding.
 - [x] Steering docs and which strategy helped most.
-- [ ] MCP servers and what they enabled. Not used yet.
+- [x] MCP servers and what they enabled. GitHub (CI job logs, the `effect` advisory, run and job checks) and Context7 (OAuth library docs); Playwright, Vercel and fetch configured and probed.
 - [x] Property-based testing and any bugs it found.
 - [ ] Kiro powers. Not used yet.
 
@@ -92,7 +92,7 @@ Record real evidence for each item in `docs/progress.md`, and write "not used" w
 
 ## Final submission steps
 
-- [ ] Verify the repo is public and GitHub shows the MIT license in About.
+- [x] Verify the repo is public and GitHub shows the MIT license in About (2026-12-02).
 - [ ] Verify the working app URL from a phone on mobile data.
 - [ ] Put judge demo credentials only in the Devpost testing field.
 - [ ] Write the English description of implemented features, based on `05-hackathon/` drafts and actual results.
