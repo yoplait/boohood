@@ -6,6 +6,7 @@ _Conventional Commits, newest day first; within each day: Features, Fixes, Docum
 
 Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
+- **`v0.3.1`** — 2026-12-02
 - **`v0.3.0`** — 2026-12-02
 - **`v0.2.0`** — 2026-12-02
 - **`v0.1.5`** — 2026-12-02
@@ -22,7 +23,7 @@ Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
 ## 2026-12-02
 
-_Release(s) tagged on this date: `v0.3.0`, `v0.2.0`, `v0.1.5`, `v0.1.4`, `v0.1.3`, `v0.1.2`_
+_Release(s) tagged on this date: `v0.3.1`, `v0.3.0`, `v0.2.0`, `v0.1.5`, `v0.1.4`, `v0.1.3`, `v0.1.2`_
 
 ### Features
 - legal: privacy policy and terms of service pages (`1334c8b`)
@@ -44,6 +45,8 @@ _Release(s) tagged on this date: `v0.3.0`, `v0.2.0`, `v0.1.5`, `v0.1.4`, `v0.1.3
 - deps: merge branch fix/effect-redos-override (`5c1c395`)
 - kiro: allow normal git push and catch --force-with-lease (`8f0b67f`)
 - kiro: merge branch fix/guard-allow-push (`8009133`)
+- i18n: natural Spanish copy and Spanish privacy and terms pages (`caebb63`)
+- i18n: merge branch fix/i18n-es-copy (`7b4d393`)
 
 ### Chores
 - kiro: commit workspace MCP configuration and the release-per-feature rule (`fa4107b`)
@@ -52,6 +55,7 @@ _Release(s) tagged on this date: `v0.3.0`, `v0.2.0`, `v0.1.5`, `v0.1.4`, `v0.1.3
 - kiro: remove the MCP template now that .kiro/settings/mcp.json is committed (`cd0e317`)
 - kiro: merge branch chore/remove-mcp-template (`a3fe7ce`)
 - release: bump version to 0.3.0 (`01e61b7`)
+- release: bump version to 0.3.1 (`f64bf9f`)
 
 ### Other
 - Merge branch 'main' into feat/i18n-es (`52b00d7`)
