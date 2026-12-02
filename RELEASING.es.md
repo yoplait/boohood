@@ -23,6 +23,8 @@ BooHood sigue el mismo flujo que fareso/taxi.io: Conventional Commits, un archiv
 
 ## Archivo `VERSION`
 
+**Cuándo hacer release:** en cuanto llegue a `main` una funcionalidad visible, un arreglo de seguridad o una migración de base de datos. Sube la versión menor para funcionalidades y migraciones, y el parche para correcciones. Lección aprendida: `v0.2.0` agrupó seis funcionalidades porque no se etiquetó cada una.
+
 `VERSION` guarda la **próxima** versión que se va a etiquetar. Después de publicar un tag, súbela para la siguiente release con `make bump PART=patch|minor|major`, que hace el commit `chore(release): bump version to X.Y.Z`.
 
 ## Crear una release
