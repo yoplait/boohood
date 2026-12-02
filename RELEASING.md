@@ -39,7 +39,9 @@ git push origin vX.Y.Z     # triggers Update Changelog and GitHub Release
 make bump PART=patch       # prepare the next version
 ```
 
-`make release` refuses to run outside `main`, with uncommitted changes, or when the tag already exists. It never pushes. Kiro's `guard-shell` hook also blocks the agent from pushing, so publishing is always a human step.
+`make release` refuses to run outside `main`, with uncommitted changes, or when the tag already exists. It never pushes. Kiro's `guard-shell` hook allows a normal push and asks for confirmation on any force push.
+
+**No `[skip ci]` in the local changelog commit.** GitHub skips every workflow of a push, tag pushes included, when the last commit of the push contains `[skip ci]`. Until v0.3.1 the local changelog commit carried it, so CI, Update Changelog and GitHub Release did not run for v0.3.0 and v0.3.1, and those releases were created by hand with the evidence in their description. Only the Update Changelog workflow, which pushes with `GITHUB_TOKEN`, may use `[skip ci]`.
 
 ## What happens on GitHub
 
