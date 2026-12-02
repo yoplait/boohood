@@ -48,7 +48,20 @@ Still in English: server validation messages.
 **v0.3.1, Spanish copy review and legal pages.** After the owner reviewed the screens on his phone, the Spanish was rewritten for families in Spain: "barrio" instead of "aldea", "Escudo Mágico" and "Pase Fantasma" instead of the English names, "Temporada del barrio" instead of the literal "Estación", "Tema principal", "Activo" and "Avance" for the theme tiers, and Spanish pass names for every season. "Ghost Pass" and "Magic Shield" now come from the dictionary instead of being hardcoded. The privacy policy and the terms of service are now in Spanish too, with the same content and the EN · ES switch. The e2e test for a phone set to `es-ES` also opens both legal pages.
 
 
-All rows below are Kiro IDE agent sessions on 2026-12-01.
+## 2026-12-02 — Suggestion box and Spanish error messages (v0.4.0)
+
+The owner asked for a way for friends and family to send suggestions. `/feedback` is open to everyone, signed in or not, and is linked from every signed-in screen, the landing page and the legal pages. Suggestions go to a new `Feedback` table (migration `20261202140000_feedback`). The owner reads them at `/feedback/inbox`; anyone else gets a 404. Server validation and error messages are now translated to Spanish.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Types and lint | `npx tsc --noEmit`, `npm run lint` | 0 errors, 0 problems |
+| Unit, integration, property-based | `make test` | 14 files, **167/167** passed (was 152). New: `unit/feedback.test.ts` (length limits, email, honeypot, safe defaults, a token-redaction property, a Spanish translation for every schema message) and `integration/feedback.test.ts` (stored with a redacted path, per-user hourly limit, inbox allowed for the owner and denied for others, suggestion kept with `userId` null when the account is deleted) |
+| Bilingual docs | `make test-docs` | 45/45 |
+| End-to-end | GitHub Actions CI on the pull request | See the v0.4.0 release. Locally, Playwright runs were interrupted by the agent shell's SIGINT on timed-out commands, so the CI run is the evidence |
+
+## Kiro contributions
+
+All rows below are Kiro IDE agent sessions on 2026-12-01 and 2026-12-02.
 
 | Kiro feature | Spec or task | Contribution | Verification | Commit |
 | --- | --- | --- | --- | --- |

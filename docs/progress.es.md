@@ -48,7 +48,20 @@ Siguen en inglés: los mensajes de validación del servidor.
 **v0.3.1, revisión del castellano y páginas legales.** Tras revisar el propietario las pantallas en su móvil, el castellano se reescribió pensando en familias de España: "barrio" en lugar de "aldea", "Escudo Mágico" y "Pase Fantasma" en lugar de los nombres en inglés, "Temporada del barrio" en lugar del literal "Estación", "Tema principal", "Activo" y "Avance" para los niveles de tema, y nombres de pase en castellano para cada temporada. "Ghost Pass" y "Magic Shield" salen ahora del diccionario en vez de estar escritos en el código. La política de privacidad y las condiciones de uso están ahora también en castellano, con el mismo contenido y el selector EN · ES. El test e2e del móvil en `es-ES` abre además las dos páginas legales.
 
 
-Todas las filas son sesiones del agente de Kiro IDE del 2026-12-01.
+## 2026-12-02: buzón de sugerencias y errores en castellano (v0.4.0)
+
+El propietario pidió una forma de que amigos y familia envíen sugerencias. `/feedback` está abierto a todo el mundo, con o sin sesión, y tiene enlace en todas las pantallas con sesión, en la portada y en las páginas legales. Las sugerencias van a una tabla nueva `Feedback` (migración `20261202140000_feedback`). El propietario las lee en `/feedback/inbox`; cualquier otra persona recibe un 404. Los mensajes de validación y error del servidor ya salen en castellano.
+
+| Comprobación | Comando | Resultado |
+| --- | --- | --- |
+| Tipos y lint | `npx tsc --noEmit`, `npm run lint` | 0 errores, 0 problemas |
+| Unitarios, integración, basados en propiedades | `make test` | 14 archivos, **167/167** superados (antes 152). Nuevos: `unit/feedback.test.ts` (límites de longitud, correo, honeypot, valores por defecto seguros, una propiedad de ocultación del token, traducción al castellano de cada mensaje de los esquemas) e `integration/feedback.test.ts` (se guarda con la ruta ocultada, límite por usuario y hora, buzón permitido al propietario y denegado al resto, la sugerencia se conserva con `userId` nulo si se borra la cuenta) |
+| Documentación bilingüe | `make test-docs` | 45/45 |
+| Extremo a extremo | CI de GitHub Actions en la pull request | Ver la release v0.4.0. En local, las ejecuciones de Playwright se cortaban por el SIGINT que manda la shell del agente al agotar el tiempo, así que la prueba es la ejecución de CI |
+
+## Contribuciones de Kiro
+
+Todas las filas son sesiones del agente de Kiro IDE del 2026-12-01 y el 2026-12-02.
 
 | Función de Kiro | Spec o tarea | Contribución | Verificación | Commit |
 | --- | --- | --- | --- | --- |
