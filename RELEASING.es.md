@@ -4,14 +4,36 @@
 
 BooHood sigue el mismo flujo que fareso/taxi.io: Conventional Commits, un archivo `VERSION`, tags `v*` y dos workflows que se disparan con cada tag. Los workflows son **Update Changelog** (`.github/workflows/changelog.yml`) y **GitHub Release** (`.github/workflows/github-release.yml`).
 
-## Ramas y commits
+## Ramas (git flow)
 
-1. Trabaja en una rama con el nombre del cambio: `feat/<tema>`, `fix/<tema>`, `docs/<tema>`, `chore/<tema>`.
-2. Escribe cada commit con Conventional Commits: `tipo(ámbito opcional): descripción`.
+```text
+feature/* ─PR─▶ dev ─PR─▶ preprod ─PR─▶ main ─tag vX.Y.Z─▶ GitHub Release
+                 │          │             │
+         dev.boohood.app  preprod.boohood.app  boohood.app
+```
+
+| Rama | Para qué | Sale de | Se fusiona en | Vercel |
+| --- | --- | --- | --- | --- |
+| `feature/<tema>`, `fix/<tema>`, `docs/<tema>`, `chore/<tema>` | Un cambio | `dev` | `dev` | No se despliega (solo CI) |
+| `dev` | Integración de funcionalidades terminadas | — | `preprod` | `dev.boohood.app` |
+| `preprod` | Comprobación final y demo antes de producción | — | `main` | `preprod.boohood.app` |
+| `main` | Producción. Aquí se etiquetan las releases | — | — | `boohood.app` (y `boohood.faresoft.tech`) |
+| `hotfix/<tema>` | Arreglo urgente de producción | `main` | `main`, y después de vuelta a `preprod` y `dev` | No se despliega |
+
+Reglas:
+
+1. `main`, `preprod` y `dev` solo cambian con merges (pull requests). El hook `guard-shell` bloquea los commits directos en ellas; la única excepción son los commits `chore(release)` y `chore(changelog)` que crean `make release` y `make bump` en `main`.
+2. Protección de ramas en GitHub para las tres: los checks de CI `verify` y `security` deben pasar, sin push forzado y sin borrado.
+3. Vercel solo despliega estas tres ramas (`git.deploymentEnabled` en `src/vercel.json`). Las ramas de funcionalidad ya no crean despliegues de preview.
+4. Borra la rama de funcionalidad después de fusionarla.
+
+## Commits
+
+1. Escribe cada commit con Conventional Commits: `tipo(ámbito opcional): descripción`.
    - **Tipos:** `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `chore`, `ci`, `build`, `revert`.
    - **Cambios incompatibles:** añade `!`, por ejemplo `feat(theme)!: rename theme ids`.
    - **Control:** el hook `guard-shell` de Kiro bloquea los commits cuyo asunto no siga el formato.
-3. Abre una pull request a `main` con la plantilla. Haz merge cuando el **CI** esté en verde. Nada de push directo a `main`.
+2. Abre las pull requests con la plantilla. Haz merge cuando el **CI** esté en verde.
 
 ## Semver en BooHood
 
@@ -30,6 +52,7 @@ BooHood sigue el mismo flujo que fareso/taxi.io: Conventional Commits, un archiv
 ## Crear una release
 
 ```bash
+# después de fusionar la pull request preprod → main
 git switch main
 git pull --ff-only
 make check                 # lint, tipos y tests deben pasar
@@ -47,13 +70,13 @@ make bump PART=patch       # prepara la siguiente versión
 
 | Disparador | Workflow | Resultado |
 | --- | --- | --- |
-| Pull request o push a `main` | **CI** | Lint, tipos, tests unitarios, de integración y basados en propiedades, build, e2e en móvil, `npm audit` y gitleaks |
+| Pull request, o push a `dev`, `preprod` o `main` | **CI** | Lint, tipos, tests unitarios, de integración y basados en propiedades, build, e2e en móvil, `npm audit` y gitleaks |
 | Push del tag `v*` | **Update Changelog** | Regenera `CHANGELOG.md` en `main` y hace el commit `chore(changelog): … [skip ci]` si ha cambiado |
 | Push del tag `v*` | **GitHub Release** | Crea la Release `BooHood vX.Y.Z`: un enlace fijo a `CHANGELOG.md` y las notas de GitHub, categorizadas según `.github/release.yml` |
 
 ## Despliegue
 
-Vercel despliega producción desde `main` en cada merge y da una URL de preview a cada pull request (ver [docs/deploy-vercel.es.md](docs/deploy-vercel.es.md)). Esto difiere de taxi.io, que despliega en su propio servidor solo desde tags `v*`. Con Vercel, el tag marca y documenta una versión, y la vuelta atrás se hace promoviendo un despliegue anterior en Vercel.
+Vercel despliega `main` en producción (`boohood.app`), `preprod` en `preprod.boohood.app` y `dev` en `dev.boohood.app` en cada merge (ver [docs/deploy-vercel.es.md](docs/deploy-vercel.es.md)). El resto de ramas no se despliegan. Esto difiere de taxi.io, que despliega en su propio servidor solo desde tags `v*`. Con Vercel, el tag marca y documenta una versión, y la vuelta atrás se hace promoviendo un despliegue anterior en Vercel.
 
 ## Changelog
 

@@ -4,14 +4,36 @@
 
 BooHood follows the same flow as fareso/taxi.io: Conventional Commits, a `VERSION` file, `v*` tags, and two workflows triggered by each tag. The workflows are **Update Changelog** (`.github/workflows/changelog.yml`) and **GitHub Release** (`.github/workflows/github-release.yml`).
 
-## Branches and commits
+## Branches (git flow)
 
-1. Work on a branch named after the change: `feat/<topic>`, `fix/<topic>`, `docs/<topic>`, `chore/<topic>`.
-2. Write each commit as Conventional Commits: `type(optional scope): description`.
+```text
+feature/* ─PR─▶ dev ─PR─▶ preprod ─PR─▶ main ─tag vX.Y.Z─▶ GitHub Release
+                 │          │             │
+         dev.boohood.app  preprod.boohood.app  boohood.app
+```
+
+| Branch | Purpose | Created from | Merges into | Vercel |
+| --- | --- | --- | --- | --- |
+| `feature/<topic>`, `fix/<topic>`, `docs/<topic>`, `chore/<topic>` | One change | `dev` | `dev` | Not deployed (CI only) |
+| `dev` | Integration of finished features | — | `preprod` | `dev.boohood.app` |
+| `preprod` | Final check and demo before production | — | `main` | `preprod.boohood.app` |
+| `main` | Production. Releases are tagged here | — | — | `boohood.app` (and `boohood.faresoft.tech`) |
+| `hotfix/<topic>` | Urgent production fix | `main` | `main`, then back into `preprod` and `dev` | Not deployed |
+
+Rules:
+
+1. `main`, `preprod` and `dev` only change through merges (pull requests). The `guard-shell` hook blocks direct commits on them; the only exception is the `chore(release)` and `chore(changelog)` commits that `make release` and `make bump` create on `main`.
+2. GitHub branch protection on the three branches: CI checks `verify` and `security` must pass, no force push, no deletion.
+3. Vercel deploys only these three branches (`git.deploymentEnabled` in `src/vercel.json`). Feature branches no longer create preview deployments.
+4. Delete the feature branch after it is merged.
+
+## Commits
+
+1. Write each commit as Conventional Commits: `type(optional scope): description`.
    - **Types:** `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `chore`, `ci`, `build`, `revert`.
    - **Breaking changes:** add `!`, for example `feat(theme)!: rename theme ids`.
    - **Enforcement:** the Kiro `guard-shell` hook blocks commits whose subject does not follow the format.
-3. Open a pull request to `main` using the template. Merge when **CI** is green. No direct pushes to `main`.
+2. Open pull requests with the template. Merge when **CI** is green.
 
 ## Semver for BooHood
 
@@ -30,6 +52,7 @@ BooHood follows the same flow as fareso/taxi.io: Conventional Commits, a `VERSIO
 ## Cut a release
 
 ```bash
+# after the preprod → main pull request is merged
 git switch main
 git pull --ff-only
 make check                 # lint, types and tests must pass
@@ -47,13 +70,13 @@ make bump PART=patch       # prepare the next version
 
 | Trigger | Workflow | Result |
 | --- | --- | --- |
-| Pull request or push to `main` | **CI** | Lint, types, unit, integration and property-based tests, build, mobile e2e, `npm audit`, gitleaks |
+| Pull request, or push to `dev`, `preprod` or `main` | **CI** | Lint, types, unit, integration and property-based tests, build, mobile e2e, `npm audit`, gitleaks |
 | Push of tag `v*` | **Update Changelog** | Regenerates `CHANGELOG.md` on `main` and commits `chore(changelog): … [skip ci]` if it changed |
 | Push of tag `v*` | **GitHub Release** | Creates the Release `BooHood vX.Y.Z`: a fixed link to `CHANGELOG.md` plus GitHub's notes, categorized by `.github/release.yml` |
 
 ## Deployment
 
-Vercel deploys production from `main` on every merge, and gives every pull request a preview URL (see [docs/deploy-vercel.md](docs/deploy-vercel.md)). This differs from taxi.io, which deploys to its own server only from `v*` tags. With Vercel, the tag marks and documents a version, while rollback is done by promoting an earlier deployment in Vercel.
+Vercel deploys `main` to production (`boohood.app`), `preprod` to `preprod.boohood.app` and `dev` to `dev.boohood.app` on every merge (see [docs/deploy-vercel.md](docs/deploy-vercel.md)). Other branches are not deployed. This differs from taxi.io, which deploys to its own server only from `v*` tags. With Vercel, the tag marks and documents a version, while rollback is done by promoting an earlier deployment in Vercel.
 
 ## Changelog
 
