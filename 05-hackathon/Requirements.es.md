@@ -28,7 +28,7 @@ Fuente: [Official Rules](https://kiroween.devpost.com/rules), leídas el 2026-12
 | 4 | `/.kiro` en la raíz del repositorio y con commit. Nunca añadir `.kiro` a `.gitignore`. | OK. Comprobado con `git check-ignore`. |
 | 5 | El repositorio contiene todo el código, los recursos y las instrucciones necesarios para que la app funcione. | Hecho: instrucciones en el README y objetivos de `make`, verificados desde cero con tests, build y Docker. La CI ejecuta las mismas comprobaciones en cada push. |
 | 6 | URL pública de la app funcionando. Las credenciales del jurado van solo en el campo del formulario de Devpost. La app debe seguir gratuita y sin restricciones hasta el 29 ene 2027. | Hecho: https://boohood.app (Vercel Hobby y Neon gratis, sin muro de pago). Mantener los dos hasta el 29 ene 2027. |
-| 7 | Vídeo de demo de menos de 3 minutos, público en YouTube, que muestre la app en su dispositivo (el recorrido en el móvil), sin marcas de terceros ni música con copyright. | Pendiente (lo graba el participante). Guion actualizado para la v0.4.1 en `Demo-Script.es.md`. |
+| 7 | Vídeo de demo de menos de 3 minutos, público en YouTube, que muestre la app en su dispositivo (el recorrido en el móvil), sin marcas de terceros ni música con copyright. | Hecho: https://youtu.be/dyiEdwDXEoA (2:54, publicado; generado a partir de la app real, música original). Escenas en `Demo-Script.es.md`. |
 | 8 | Descripción en texto de las funciones implementadas. Todos los materiales en inglés. | Borrador actualizado para la v0.4.1 en `Devpost-Submission.es.md`, que describe solo funciones en producción. |
 | 9 | Explicación de cómo se usó Kiro (ver abajo). | Borrador actualizado en `Devpost-Submission.es.md` ("Cómo usamos Kiro"). Evidencia en `docs/progress.es.md` y en cada release. |
 | 10 | Elegir la categoría (Costume Contest) y las categorías de bonus. | Pendiente. |
@@ -87,8 +87,8 @@ Registra evidencia real de cada punto en `docs/progress.md` y escribe "not used"
 
 | Premio | Requisito | Plazo |
 | --- | --- | --- |
-| Blog (2.000 créditos) | Entrada pública en una plataforma de terceros que mencione Kiroween 2026, publicada dentro del periodo. Añade la URL. | 4 dic |
-| Social Blitz | Publicación que empiece por `#KiroweenHackathon26`, dentro del periodo. Añade el enlace. | 4 dic |
+| Blog (2.000 créditos) | Entrada pública en una plataforma de terceros que mencione Kiroween 2026, publicada dentro del periodo. Añade la URL. | Hecho: [dev.to](https://dev.to/perezpardojc/from-vibe-coding-to-spec-driven-engineering-how-we-built-boohood-with-kiro-5hjp). Menciona Kiroween 2026 (comprobado el 2026-12-03) |
+| Social Blitz | Publicación que empiece por `#KiroweenHackathon26`, dentro del periodo. Añade el enlace. | Publicado: [X](https://x.com/perezpardojc/status/2128463126014095393), [LinkedIn](https://www.linkedin.com/feed/update/urn:li:share:7534229648726228992/). Comprueba que cada publicación **empiece** por el hashtag |
 | Best Demo | Nota de presentación, dentro del 10 % mejor en total. | ninguno |
 | Startup, Student, Ghost of Kiroween Past, Kiro Crew | Pruebas o campos adicionales. Decide si te aplican. | 4 dic |
 
@@ -98,7 +98,7 @@ Registra evidencia real de cada punto en `docs/progress.md` y escribe "not used"
 - [ ] Comprobar la URL de la app desde un móvil con datos.
 - [ ] Poner las credenciales de demo del jurado solo en el campo de pruebas de Devpost.
 - [ ] Escribir en inglés la descripción de las funciones implementadas, a partir de los borradores de `05-hackathon/` y de los resultados reales.
-- [ ] Subir el vídeo a YouTube como público, de menos de 3 minutos.
+- [x] Subir el vídeo a YouTube como público, de menos de 3 minutos.
 - [ ] Elegir Costume Contest, revisar todo en inglés y enviar antes del 4 dic 2026 a las 14:00 PST.
 - [ ] Mantener la app en marcha hasta el 29 ene 2027 a las 13:00 PT.
 
