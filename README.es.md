@@ -3,11 +3,14 @@
 [English](README.md) · **Español**
 
 [![CI](https://github.com/yoplait/boohood/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yoplait/boohood/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/yoplait/boohood)](https://github.com/yoplait/boohood/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Live app](https://img.shields.io/badge/live-boohood.app-orange)](https://boohood.app)
-[![Kiroween 2026](https://img.shields.io/badge/Kiroween%202026-Costume%20Contest-7c3aed)](https://kiroween.devpost.com/)
-[![Sister project](https://img.shields.io/badge/sister%20project-BooHood%20Event%20Crew-555)](https://github.com/yoplait/boohood-crew)
+[![GitHub Release](https://github.com/yoplait/boohood/actions/workflows/github-release.yml/badge.svg)](https://github.com/yoplait/boohood/actions/workflows/github-release.yml)
+[![Última release](https://img.shields.io/github/v/release/yoplait/boohood)](https://github.com/yoplait/boohood/releases/latest)
+[![Licencia: MIT](https://img.shields.io/github/license/yoplait/boohood)](LICENSE)
+[![Dependabot](https://img.shields.io/badge/dependabot-enabled-brightgreen?logo=dependabot)](.github/dependabot.yml)
+[![App en producción](https://img.shields.io/badge/live-boohood.app-orange)](https://boohood.app)
+[![Kiroween 2026](https://img.shields.io/badge/Kiroween-2026-ff7518)](https://kiroween.devpost.com/)
+[![Vídeo de demo](https://img.shields.io/badge/demo-YouTube-red?logo=youtube)](https://youtu.be/dyiEdwDXEoA)
+[![Proyecto hermano](https://img.shields.io/badge/BooHood-Event%20Crew-7c3aed)](https://github.com/yoplait/boohood-crew)
 
 Conectando vecinos con recetas terroríficas, conciencia sobre alergias y la magia de Halloween.
 
