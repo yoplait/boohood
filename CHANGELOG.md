@@ -6,6 +6,7 @@ _Conventional Commits, newest day first; within each day: Features, Fixes, Docum
 
 Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
+- **`v0.6.1`** — 2026-12-03
 - **`v0.6.0`** — 2026-12-03
 - **`v0.5.0`** — 2026-12-03
 - **`v0.4.1`** — 2026-12-02
@@ -27,7 +28,7 @@ Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
 ## 2026-12-03
 
-_Release(s) tagged on this date: `v0.6.0`, `v0.5.0`_
+_Release(s) tagged on this date: `v0.6.1`, `v0.6.0`, `v0.5.0`_
 
 ### Features
 - brand: move the primary domain to boohood.app (`94cc201`)
@@ -41,6 +42,8 @@ _Release(s) tagged on this date: `v0.6.0`, `v0.5.0`_
 - deploy: keep boohood.faresoft.tech active and record the boohood.app checks (`c5aad26`)
 - deploy: merge branch docs/domain-evidence (`17cf602`)
 - video: update the video script and record the v0.6.0 checks (`3e302b6`)
+- readme: link the official demo video, the dev.to post and the announcements (`19e358c`)
+- readme: merge branch docs/video-links into dev (#10) (`fd8786f`)
 
 ### Chores
 - release: bump version to 0.5.0 (`9836d56`)
@@ -49,6 +52,9 @@ _Release(s) tagged on this date: `v0.6.0`, `v0.5.0`_
 - flow: promote dev to preprod (#8) (`70ae947`)
 - flow: promote preprod to main (#9) (`6c4ef1b`)
 - release: bump version to 0.6.0 (`61d2f4a`)
+- flow: promote dev to preprod (#11) (`446e65f`)
+- flow: promote preprod to main (#12) (`ad67c74`)
+- release: bump version to 0.6.1 (`3f29c73`)
 
 ## 2026-12-02
 
