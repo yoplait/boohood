@@ -1,0 +1,14 @@
+$ git commit -m "feat(ui): quick fix"
+Blocked by guard-shell hook: do not commit directly on main. Create feature/<topic> or fix/<topic> from dev and merge it (git flow, see RELEASING.md).
+exit 2
+
+$ git add .env
+Blocked by guard-shell hook: Do not stage .env files. Secrets stay out of git (testing-and-security steering).
+Command: git add .env
+exit 2
+
+$ git commit -m "update stuff"
+Blocked by guard-shell hook: commit subject must follow Conventional Commits, for example "feat(theme): add Easter scene".
+Subject: update stuff
+exit 2
+
