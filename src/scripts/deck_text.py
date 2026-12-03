@@ -1,0 +1,108 @@
+"""Slide text for the BooHood deck. One entry per language, same structure, so both decks always match."""
+
+TEXT = {
+    "en": {
+        "cover": ("Kiroween 2026 · Costume Contest", "Your neighborhood. Your magic.",
+                  "A private village for your street, where every treat comes with an honest allergen label."),
+        "problem": ("One street. Forty doors. Zero labels.", [
+            "On Halloween, neighbors hand out homemade cookies, cakes and soups.",
+            "A parent whose child is allergic to hazelnuts has to ask at every door, or say no to everything.",
+            "Most cooks are happy to say what is inside. They just have nowhere to write it down.",
+        ], "BooHood is that place."),
+        "flow": ("From a door to a warning in under a minute", [
+            ("invite", "Hand out a Ghost Pass", "A QR code on a scroll for a door, a poster or a group chat. It expires after 14 days."),
+            ("village", "Join on any phone", "Email or Google. No app to install. Tapping twice still gives one membership."),
+            ("profile", "Set your Magic Shield", "Your family's allergies, intolerances and diet. Only you can see it."),
+        ]),
+        "shield": ("The Magic Shield checks every recipe", [
+            ("shield-conflict", "Curse detected", "Conflict: the recipe contains something on your shield."),
+            ("shield-caution", "Fog over the shield", "Check with the cook: possible traces, or not confirmed."),
+            ("shield-no_declared_conflict", "Ward holds", "No declared conflict. That is not the same as safe."),
+        ], "Text and icon shape, never color alone. Every warning says: check with the cook."),
+        "limits": ("It never says “safe”", "BooHood can", [
+            "Show what the cook declared",
+            "Flag a conflict with your family's profile",
+            "Say clearly when information is missing",
+            "Keep your profile private to you",
+        ], "BooHood cannot", [
+            "Certify that food is safe",
+            "Check what the cook did not declare",
+            "Replace a chat at the door",
+        ]),
+        "lang": ("Same QR, two languages",
+                 "The app follows the phone's language, English or Spanish, and has an EN · ES switch. Links and QR codes do not change. A test makes sure a translation can never soften a warning.",
+                 "English", "Spanish"),
+        "themes": ("One village, eight seasons",
+                   "Halloween is where we start. The keeper switches the season and everyone sees new scenery, words and recipe categories. Members, recipes, shields and invitations stay exactly the same.",
+                   "Halloween is the main experience. Christmas and Easter are complete. Five more are previews."),
+        "privacy": ("Privacy by default", [
+            ("Invitations", "Only a SHA-256 digest of each token is stored. Passes expire and can be revoked."),
+            ("Villages", "Every query checks membership on the server. Outsiders get a 404."),
+            ("Magic Shield", "Never shown to neighbors, never written to logs."),
+            ("Analytics", "Cookie-free. Invitation tokens are removed before a page view is sent."),
+            ("Suggestions", "No IP address stored. Only the owner can read them."),
+            ("Data", "Synthetic demo data only. Database in Frankfurt (EU)."),
+        ]),
+        "kiro": ("Built with Kiro", [
+            ("Specs", "Requirements, design and tasks in .kiro/specs. Each feature started as a requirement."),
+            ("Steering", "Always-on rules: server-side authorization, synthetic data, never certify safety."),
+            ("Hooks", "Shell guard, full test run on safety-critical edits, English–Spanish doc sync."),
+            ("MCP", "GitHub read a failing CI log and found a vulnerable dependency. Context7 checked library docs."),
+            ("Property tests", "fast-check caught a deliberately broken access check."),
+        ], [("167", "automated tests"), ("4", "mobile end-to-end journeys"), ("8", "seasonal themes"), ("2", "languages")]),
+        "end": ("Try it on your phone", "Scan the code, or open:", "Code, specs and every release with its test evidence:",
+                "Happy Halloween from Pumpkin Valley."),
+    },
+    "es": {
+        "cover": ("Kiroween 2026 · Costume Contest", "Tu barrio. Tu magia.",
+                  "Un barrio privado para tu calle, donde cada dulce lleva una etiqueta de alérgenos honesta."),
+        "problem": ("Una calle. Cuarenta puertas. Ninguna etiqueta.", [
+            "En Halloween los vecinos reparten galletas, bizcochos y sopas caseras.",
+            "Una madre cuyo hijo es alérgico a las avellanas tiene que preguntar en cada puerta, o decir que no a todo.",
+            "Casi todo el mundo cuenta encantado qué lleva lo que cocina. Solo les falta dónde apuntarlo.",
+        ], "BooHood es ese sitio."),
+        "flow": ("De una puerta a un aviso en menos de un minuto", [
+            ("invite", "Reparte un Pase Fantasma", "Un QR en un pergamino para una puerta, un cartel o el grupo de WhatsApp. Caduca a los 14 días."),
+            ("village", "Únete desde cualquier móvil", "Correo o Google. Sin instalar nada. Tocar dos veces sigue siendo una sola entrada."),
+            ("profile", "Activa tu Escudo Mágico", "Las alergias, intolerancias y dieta de tu familia. Solo lo ves tú."),
+        ]),
+        "shield": ("El Escudo Mágico revisa cada receta", [
+            ("shield-conflict", "Maldición detectada", "Conflicto: la receta lleva algo de tu escudo."),
+            ("shield-caution", "Niebla sobre el escudo", "Pregunta a quien cocina: puede haber trazas o no lo ha confirmado."),
+            ("shield-no_declared_conflict", "El escudo resiste", "Sin conflicto declarado. No es lo mismo que seguro."),
+        ], "Texto y forma del icono, nunca solo color. Cada aviso dice: pregunta a quien cocina."),
+        "limits": ("Nunca dice «seguro»", "BooHood puede", [
+            "Mostrar lo que ha declarado quien cocina",
+            "Avisar de un conflicto con el perfil de tu familia",
+            "Decir claramente cuándo falta información",
+            "Mantener tu perfil solo para ti",
+        ], "BooHood no puede", [
+            "Certificar que un alimento es seguro",
+            "Comprobar lo que no se ha declarado",
+            "Sustituir una charla en la puerta",
+        ]),
+        "lang": ("El mismo QR, dos idiomas",
+                 "La app sigue el idioma del móvil, inglés o castellano, y tiene un selector EN · ES. Los enlaces y los QR no cambian. Un test se asegura de que una traducción nunca suavice un aviso.",
+                 "Inglés", "Castellano"),
+        "themes": ("Un barrio, ocho temporadas",
+                   "Empezamos por Halloween. Quien administra cambia la temporada y todos ven otro escenario, otros textos y otras categorías. Vecinos, recetas, escudos e invitaciones no cambian.",
+                   "Halloween es la experiencia principal. Navidad y Pascua están completas. Otras cinco son avances."),
+        "privacy": ("Privacidad por defecto", [
+            ("Invitaciones", "Solo se guarda un resumen SHA-256 de cada token. Los pases caducan y se pueden anular."),
+            ("Barrios", "Cada consulta comprueba la pertenencia en el servidor. Quien no es vecino recibe un 404."),
+            ("Escudo Mágico", "Nunca se enseña a los vecinos ni se escribe en los registros."),
+            ("Analítica", "Sin cookies. Los tokens de invitación se quitan antes de contar la visita."),
+            ("Sugerencias", "No se guarda la IP. Solo las lee el responsable."),
+            ("Datos", "Solo datos de demo sintéticos. Base de datos en Fráncfort (UE)."),
+        ]),
+        "kiro": ("Hecho con Kiro", [
+            ("Specs", "Requisitos, diseño y tareas en .kiro/specs. Cada función empezó como un requisito."),
+            ("Steering", "Reglas siempre activas: autorización en el servidor, datos sintéticos, nunca certificar seguridad."),
+            ("Hooks", "Guardián de la shell, tests completos al tocar código crítico y documentos inglés–castellano sincronizados."),
+            ("MCP", "GitHub leyó un log de CI que fallaba y encontró una dependencia vulnerable. Context7 consultó documentación."),
+            ("Tests de propiedades", "fast-check cazó una comprobación de acceso rota a propósito."),
+        ], [("167", "tests automáticos"), ("4", "recorridos e2e en móvil"), ("8", "temas de temporada"), ("2", "idiomas")]),
+        "end": ("Pruébalo en tu móvil", "Escanea el código o abre:", "Código, specs y cada release con sus pruebas:",
+                "Feliz Halloween desde Pumpkin Valley."),
+    },
+}

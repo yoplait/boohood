@@ -8,7 +8,7 @@ BooHood corre en **Vercel (plan Hobby)** con **Neon PostgreSQL (plan Free)**, lo
 
 | Elemento | Valor |
 | --- | --- |
-| URL pública | <https://boohood.faresoft.tech> |
+| URL pública | <https://boohood.app> |
 | Health check | `GET /api/health` devuelve `{"status":"ok","db":"ok"}` |
 | Proyecto de Vercel | `faresoft/boohood`, Root Directory `src`, conectado a GitHub `yoplait/boohood` (rama de producción `main`) |
 | Región de las funciones | `fra1` (Fráncfort), fijada en `src/vercel.json` |
@@ -62,8 +62,8 @@ La CLI pide aceptar el anexo del Marketplace de Vercel y los términos y la pol�
 ## 3. Variables de producción y secretos locales
 
 ```bash
-printf "https://boohood.faresoft.tech" | vercel env add APP_URL production --scope faresoft
-printf "https://boohood.faresoft.tech" | vercel env add APP_URL preview --scope faresoft
+printf "https://boohood.app" | vercel env add APP_URL production --scope faresoft
+printf "https://boohood.app" | vercel env add APP_URL preview --scope faresoft
 
 vercel env pull src/.env.production --environment production --yes --scope faresoft
 ```
@@ -94,23 +94,31 @@ La CLI sube la raíz del repositorio, unos 850 KB, y construye en `src/`. `.verc
 ## 6. Dominio propio y DNS
 
 ```bash
-vercel domains add boohood.faresoft.tech boohood --scope faresoft
+vercel domains add boohood.app boohood --scope faresoft
 ```
 
-Vercel responde con el registro DNS que hay que crear:
+```bash
+vercel domains add www.boohood.app boohood --scope faresoft   # después, en Settings → Domains, haz que redirija (308) a boohood.app
+```
 
-| Tipo | Nombre | Valor | TTL |
+El dominio está registrado en Namecheap y su DNS se gestiona desde el repositorio de Terraform fareso/infra. Vercel pide estos registros:
+
+| Tipo | Host | Valor | TTL |
 | --- | --- | --- | --- |
-| CNAME | `boohood` | `b5950c9cdf4a8fe4.vercel-dns-017.com.` | 300 |
+| A | `@` | `216.198.79.1` | 300 |
+| A | `@` | `64.29.17.1` | 300 |
+| CNAME | `www` | `b5950c9cdf4a8fe4.vercel-dns-017.com.` | 300 |
 
-`cname.vercel-dns.com.` también funciona, pero el valor propio del proyecto va primero. La zona `faresoft.tech` está en el repositorio aparte de Terraform de fareso/infra (`dns-faresoft`), que publica el registro en Namecheap. No hace falta registro TXT. Vercel muestra `verified: true` y, cuando el CNAME resuelve, `misconfigured: false`. Después emite el certificado HTTPS por su cuenta.
+Elimina los registros de aparcamiento de Namecheap (`@` A `192.64.119.245` y `www` CNAME `parkingpage.namecheap.com.`). Vercel no necesita registro TXT. Vercel muestra `verified: true` y, cuando los registros resuelven, `misconfigured: false`. Después emite el certificado HTTPS por su cuenta. `.app` está en la lista de precarga HSTS, así que los navegadores solo lo abren por HTTPS.
+
+**Dominio anterior.** `boohood.faresoft.tech` (CNAME en la zona `dns-faresoft`) sigue en el proyecto como redirección 308 a `boohood.app`, para que las invitaciones QR impresas antes del cambio sigan funcionando. Mantenlo hasta el 29 ene 2027.
 
 El destino del CNAME no es una web. Abrir `https://b5950c9cdf4a8fe4.vercel-dns-017.com/` devuelve `404 DEPLOYMENT_NOT_FOUND`, y es lo esperado.
 
 ## 7. Comprobar
 
 ```bash
-make prod-check DEPLOY_URL=https://boohood.faresoft.tech
+make prod-check DEPLOY_URL=https://boohood.app
 ```
 
 Salida esperada:
@@ -124,8 +132,8 @@ Unknown pass page: ok
 Si tu máquina sigue diciendo "Could not resolve host", tiene en caché la respuesta negativa antigua del DNS. Compruébalo con un resolvedor público:
 
 ```bash
-dig +short boohood.faresoft.tech @8.8.8.8
-curl -s --resolve boohood.faresoft.tech:443:$(dig +short b5950c9cdf4a8fe4.vercel-dns-017.com @8.8.8.8 | tail -1) https://boohood.faresoft.tech/api/health
+dig +short boohood.app @8.8.8.8
+curl -s --resolve boohood.app:443:$(dig +short b5950c9cdf4a8fe4.vercel-dns-017.com @8.8.8.8 | tail -1) https://boohood.app/api/health
 ```
 
 En macOS, `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` limpia la caché.
@@ -139,15 +147,15 @@ El botón "Continue with Google" solo aparece cuando están definidas `GOOGLE_CL
 1. **Proyecto de Google Cloud:** créalo en <https://console.cloud.google.com/projectcreate>, con el nombre `boohood`.
 2. **Marca** (<https://console.cloud.google.com/auth/branding>):
    - Nombre de la app: `BooHood`, con tu email de asistencia y de contacto del desarrollador.
-   - Página principal `https://boohood.faresoft.tech`, política de privacidad `https://boohood.faresoft.tech/privacy`, condiciones `https://boohood.faresoft.tech/terms`.
-   - Dominio autorizado `faresoft.tech`.
+   - Página principal `https://boohood.app`, política de privacidad `https://boohood.app/privacy`, condiciones `https://boohood.app/terms`.
+   - Dominio autorizado `boohood.app`.
    - Logo: `03-design/logo/BooHood.png` (120×120). Subir un logo hace que Google revise la marca.
 3. **Acceso a los datos:** solo los permisos no sensibles `openid`, `.../auth/userinfo.email` y `.../auth/userinfo.profile`.
 4. **Público:** Externo. Pulsa **Publicar app** para pasar de Prueba a En producción.
-5. **Propiedad del dominio:** la verificación de la marca exige que el dominio de la página principal esté verificado en Search Console (<https://search.google.com/search-console>). La app ya sirve la etiqueta HTML `google-site-verification` desde `src/app/layout.tsx`. Añade la propiedad de prefijo de URL `https://boohood.faresoft.tech` y pulsa **Verificar**. Tras un intento fallido, Google pide esperar 24 horas antes de repetir la verificación de la marca.
+5. **Propiedad del dominio:** la verificación de la marca exige que el dominio de la página principal esté verificado en Search Console (<https://search.google.com/search-console>). La app ya sirve la etiqueta HTML `google-site-verification` desde `src/app/layout.tsx`. Añade la propiedad de prefijo de URL `https://boohood.app` y pulsa **Verificar**. Tras un intento fallido, Google pide esperar 24 horas antes de repetir la verificación de la marca.
 6. **Cliente:** crea uno de tipo **Aplicación web** en <https://console.cloud.google.com/auth/clients>.
-   - Orígenes autorizados de JavaScript: `https://boohood.faresoft.tech` y `http://localhost:3000`.
-   - URI de redireccionamiento autorizados: `https://boohood.faresoft.tech/api/auth/google/callback` y `http://localhost:3000/api/auth/google/callback`.
+   - Orígenes autorizados de JavaScript: `https://boohood.app` y `http://localhost:3000`.
+   - URI de redireccionamiento autorizados: `https://boohood.app/api/auth/google/callback` y `http://localhost:3000/api/auth/google/callback`.
 7. **Guarda las credenciales en Vercel.** No las pegues en chats ni las subas al repositorio.
 
    ```bash
@@ -165,14 +173,14 @@ Comprueba que `/api/auth/google` responde `307` hacia `accounts.google.com`.
 BooHood usa Vercel Web Analytics, que no pone cookies. `src/components/SiteAnalytics.tsx` sustituye `/join/<token>` por `/join/[token]` antes de enviar cada visita, así que los tokens de invitación nunca llegan a los datos de analítica.
 
 1. En el proyecto de Vercel, abre **Analytics** y elige **Enable**.
-2. Vuelve a desplegar. Comprueba que `https://boohood.faresoft.tech/_vercel/insights/script.js` devuelve `200`.
+2. Vuelve a desplegar. Comprueba que `https://boohood.app/_vercel/insights/script.js` devuelve `200`.
 
 ## 10. Idiomas
 
 No hace falta configurar nada. BooHood sigue el idioma del navegador (castellano o inglés) y guarda la elección del selector EN · ES en la cookie `bh_locale`. Para comprobar la web de producción en castellano:
 
 ```bash
-curl -s -H "Accept-Language: es-ES" https://boohood.faresoft.tech/ | grep -o 'lang="es"\|Tu barrio. Tu magia.'
+curl -s -H "Accept-Language: es-ES" https://boohood.app/ | grep -o 'lang="es"\|Tu barrio. Tu magia.'
 ```
 
 ## 11. Buzón de sugerencias
@@ -207,4 +215,4 @@ Aplica la migración antes de desplegar el código que la necesita.
 | El build falla con "No Next.js version detected" | Root Directory no es `src`. Corrígelo en **Settings**, luego **General** |
 | `/api/health` devuelve 503 `db: unreachable` | Falta `DATABASE_URL` en el entorno o la base de datos no está migrada |
 | Los enlaces de invitación apuntan a otro host | `APP_URL` es incorrecta. Actualízala y vuelve a desplegar |
-| El dominio muestra "Invalid Configuration" | El CNAME aún no está publicado. Compruébalo con `dig +short boohood.faresoft.tech CNAME @8.8.8.8` |
+| El dominio muestra "Invalid Configuration" | El CNAME aún no está publicado. Compruébalo con `dig +short boohood.app CNAME @8.8.8.8` |

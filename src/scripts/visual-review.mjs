@@ -4,13 +4,13 @@
 //   - text clipped inside buttons, links and labels
 //   - touch targets smaller than 44 px
 //   - leftover English words on Spanish screens
-// Usage: BASE_URL=https://boohood.faresoft.tech node scripts/visual-review.mjs
+// Usage: BASE_URL=https://boohood.app node scripts/visual-review.mjs
 // The demo password is read from DEMO_PASSWORD or src/.env.production and never printed.
 import { chromium, devices } from "@playwright/test";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-const BASE = (process.env.BASE_URL ?? "https://boohood.faresoft.tech").replace(/\/$/, "");
+const BASE = (process.env.BASE_URL ?? "https://boohood.app").replace(/\/$/, "");
 const OUT = process.env.OUT_DIR ?? join(process.cwd(), "..", "docs", "screenshots", "review");
 const EMAIL = process.env.DEMO_EMAIL ?? "judge@demo.boohood.app";
 

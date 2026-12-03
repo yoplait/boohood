@@ -2,7 +2,7 @@
 
 **English** · [Español](Demo-Script.es.md)
 
-Updated on 2026-12-02 for v0.4.1. Record only features that are live at https://boohood.faresoft.tech. The narration is in English because the rules require English materials.
+Updated on 2026-12-02 for v0.4.1. Record only features that are live at https://boohood.app. The narration is in English because the rules require English materials.
 
 ## Before recording
 

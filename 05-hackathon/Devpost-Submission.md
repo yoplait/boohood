@@ -7,7 +7,7 @@ Updated on 2026-12-02 (v0.4.1) from verified results in [docs/progress.md](../do
 - **Name:** BooHood
 - **Category:** Costume Contest
 - **Tagline:** Connecting neighbors through spooky recipes, allergy awareness, and the magic of Halloween.
-- **Try it out:** https://boohood.faresoft.tech · https://github.com/yoplait/boohood
+- **Try it out:** https://boohood.app · https://github.com/yoplait/boohood
 - **Video:** [YouTube URL — add after recording]
 - **Judge access (Devpost testing field only, never in public text):** `judge@demo.boohood.app` and the production `DEMO_PASSWORD`. The judge is the keeper (admin) of Pumpkin Valley, with a gluten allergy and a tree-nut intolerance, so the demo recipes show every warning state. Judges can also sign up with any email or with Google.
 

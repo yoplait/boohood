@@ -41,8 +41,8 @@ describe("feedbackSchema", () => {
 
 describe("safeFeedbackPath", () => {
   it("keeps only the path and never an invitation token", () => {
-    expect(safeFeedbackPath("https://boohood.faresoft.tech/n/abc/recipes?q=x#y")).toBe("/n/abc/recipes");
-    expect(safeFeedbackPath("https://boohood.faresoft.tech/join/SECRET_TOKEN_123")).toBe("/join/[token]");
+    expect(safeFeedbackPath("https://boohood.app/n/abc/recipes?q=x#y")).toBe("/n/abc/recipes");
+    expect(safeFeedbackPath("https://boohood.app/join/SECRET_TOKEN_123")).toBe("/join/[token]");
     expect(safeFeedbackPath("")).toBeUndefined();
     expect(safeFeedbackPath(42)).toBeUndefined();
   });
