@@ -15,6 +15,7 @@ Decisions and rationale:
 | Invitations | 32-byte random token shown once in the link. Only its SHA-256 digest is stored. Expiry and revocation fields. Redemption uses an upsert on the `(userId, neighborhoodId)` unique key | Tokens never sit in the database in plain text. Repeated redemption is idempotent. |
 | QR codes | `qrcode` package renders SVG on the server | No external API. |
 | Allergen logic | Pure function in `src/features/allergens/warnings.ts` | Fully unit-testable without a database. |
+| Branches and environments | Git flow: `feature/*` → `dev` → `preprod` → `main`, each long-lived branch with its own Vercel domain (`dev.`, `preprod.`, apex). Only those three deploy | A demo-ready `preprod` and a production branch that only changes through reviewed merges. The `guard-shell` hook blocks direct commits on them. |
 | Theme | Tokens in `src/theme/` (CSS variables plus a `themes.ts` registry). Village scene SVG reads tokens | Seasonal skins can be added without touching domain code. See "Seasonal Theme Engine". |
 | AI Witch, map, gamification | Deferred (P1/P2) | Steering requires the MVP to stay independent of AI providers and paid services. No authorized AI credentials exist, and a fake integration is not allowed. |
 | Photos and object storage | Deferred. Recipes use an emoji cover | No storage service without authorization. The proposed architecture had object storage. |
