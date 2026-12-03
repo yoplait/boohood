@@ -8,6 +8,16 @@ BooHood is a mobile-first neighborhood app built with [Kiro](https://kiro.dev) f
 
 **Halloween is our starting point, not our limitation. One platform. Endless celebrations.**
 
+| | |
+| --- | --- |
+| 🌐 Live app | [boohood.app](https://boohood.app) |
+| 🎬 Official demo video (2:54) | [YouTube](https://youtu.be/dyiEdwDXEoA) |
+| 📖 Technical journey | [From vibe coding to spec-driven engineering (dev.to)](https://dev.to/perezpardojc/from-vibe-coding-to-spec-driven-engineering-how-we-built-boohood-with-kiro-5hjp) |
+| 🎃 Hackathon | [Kiroween 2026 on Devpost](https://kiroween.devpost.com/) |
+| 💼 Announcement | [LinkedIn](https://www.linkedin.com/feed/update/urn:li:share:7534229648726228992/) · [X](https://x.com/perezpardojc/status/2128463126014095393) |
+
+[![Watch the BooHood demo on YouTube](https://img.youtube.com/vi/dyiEdwDXEoA/hqdefault.jpg)](https://youtu.be/dyiEdwDXEoA)
+
 | Halloween village | Magic Shield warning | Ghost Pass invitation | Same village at Christmas |
 | --- | --- | --- | --- |
 | ![Village](docs/screenshots/02-village-halloween.png) | ![Conflict](docs/screenshots/04-recipe-conflict.png) | ![Ghost Pass](docs/screenshots/06-ghost-pass.png) | ![Christmas](docs/screenshots/08-village-christmas.png) |
