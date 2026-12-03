@@ -194,6 +194,20 @@ make prod-migrate                                                   # creates th
 
 Run the migration before deploying the code that needs it.
 
+## 12. Environments (git flow)
+
+| Branch | URL | Vercel environment | `APP_URL` |
+| --- | --- | --- | --- |
+| `main` | `https://boohood.app` | Production | `https://boohood.app` |
+| `preprod` | `https://preprod.boohood.app` | Preview, branch `preprod` | `https://preprod.boohood.app` |
+| `dev` | `https://dev.boohood.app` | Preview, branch `dev` | `https://dev.boohood.app` |
+
+- Each subdomain is a Vercel project domain tied to its git branch, and a CNAME in `terraform/dns-boohood` (fareso/infra).
+- `src/vercel.json` sets `git.deploymentEnabled` so only `main`, `preprod` and `dev` deploy.
+- `APP_URL` is set per branch (`vercel env add APP_URL preview dev`), so invitation links point to the right environment.
+- **Database:** Preview deployments currently use the production Neon database. Give `dev` and `preprod` their own Neon branches before testing writes there (Vercel → Storage → Neon → Branches), and set `DATABASE_URL` and `DATABASE_URL_UNPOOLED` for those git branches.
+- Google sign-in only works on the origins registered in the OAuth client. Add `https://dev.boohood.app` and `https://preprod.boohood.app` (and their `/api/auth/google/callback`) to use it there.
+
 ## Judge access
 
 - Put `judge@demo.boohood.app` and the production `DEMO_PASSWORD` **only** in the Devpost testing field. Never put them in the repository or the video.

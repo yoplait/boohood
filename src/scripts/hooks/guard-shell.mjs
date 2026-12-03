@@ -1,6 +1,16 @@
 #!/usr/bin/env node
 // Kiro PreToolUse hook: block shell commands that could leak secrets or destroy history.
 // Receives the hook event as JSON on stdin. Exit 2 blocks the command (stderr is shown to the agent).
+import { execFileSync } from "node:child_process";
+
+function currentBranch() {
+  try {
+    return execFileSync("git", ["branch", "--show-current"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  } catch {
+    return "";
+  }
+}
+
 let raw = "";
 process.stdin.on("data", (c) => (raw += c));
 process.stdin.on("end", () => {
@@ -31,6 +41,18 @@ process.stdin.on("end", () => {
     if (!ok) {
       process.stderr.write(
         `Blocked by guard-shell hook: commit subject must follow Conventional Commits, for example "feat(theme): add Easter scene".\nSubject: ${subject.slice(0, 120)}\n`,
+      );
+      process.exit(2);
+    }
+  }
+  // Git flow: main, preprod and dev only change through merges. The release commits that
+  // `make release` creates on main (chore(release)/chore(changelog)) are the only direct commits.
+  if (/\bgit\b(?:\s+-c\s+\S+(?:\s+\S+)?)*\s+commit\b/.test(cmd)) {
+    const branch = process.env.GUARD_BRANCH ?? currentBranch();
+    const release = commit && /^chore\((release|changelog)\): /.test(commit[2]);
+    if (["main", "preprod", "dev"].includes(branch) && !release) {
+      process.stderr.write(
+        `Blocked by guard-shell hook: do not commit directly on ${branch}. Create feature/<topic> or fix/<topic> from dev and merge it (git flow, see RELEASING.md).\n`,
       );
       process.exit(2);
     }

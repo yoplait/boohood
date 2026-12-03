@@ -194,6 +194,20 @@ make prod-migrate                                                   # crea la ta
 
 Aplica la migración antes de desplegar el código que la necesita.
 
+## 12. Entornos (git flow)
+
+| Rama | URL | Entorno de Vercel | `APP_URL` |
+| --- | --- | --- | --- |
+| `main` | `https://boohood.app` | Production | `https://boohood.app` |
+| `preprod` | `https://preprod.boohood.app` | Preview, rama `preprod` | `https://preprod.boohood.app` |
+| `dev` | `https://dev.boohood.app` | Preview, rama `dev` | `https://dev.boohood.app` |
+
+- Cada subdominio es un dominio del proyecto de Vercel ligado a su rama de git, y un CNAME en `terraform/dns-boohood` (fareso/infra).
+- `src/vercel.json` define `git.deploymentEnabled` para que solo se desplieguen `main`, `preprod` y `dev`.
+- `APP_URL` se define por rama (`vercel env add APP_URL preview dev`), así que los enlaces de invitación apuntan al entorno correcto.
+- **Base de datos:** ahora mismo los despliegues de Preview usan la base de datos Neon de producción. Da a `dev` y `preprod` sus propias ramas de Neon antes de probar escrituras allí (Vercel → Storage → Neon → Branches), y define `DATABASE_URL` y `DATABASE_URL_UNPOOLED` para esas ramas de git.
+- El login con Google solo funciona en los orígenes registrados en el cliente OAuth. Añade `https://dev.boohood.app` y `https://preprod.boohood.app` (y su `/api/auth/google/callback`) para usarlo allí.
+
 ## Acceso para el jurado
 
 - Pon `judge@demo.boohood.app` y el `DEMO_PASSWORD` de producción **solo** en el campo de pruebas de Devpost. Nunca en el repositorio ni en el vídeo.
