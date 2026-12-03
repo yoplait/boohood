@@ -6,6 +6,7 @@ _Conventional Commits, newest day first; within each day: Features, Fixes, Docum
 
 Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
+- **`v0.6.0`** — 2026-12-03
 - **`v0.5.0`** — 2026-12-03
 - **`v0.4.1`** — 2026-12-02
 - **`v0.4.0`** — 2026-12-02
@@ -26,18 +27,28 @@ Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
 ## 2026-12-03
 
-_Release(s) tagged on this date: `v0.5.0`_
+_Release(s) tagged on this date: `v0.6.0`, `v0.5.0`_
 
 ### Features
 - brand: move the primary domain to boohood.app (`94cc201`)
 - brand: merge branch feat/domain-boohood-app (`39c64f7`)
+- flow: git flow with dev and preprod environments, and Vercel Speed Insights (`d66a2ac`)
+- flow: merge branch feature/git-flow-speed-insights into dev (#4) (`570c965`)
+- video: add a Built with Kiro section with real spec, steering, hook, MCP and test captures (`3c2bbaa`)
+- video: merge branch feature/video-kiro-scene into dev (#7) (`0eb154f`)
 
 ### Documentation
 - deploy: keep boohood.faresoft.tech active and record the boohood.app checks (`c5aad26`)
 - deploy: merge branch docs/domain-evidence (`17cf602`)
+- video: update the video script and record the v0.6.0 checks (`3e302b6`)
 
 ### Chores
 - release: bump version to 0.5.0 (`9836d56`)
+- flow: promote dev to preprod (#5) (`a52ba5c`)
+- flow: promote preprod to main (#6) (`6d01378`)
+- flow: promote dev to preprod (#8) (`70ae947`)
+- flow: promote preprod to main (#9) (`6c4ef1b`)
+- release: bump version to 0.6.0 (`61d2f4a`)
 
 ## 2026-12-02
 
