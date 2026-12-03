@@ -59,6 +59,22 @@ The owner asked for a way for friends and family to send suggestions. `/feedback
 | Bilingual docs | `make test-docs` | 45/45 |
 | End-to-end | GitHub Actions CI on the pull request | See the v0.4.0 release. Locally, Playwright runs were interrupted by the agent shell's SIGINT on timed-out commands, so the CI run is the evidence |
 
+## 2026-12-03 — Git flow, environments, Speed Insights and the Kiro part of the video (v0.6.0)
+
+The owner asked for a proper branch model. The repository now follows git flow: `feature/*` → `dev` → `preprod` → `main`.
+
+| Check | Method | Result |
+| --- | --- | --- |
+| Branches | `dev` and `preprod` created from `main`; GitHub branch protection on all three | Required checks `verify` and `security`, no force push, no deletion. Merged branches are deleted automatically |
+| First change through the flow | PR #4 → `dev`, #5 → `preprod`, #6 → `main` | CI green on each PR before merging |
+| Environments | Vercel domains tied to branches, CNAMEs in fareso/infra `dns-boohood` (commit `e4c981b`, `plan` then `apply`: 0 added, 1 changed) | `dev.boohood.app` and `preprod.boohood.app` return 200 on `/api/health` (behind Vercel Authentication); `boohood.app` is public |
+| Deploy scope | `git.deploymentEnabled` in `src/vercel.json` | Only `main`, `preprod` and `dev` deploy; feature branches no longer create previews |
+| Hook | `guard-shell` blocks direct commits on `main`, `preprod` and `dev`, except `chore(release)` and `chore(changelog)` | 8 new tests; unit 147/147 |
+| Speed Insights | `@vercel/speed-insights` in `SiteAnalytics`, invitation tokens redacted | `/_vercel/speed-insights/script.js` 200 on boohood.app |
+| Demo video | Five narrated "Built with Kiro" scenes with real captures: the spec (requirement 7.5), the steering folder, the `guard-shell` hook output, CI run 22 read through the GitHub MCP server, and the fast-check run | `BooHood-demo.mp4`, 2:54 (was 2:17), under the 3:00 limit |
+
+Known gap: the `dev` and `preprod` Preview deployments still use the production Neon database until they get their own Neon branches.
+
 ## 2026-12-03 — Primary domain boohood.app, deck and demo video (v0.5.0)
 
 The owner bought `boohood.app`. It is now the primary domain; `boohood.faresoft.tech` stays active with the same app.
