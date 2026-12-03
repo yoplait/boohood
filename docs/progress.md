@@ -59,6 +59,24 @@ The owner asked for a way for friends and family to send suggestions. `/feedback
 | Bilingual docs | `make test-docs` | 45/45 |
 | End-to-end | GitHub Actions CI on the pull request | See the v0.4.0 release. Locally, Playwright runs were interrupted by the agent shell's SIGINT on timed-out commands, so the CI run is the evidence |
 
+## 2026-12-03 — Primary domain boohood.app, deck and demo video (v0.5.0)
+
+The owner bought `boohood.app`. It is now the primary domain; `boohood.faresoft.tech` stays active with the same app.
+
+| Check | Method | Result |
+| --- | --- | --- |
+| DNS | Terraform zone `dns-boohood` in fareso/infra (commit `76ca696`), `plan` then `apply` | 1 added, 0 changed, 0 destroyed. Apex A `216.198.79.1` and `64.29.17.1`, `www` CNAME to the project. Namecheap parking removed |
+| Vercel | MCP `get_domain_config` | `misconfigured: false`. Certificate issued with MCP `issue_cert`: Let's Encrypt, `CN=boohood.app`, valid to 3 Mar 2027, auto-renew |
+| HTTPS | `curl` against Vercel's IP | `/api/health` 200 `{"status":"ok","db":"ok"}`, `/` 200, Spanish home with `Accept-Language: es`, `www` 308 to the apex, `/feedback` and `/privacy` 200, `boohood.faresoft.tech` 200 |
+| Google | `/api/auth/google` | 307 to `accounts.google.com` with `redirect_uri=https://boohood.app/api/auth/google/callback`; Google answers 302 to its sign-in page, no `redirect_uri_mismatch` |
+| Search Console | Page source | Two `google-site-verification` tags, one per property |
+| Unit tests | `npx vitest run tests/unit` | 139/139 after the domain change; types clean |
+| Docs | `make test-docs` | 45/45 |
+| Presentation | `src/scripts/build-deck.py` | `05-hackathon/presentation/BooHood-deck.{en,es}.pptx` and PDF, 10 slides each, real screenshots, QR to boohood.app |
+| Demo video | `src/scripts/video/run.sh` | `05-hackathon/video/BooHood-demo.mp4`, 2:17, 1920×1080. Nine real scenes recorded with Playwright on a Pixel 7 against a local server with synthetic data, narrated with the macOS voice Moira (Enhanced), original generated music ducked under the voice |
+
+Analytics (Vercel Web Analytics, production): 22 visitors and 94 page views on 2–3 Dec, 13 of them on phones; 8 visitors opened an invitation.
+
 ## Kiro contributions
 
 All rows below are Kiro IDE agent sessions on 2026-12-01 and 2026-12-02.

@@ -111,7 +111,7 @@ El dominio está registrado en Namecheap y su DNS se gestiona desde el repositor
 
 Elimina los registros de aparcamiento de Namecheap (`@` A `192.64.119.245` y `www` CNAME `parkingpage.namecheap.com.`). Vercel no necesita registro TXT. Vercel muestra `verified: true` y, cuando los registros resuelven, `misconfigured: false`. Después emite el certificado HTTPS por su cuenta. `.app` está en la lista de precarga HSTS, así que los navegadores solo lo abren por HTTPS.
 
-**Dominio anterior.** `boohood.faresoft.tech` (CNAME en la zona `dns-faresoft`) sigue en el proyecto como redirección 308 a `boohood.app`, para que las invitaciones QR impresas antes del cambio sigan funcionando. Mantenlo hasta el 29 ene 2027.
+**Dominio anterior.** `boohood.faresoft.tech` (CNAME en la zona `dns-faresoft`) sigue en el proyecto y sirve la misma app, para que las invitaciones QR impresas antes del cambio sigan funcionando. Mantenlo hasta el 29 ene 2027. La zona de `boohood.app` es `terraform/dns-boohood` en fareso/infra (`./tf.sh dns-boohood apply`).
 
 El destino del CNAME no es una web. Abrir `https://b5950c9cdf4a8fe4.vercel-dns-017.com/` devuelve `404 DEPLOYMENT_NOT_FOUND`, y es lo esperado.
 

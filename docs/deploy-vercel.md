@@ -111,7 +111,7 @@ The domain is registered at Namecheap and its DNS is managed from the fareso/inf
 
 Remove Namecheap's parking records (`@` A `192.64.119.245` and `www` CNAME `parkingpage.namecheap.com.`). No TXT record is needed for Vercel. Vercel shows `verified: true` and, once the records resolve, `misconfigured: false`. It then issues the HTTPS certificate on its own. `.app` is on the HSTS preload list, so browsers only ever open it over HTTPS.
 
-**Previous domain.** `boohood.faresoft.tech` (CNAME in the `dns-faresoft` zone) stays on the project as a 308 redirect to `boohood.app`, so QR invitations printed before the move keep working. Keep it until 29 Jan 2027.
+**Previous domain.** `boohood.faresoft.tech` (CNAME in the `dns-faresoft` zone) stays on the project and serves the same app, so QR invitations printed before the move keep working. Keep it until 29 Jan 2027. The `boohood.app` zone is `terraform/dns-boohood` in fareso/infra (`./tf.sh dns-boohood apply`).
 
 The CNAME target is not a website. Opening `https://b5950c9cdf4a8fe4.vercel-dns-017.com/` returns `404 DEPLOYMENT_NOT_FOUND`, which is expected.
 

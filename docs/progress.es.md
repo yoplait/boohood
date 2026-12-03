@@ -59,6 +59,24 @@ El propietario pidió una forma de que amigos y familia envíen sugerencias. `/f
 | Documentación bilingüe | `make test-docs` | 45/45 |
 | Extremo a extremo | CI de GitHub Actions en la pull request | Ver la release v0.4.0. En local, las ejecuciones de Playwright se cortaban por el SIGINT que manda la shell del agente al agotar el tiempo, así que la prueba es la ejecución de CI |
 
+## 2026-12-03: dominio principal boohood.app, presentación y vídeo de demo (v0.5.0)
+
+El propietario compró `boohood.app`. Ahora es el dominio principal; `boohood.faresoft.tech` sigue activo con la misma app.
+
+| Comprobación | Método | Resultado |
+| --- | --- | --- |
+| DNS | Zona de Terraform `dns-boohood` en fareso/infra (commit `76ca696`), `plan` y después `apply` | 1 añadido, 0 cambiados, 0 destruidos. A del apex `216.198.79.1` y `64.29.17.1`, CNAME `www` al proyecto. Aparcamiento de Namecheap eliminado |
+| Vercel | MCP `get_domain_config` | `misconfigured: false`. Certificado emitido con MCP `issue_cert`: Let's Encrypt, `CN=boohood.app`, válido hasta el 3 mar 2027, renovación automática |
+| HTTPS | `curl` contra la IP de Vercel | `/api/health` 200 `{"status":"ok","db":"ok"}`, `/` 200, portada en castellano con `Accept-Language: es`, `www` 308 al apex, `/feedback` y `/privacy` 200, `boohood.faresoft.tech` 200 |
+| Google | `/api/auth/google` | 307 a `accounts.google.com` con `redirect_uri=https://boohood.app/api/auth/google/callback`; Google responde 302 a su página de acceso, sin `redirect_uri_mismatch` |
+| Search Console | Código de la página | Dos etiquetas `google-site-verification`, una por propiedad |
+| Tests unitarios | `npx vitest run tests/unit` | 139/139 tras el cambio de dominio; tipos sin errores |
+| Documentación | `make test-docs` | 45/45 |
+| Presentación | `src/scripts/build-deck.py` | `05-hackathon/presentation/BooHood-deck.{en,es}.pptx` y PDF, 10 diapositivas cada una, capturas reales, QR a boohood.app |
+| Vídeo de demo | `src/scripts/video/run.sh` | `05-hackathon/video/BooHood-demo.mp4`, 2:17, 1920×1080. Nueve escenas reales grabadas con Playwright en un Pixel 7 contra un servidor local con datos sintéticos, narradas con la voz de macOS Moira (Enhanced), música original generada que baja bajo la voz |
+
+Analítica (Vercel Web Analytics, producción): 22 visitantes y 94 páginas vistas el 2 y 3 de diciembre, 13 de ellos en el móvil; 8 visitantes abrieron una invitación.
+
 ## Contribuciones de Kiro
 
 Todas las filas son sesiones del agente de Kiro IDE del 2026-12-01 y el 2026-12-02.
