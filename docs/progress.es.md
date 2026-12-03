@@ -59,6 +59,22 @@ El propietario pidió una forma de que amigos y familia envíen sugerencias. `/f
 | Documentación bilingüe | `make test-docs` | 45/45 |
 | Extremo a extremo | CI de GitHub Actions en la pull request | Ver la release v0.4.0. En local, las ejecuciones de Playwright se cortaban por el SIGINT que manda la shell del agente al agotar el tiempo, así que la prueba es la ejecución de CI |
 
+## 2026-12-03: git flow, entornos, Speed Insights y la parte de Kiro del vídeo (v0.6.0)
+
+El propietario pidió un modelo de ramas en condiciones. El repositorio sigue ahora git flow: `feature/*` → `dev` → `preprod` → `main`.
+
+| Comprobación | Método | Resultado |
+| --- | --- | --- |
+| Ramas | `dev` y `preprod` creadas desde `main`; protección de ramas de GitHub en las tres | Checks obligatorios `verify` y `security`, sin push forzado y sin borrado. Las ramas fusionadas se borran solas |
+| Primer cambio por el flujo | PR #4 → `dev`, #5 → `preprod`, #6 → `main` | CI en verde en cada PR antes de fusionar |
+| Entornos | Dominios de Vercel ligados a ramas, CNAME en fareso/infra `dns-boohood` (commit `e4c981b`, `plan` y después `apply`: 0 añadidos, 1 cambiado) | `dev.boohood.app` y `preprod.boohood.app` devuelven 200 en `/api/health` (tras Vercel Authentication); `boohood.app` es público |
+| Alcance del despliegue | `git.deploymentEnabled` en `src/vercel.json` | Solo se despliegan `main`, `preprod` y `dev`; las ramas de funcionalidad ya no crean previews |
+| Hook | `guard-shell` bloquea los commits directos en `main`, `preprod` y `dev`, salvo `chore(release)` y `chore(changelog)` | 8 tests nuevos; unitarios 147/147 |
+| Speed Insights | `@vercel/speed-insights` en `SiteAnalytics`, con los tokens de invitación ocultos | `/_vercel/speed-insights/script.js` 200 en boohood.app |
+| Vídeo de demo | Cinco escenas narradas "Built with Kiro" con capturas reales: el spec (requisito 7.5), la carpeta de steering, la salida del hook `guard-shell`, el run 22 del CI leído con el servidor MCP de GitHub y la ejecución de fast-check | `BooHood-demo.mp4`, 2:54 (antes 2:17), por debajo del límite de 3:00 |
+
+Pendiente conocido: los despliegues de Preview de `dev` y `preprod` siguen usando la base de datos Neon de producción hasta que tengan sus propias ramas de Neon.
+
 ## 2026-12-03: dominio principal boohood.app, presentación y vídeo de demo (v0.5.0)
 
 El propietario compró `boohood.app`. Ahora es el dominio principal; `boohood.faresoft.tech` sigue activo con la misma app.
