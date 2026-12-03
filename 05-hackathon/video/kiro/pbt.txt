@@ -1,0 +1,28 @@
+ ✓ tests/unit/i18n.test.ts > dictionaries > Spanish has exactly the same keys as English 2ms
+ ✓ tests/unit/i18n.test.ts > dictionaries > Spanish strings are filled in and differ from English where it matters 2ms
+ ✓ tests/unit/i18n.test.ts > dictionaries > the English disclaimer is the engine's disclaimer, word for word 0ms
+ ✓ tests/unit/i18n.test.ts > dictionaries > names every allergen, preference and theme category in both languages 1ms
+ ✓ tests/unit/i18n.test.ts > resolveLocale > defaults to English 0ms
+ ✓ tests/unit/i18n.test.ts > resolveLocale > uses Accept-Language when there is no choice yet 0ms
+ ✓ tests/unit/i18n.test.ts > resolveLocale > an explicit cookie choice wins; unknown cookie values are ignored 0ms
+ ✓ tests/unit/i18n.test.ts > resolveLocale > always returns a supported language for any input 5ms
+ ✓ tests/unit/i18n.test.ts > localizeWarning > keeps the level and every finding, in both languages 8ms
+ ✓ tests/unit/i18n.test.ts > localizeWarning > never tells anyone a dish is safe 7ms
+ ✓ tests/unit/i18n.test.ts > localizeWarning > English output matches the engine's own text 5ms
+ ✓ tests/unit/i18n.test.ts > localizeWarning > names the allergen and the profile kind in Spanish 0ms
+ ✓ tests/unit/i18n.test.ts > localizeWarning > an unknown disclosure stays a caution in Spanish 0ms
+ ✓ tests/unit/warnings.test.ts > evaluateRecipe — examples from the Magic Shield mockup > flags Monster cookies (gluten, tree nuts, eggs) as a conflict 2ms
+ ✓ tests/unit/warnings.test.ts > evaluateRecipe — examples from the Magic Shield mockup > reports meringue ghosts (eggs) as no declared conflict, never as safe 0ms
+ ✓ tests/unit/warnings.test.ts > evaluateRecipe — examples from the Magic Shield mockup > asks to check with the cook when cross-contact is possible 0ms
+ ✓ tests/unit/warnings.test.ts > evaluateRecipe — examples from the Magic Shield mockup > asks to check with the cook when the allergen list is not confirmed 0ms
+ ✓ tests/unit/warnings.test.ts > evaluateRecipe — examples from the Magic Shield mockup > invites viewers without a profile to set one up 0ms
+ ✓ tests/unit/warnings.test.ts > evaluateRecipe — properties > never produces a state outside the four documented levels, and never says 'safe' 8ms
+ ✓ tests/unit/warnings.test.ts > evaluateRecipe — properties > returns CONFLICT exactly when a declared allergen is an allergy or intolerance 4ms
+ ✓ tests/unit/warnings.test.ts > evaluateRecipe — properties > never reports NO_DECLARED_CONFLICT when allergens or cross-contact are unknown 7ms
+ ✓ tests/unit/warnings.test.ts > evaluateRecipe — properties > is deterministic and independent of list order 6ms
+ ✓ tests/unit/warnings.test.ts > evaluateRecipe — properties > never lowers the warning when the viewer adds an allergy 4ms
+ ✓ tests/unit/warnings.test.ts > evaluateRecipe — properties > reports each matching allergen once, even if listed as both allergy and intolerance 4ms
+ Test Files  2 passed (2)
+      Tests  24 passed (24)
+ Test Files  9 passed (9)
+      Tests  147 passed (147)

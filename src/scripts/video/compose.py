@@ -17,8 +17,8 @@ SCENES = json.load(open(os.path.join(HERE, "scenes.json")))
 DUR = json.load(open(os.path.join(OUT, "voice", "durations.json")))
 RAW = {s["id"]: s for s in json.load(open(os.path.join(OUT, "raw", "scenes.json")))}
 DECK = os.path.join(ROOT, "05-hackathon", "presentation", "BooHood-deck.en.pdf")
-LEAD = 0.5  # silence before each narration
-TAIL = 0.7  # breathing room after each narration
+LEAD = 0.35  # silence before each narration
+TAIL = 0.45  # breathing room after each narration
 
 
 def font(size, bold=True):
@@ -99,6 +99,41 @@ def panel(scene, n, total):
     return path
 
 
+def kiro_panel(scene, n, total):
+    img = sky(moon=(1700, 60))
+    d = ImageDraw.Draw(img)
+    x = 120
+    d.text((x, 200), f"BUILT WITH KIRO · {n}/{total}", font=font(28), fill=(169, 139, 214))
+    color = (190, 160, 255)
+    cf = font(32)
+    chip = "Kiro"
+    cw = d.textlength(chip, font=cf) + 60
+    d.rounded_rectangle((x, 262, x + cw, 322), radius=30, outline=color, width=4)
+    d.text((x + 30, 270), chip, font=cf, fill=color)
+    y = 360
+    for line in wrap(d, scene["title"], font(70), 560):
+        d.text((x, y), line, font=font(70), fill=(255, 255, 255))
+        y += 86
+    for line in wrap(d, scene["line"], font(36, bold=False), 560):
+        d.text((x, y + 16), line, font=font(36, bold=False), fill=(255, 215, 168))
+        y += 48
+    shot = Image.open(os.path.join(OUT, "kiro", scene["image"])).convert("RGB")
+    w = 1120
+    h = int(shot.height * w / shot.width)
+    if h > 900:
+        shot = shot.crop((0, 0, shot.width, int(900 * shot.width / w)))
+        h = 900
+    shot = shot.resize((w, h))
+    wx, wy = 720, (1080 - h - 44) // 2
+    d.rounded_rectangle((wx - 10, wy - 10, wx + w + 10, wy + h + 54), radius=22, fill=(27, 22, 48), outline=(59, 47, 94), width=3)
+    for i, c in enumerate(((255, 95, 87), (254, 188, 46), (40, 200, 64))):
+        d.ellipse((wx + 14 + i * 26, wy + 12, wx + 30 + i * 26, wy + 28), fill=c)
+    img.paste(shot, (wx, wy + 44))
+    path = os.path.join(TMP, f"{scene['id']}-kiro.png")
+    img.save(path)
+    return path
+
+
 def slides():
     pdf = pypdfium2.PdfDocument(DECK)
     out = []
@@ -122,12 +157,18 @@ def main():
     os.makedirs(TMP, exist_ok=True)
     cover, end = slides()
     parts, starts, t = [], [], 0.0
-    phone_scenes = [s for s in SCENES if s["kind"] != "slide"]
+    phone_scenes = [s for s in SCENES if s["kind"] in ("can", "cant")]
+    kiro_scenes = [s for s in SCENES if s["kind"] == "kiro"]
     for s in SCENES:
         sid = s["id"]
         voice = DUR[sid]
         seg = os.path.join(TMP, f"{sid}.mp4")
-        if s["kind"] == "slide":
+        if s["kind"] == "kiro":
+            dur = LEAD + voice + TAIL
+            img = kiro_panel(s, kiro_scenes.index(s) + 1, len(kiro_scenes))
+            ff("-loop", "1", "-i", img, "-t", f"{dur:.3f}", "-vf", "fps=30,format=yuv420p",
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30", seg)
+        elif s["kind"] == "slide":
             dur = LEAD + voice + TAIL + (0.8 if sid == SCENES[-1]["id"] else 0)
             img = cover if sid == SCENES[0]["id"] else end
             ff("-loop", "1", "-i", img, "-t", f"{dur:.3f}", "-vf",
@@ -136,7 +177,7 @@ def main():
         else:
             raw = RAW[sid]
             avail = probe(raw["file"]) - raw["offset"]
-            dur = max(LEAD + voice + TAIL, min(avail, LEAD + voice + TAIL + 4))
+            dur = max(LEAD + voice + TAIL, min(avail, LEAD + voice + TAIL + 1))
             n = phone_scenes.index(s) + 1
             bg = panel(s, n, len(phone_scenes))
             ff("-loop", "1", "-i", bg, "-ss", f"{raw['offset']:.3f}", "-i", raw["file"], "-t", f"{dur:.3f}", "-filter_complex",
