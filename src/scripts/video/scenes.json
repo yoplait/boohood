@@ -19,6 +19,16 @@
     "say": "Halloween is only the start. [[slnc 300]] Sarah switches the village to Christmas. [[slnc 400]] New scenery and new words, [[slnc 200]] but the same members, recipes, and shields." },
   { "id": "10-limits", "kind": "cant", "title": "What you can't do", "line": "Fake passes and outsiders are stopped",
     "say": "Some things are not allowed. [[slnc 300]] Only the keeper can change the season. [[slnc 300]] A fake pass is rejected, [[slnc 200]] with a clear message. [[slnc 300]] And once you sign out, [[slnc 200]] the village stays private." },
-  { "id": "11-end", "kind": "slide", "title": "Try it", "line": "boohood.app",
-    "say": "Built with Kiro: [[slnc 200]] specs, hooks, and property based tests. [[slnc 500]] BooHood. [[slnc 300]] Your neighbourhood. [[slnc 200]] Your magic." }
+  { "id": "11a-spec", "kind": "kiro", "image": "1-spec.png", "title": "Specs first", "line": "Every feature starts as a requirement in .kiro/specs",
+    "say": "We built BooHood with Kiro. [[slnc 300]] Every feature started as a spec. [[slnc 200]] Requirements like: [[slnc 200]] never label food as safe, [[slnc 200]] in every language." },
+  { "id": "11b-steering", "kind": "kiro", "image": "2-steering.png", "title": "Steering", "line": "Always-on rules in every Kiro session",
+    "say": "Four steering files keep those rules in every session: [[slnc 200]] check access on the server, [[slnc 200]] and use only synthetic data." },
+  { "id": "11c-hook", "kind": "kiro", "image": "3-hook.png", "title": "Agent hooks", "line": "Unsafe commands are blocked before they run",
+    "say": "Agent hooks check every command before Kiro runs it. [[slnc 300]] Here, one stops a direct commit to main, [[slnc 200]] a secrets file, [[slnc 200]] and a commit message that breaks our convention." },
+  { "id": "11d-mcp", "kind": "kiro", "image": "4-ci.png", "title": "MCP", "line": "Kiro reads GitHub CI through the GitHub MCP server",
+    "say": "Through MCP, [[slnc 200]] Kiro reads our GitHub pipeline. [[slnc 300]] It found a vulnerable dependency in a failing job, [[slnc 200]] and checks every run before a release." },
+  { "id": "11e-pbt", "kind": "kiro", "image": "5-pbt.png", "title": "Property-based tests", "line": "fast-check, on the safety rules",
+    "say": "And property based tests check the safety rules with thousands of random cases. [[slnc 300]] They caught a broken access check before it shipped." },
+  { "id": "12-end", "kind": "slide", "title": "Try it", "line": "boohood.app",
+    "say": "BooHood. [[slnc 300]] Your neighbourhood. [[slnc 200]] Your magic. [[slnc 400]] Try it at boohood dot app." }
 ]
