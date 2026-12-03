@@ -2,6 +2,13 @@
 
 **English** · [Español](README.es.md)
 
+[![CI](https://github.com/yoplait/boohood/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yoplait/boohood/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/yoplait/boohood)](https://github.com/yoplait/boohood/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Live app](https://img.shields.io/badge/live-boohood.app-orange)](https://boohood.app)
+[![Kiroween 2026](https://img.shields.io/badge/Kiroween%202026-Costume%20Contest-7c3aed)](https://kiroween.devpost.com/)
+[![Sister project](https://img.shields.io/badge/sister%20project-BooHood%20Event%20Crew-555)](https://github.com/yoplait/boohood-crew)
+
 Connecting neighbors through spooky recipes, allergy awareness, and the magic of Halloween.
 
 BooHood is a mobile-first neighborhood app built with [Kiro](https://kiro.dev) for [Kiroween 2026](https://kiroween.devpost.com/), in the **Costume Contest** category. A family scans a QR invitation, joins a private neighborhood, shares recipes, and sees personal warnings about declared allergens, possible cross-contact, and unconfirmed ingredient information.
@@ -15,6 +22,7 @@ BooHood is a mobile-first neighborhood app built with [Kiro](https://kiro.dev) f
 | 📖 Technical journey | [From vibe coding to spec-driven engineering (dev.to)](https://dev.to/perezpardojc/from-vibe-coding-to-spec-driven-engineering-how-we-built-boohood-with-kiro-5hjp) |
 | 🎃 Hackathon | [Kiroween 2026 on Devpost](https://kiroween.devpost.com/) |
 | 💼 Announcement | [LinkedIn](https://www.linkedin.com/feed/update/urn:li:share:7534229648726228992/) · [X](https://x.com/perezpardojc/status/2128463126014095393) |
+| 👻 Sister project | [BooHood Event Crew](https://github.com/yoplait/boohood-crew), a native Kiro Crew app that plans a whole celebration |
 
 [![Watch the BooHood demo on YouTube](https://img.youtube.com/vi/dyiEdwDXEoA/hqdefault.jpg)](https://youtu.be/dyiEdwDXEoA)
 
@@ -104,6 +112,12 @@ The container applies migrations at start and exposes `GET /api/health`. Seed de
 | [06-marketing/](06-marketing/README.md) | Positioning, press release, press kit, launch plan and social posts |
 | [docs/](docs/) | [Progress log and Kiro contributions](docs/progress.md), [deployment guide](docs/deploy-vercel.md), screenshots |
 | [RELEASING.md](RELEASING.md), [CHANGELOG.md](CHANGELOG.md), [VERSION](VERSION) | Branches, Conventional Commits, `v*` tags and the generated changelog |
+
+## Related
+
+- **BooHood Event Crew:** https://github.com/yoplait/boohood-crew. A native [Kiro Crew](https://kiro.dev/docs/crew/) app built for the Best Kiro Crew App bonus prize. Six Crew agents plan a neighbourhood celebration for any season: the menu, allergen warnings, a timeline, volunteer roles, a shopping list that fits the budget and an invitation. It uses the same rule as BooHood: allergen warnings come from deterministic checks, and the AI can only raise a warning, never clear one. It is a separate repository and does not change or call this app.
+- **Live app:** https://boohood.app
+- **Demo video:** https://youtu.be/dyiEdwDXEoA
 
 Contributors and AI agents start with [AGENTS.md](AGENTS.md). Prior work is disclosed in [PROVENANCE.md](PROVENANCE.md).
 
