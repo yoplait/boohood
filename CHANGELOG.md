@@ -6,6 +6,7 @@ _Conventional Commits, newest day first; within each day: Features, Fixes, Docum
 
 Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 
+- **`v0.5.0`** — 2026-12-03
 - **`v0.4.1`** — 2026-12-02
 - **`v0.4.0`** — 2026-12-02
 - **`v0.3.1`** — 2026-12-02
@@ -22,6 +23,21 @@ Each **`v*`** tag is a semver release; the date is the tagged commit's date.
 - **`v0.0.3`** — 2026-12-01
 - **`v0.0.2`** — 2026-12-01
 - **`v0.0.1`** — 2026-11-30
+
+## 2026-12-03
+
+_Release(s) tagged on this date: `v0.5.0`_
+
+### Features
+- brand: move the primary domain to boohood.app (`94cc201`)
+- brand: merge branch feat/domain-boohood-app (`39c64f7`)
+
+### Documentation
+- deploy: keep boohood.faresoft.tech active and record the boohood.app checks (`c5aad26`)
+- deploy: merge branch docs/domain-evidence (`17cf602`)
+
+### Chores
+- release: bump version to 0.5.0 (`9836d56`)
 
 ## 2026-12-02
 
