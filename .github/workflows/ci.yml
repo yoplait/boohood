@@ -2,7 +2,8 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    # Git flow: feature/* → dev → preprod → main. Pull requests into any of them also run CI.
+    branches: [main, preprod, dev]
   pull_request:
   # Manual run, for example when a push only contained "[skip ci]" commits.
   workflow_dispatch:
