@@ -101,6 +101,7 @@ The container applies migrations at start and exposes `GET /api/health`. Seed de
 | [Makefile](Makefile) | Start, stop, test and build commands |
 | [src/](src/) | The whole application: `app/` routes, `features/` domain modules with server-only services, `theme/` Seasonal Theme Engine, `components/` shared UI, `prisma/` schema, migrations and seed, `tests/` unit, integration, property-based and end-to-end tests, plus `package.json`, the Dockerfile and Docker Compose |
 | [01-product/](01-product/) – [05-hackathon/](05-hackathon/) | Product scope, architecture proposal, design system, Kiro prompt, rules checklist and submission drafts |
+| [06-marketing/](06-marketing/README.md) | Positioning, press release, press kit, launch plan and social posts |
 | [docs/](docs/) | [Progress log and Kiro contributions](docs/progress.md), [deployment guide](docs/deploy-vercel.md), screenshots |
 | [RELEASING.md](RELEASING.md), [CHANGELOG.md](CHANGELOG.md), [VERSION](VERSION) | Branches, Conventional Commits, `v*` tags and the generated changelog |
 
