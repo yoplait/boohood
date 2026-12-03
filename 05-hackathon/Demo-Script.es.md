@@ -2,7 +2,7 @@
 
 [English](Demo-Script.md) · **Español**
 
-Actualizado el 2026-12-02 para la v0.4.1. Graba solo funciones que estén en producción en https://boohood.faresoft.tech. La locución va en inglés porque las reglas exigen materiales en inglés.
+Actualizado el 2026-12-02 para la v0.4.1. Graba solo funciones que estén en producción en https://boohood.app. La locución va en inglés porque las reglas exigen materiales en inglés.
 
 ## Antes de grabar
 

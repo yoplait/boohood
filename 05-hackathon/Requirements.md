@@ -24,10 +24,10 @@ Source: [Official Rules](https://kiroween.devpost.com/rules), read on 2026-12-01
 | --- | --- | --- |
 | 1 | Working app built with Kiro (IDE, CLI, Web or Crew). "Insufficient use of Kiro" disqualifies. | Done. Live app built with Kiro IDE. Real usage, with commits and test results, is recorded in `docs/progress.md`. |
 | 2 | Project newly created during the submission period. Disclose pre-existing code or work beyond standard frameworks, libraries and templates. | First commit 2026-11-30. Planning material disclosed in `PROVENANCE.md`. |
-| 3 | Public GitHub repo (not GitLab or Bitbucket) with an open source license visible in the repo About section. | Done. Checked on 2026-12-02 through the GitHub API: public, license detected as "MIT License", homepage https://boohood.faresoft.tech. |
+| 3 | Public GitHub repo (not GitLab or Bitbucket) with an open source license visible in the repo About section. | Done. Checked on 2026-12-02 through the GitHub API: public, license detected as "MIT License", homepage https://boohood.app. |
 | 4 | `/.kiro` at the repo root and committed. Never add `.kiro` to `.gitignore`. | OK. Checked with `git check-ignore`. |
 | 5 | Repo contains all source, assets and instructions needed to run the app. | Done: README instructions and `make` targets, verified from scratch with tests, build and Docker. CI runs the same checks on every push. |
-| 6 | Public URL to the working app. Judge credentials go in the Devpost form field only. The app must stay free and unrestricted until 29 Jan 2027. | Done: https://boohood.faresoft.tech (Vercel Hobby and Neon free, no paywall). Keep both until 29 Jan 2027. |
+| 6 | Public URL to the working app. Judge credentials go in the Devpost form field only. The app must stay free and unrestricted until 29 Jan 2027. | Done: https://boohood.app (Vercel Hobby and Neon free, no paywall). Keep both until 29 Jan 2027. |
 | 7 | Demo video under 3 minutes, public on YouTube, shows the app on its target device (the mobile flow), no third-party trademarks or copyrighted music. | Pending (entrant records it). Script updated for v0.4.1 in `Demo-Script.md`. |
 | 8 | Text description of the implemented features. All materials in English. | Draft updated for v0.4.1 in `Devpost-Submission.md`, describing only live features. |
 | 9 | Write-up on how Kiro was used (see below). | Draft updated in `Devpost-Submission.md` ("How we used Kiro"). Evidence in `docs/progress.md` and in each release. |

@@ -7,7 +7,7 @@ Actualizado el 2026-12-02 (v0.4.1) a partir de resultados verificados en [docs/p
 - **Nombre:** BooHood
 - **Categoría:** Costume Contest
 - **Lema:** Conectando vecinos con recetas terroríficas, conciencia sobre alergias y la magia de Halloween.
-- **Pruébalo:** https://boohood.faresoft.tech · https://github.com/yoplait/boohood
+- **Pruébalo:** https://boohood.app · https://github.com/yoplait/boohood
 - **Vídeo:** [URL de YouTube, añadir tras grabarlo]
 - **Acceso para el jurado (solo en el campo de pruebas de Devpost, nunca en texto público):** `judge@demo.boohood.app` y el `DEMO_PASSWORD` de producción. El jurado administra Pumpkin Valley, con alergia al gluten e intolerancia a los frutos secos, así que las recetas de la demo muestran todos los estados de aviso. El jurado también puede registrarse con cualquier correo o con Google.
 

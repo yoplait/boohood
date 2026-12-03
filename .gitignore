@@ -53,3 +53,9 @@ next-env.d.ts
 # make start/stop runtime files (PID and logs)
 /.run/
 !.env.production.example
+
+# Demo video intermediates (regenerate with src/scripts/video/run.sh)
+05-hackathon/video/raw/
+05-hackathon/video/build/
+05-hackathon/video/voice/
+src/scripts/__pycache__/

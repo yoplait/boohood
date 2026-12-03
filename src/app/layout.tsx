@@ -24,8 +24,12 @@ export const metadata: Metadata = {
   description:
     "Connecting neighbors through spooky recipes, allergy awareness, and the magic of Halloween.",
   applicationName: "BooHood",
-  // Google Search Console ownership check for boohood.faresoft.tech (public value).
-  verification: { google: "K5w5hPX9n07Y46wQRAxAHdPwBiBnTAjh5_onALheSU8" },
+  // Google Search Console ownership tags (public values), one per property:
+  // boohood.app (primary) and boohood.faresoft.tech (kept active).
+  verification: {
+    google: ["-YwNEfiKGcgkWs4td_EKWd1ufHvi47bp-b-5XcG5Xtw", "K5w5hPX9n07Y46wQRAxAHdPwBiBnTAjh5_onALheSU8"],
+  },
+  metadataBase: new URL(process.env.APP_URL ?? "https://boohood.app"),
 };
 
 export const viewport: Viewport = {

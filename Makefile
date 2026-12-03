@@ -149,7 +149,7 @@ prod-seed: ## Load demo data into production (asks first; replaces demo accounts
 	cd $(APP) && set -a && . ./.env.production && set +a && \
 	  NODE_ENV=production ALLOW_DEMO_SEED=1 DATABASE_URL="$${DIRECT_DATABASE_URL:-$${DATABASE_URL_UNPOOLED:-$$DATABASE_URL}}" npx prisma db seed
 
-prod-check: ## Check the deployed app: make prod-check DEPLOY_URL=https://boohood.faresoft.tech
+prod-check: ## Check the deployed app: make prod-check DEPLOY_URL=https://boohood.app
 	@curl -fsS -m 15 $(DEPLOY_URL)/api/health && echo "" && \
 	  printf "Landing: " && curl -s -o /dev/null -w "%{http_code}\n" -m 15 $(DEPLOY_URL)/ && \
 	  printf "Unknown pass page: " && (curl -s -m 15 $(DEPLOY_URL)/join/not-a-pass | grep -q "not recognized" && echo ok || echo FAIL)

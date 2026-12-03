@@ -29,7 +29,7 @@ Status reflects verified results. Each task lists its requirements, tests and co
   - Commits: `f19e9fe`, `a5e9b73`, `a953d75`
 - [x] 7. Seed synthetic demo data, verify the mobile flow with Playwright, and document deployment and judge access.
   - _Requirements: 5.3_
-  - Done: seed (`788f4b7`), Playwright flow (`a953d75`), deployment guide (`1715a45`), live at https://boohood.faresoft.tech on Vercel and Neon (`b35d138`). Judge credentials go only in the Devpost testing field.
+  - Done: seed (`788f4b7`), Playwright flow (`a953d75`), deployment guide (`1715a45`), live at https://boohood.app on Vercel and Neon (`b35d138`). Judge credentials go only in the Devpost testing field.
 
 ## P1
 
